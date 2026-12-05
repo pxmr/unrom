@@ -51,6 +51,11 @@ const PROPERTY_BITS = {
 
 const ALL_PROPERTIES = (1 << PROPERTY_FILTERS.length) - 1;
 
+/** Whether a mask documents every property the selection requires. */
+function matchesAll(mask: number, selectedMask: number): boolean {
+  return (mask & selectedMask) === selectedMask;
+}
+
 /** The properties one option documents, as a bitmask. */
 function optionMask(option: DeviceOption): number {
   let mask = 0;
@@ -440,14 +445,18 @@ function PairListView({
 
   // The list stays mounted; only visibility changes. A card whose own mask
   // did not change is skipped by memo, so a toggle is a class update, not a
-  // remount and image decode.
+  // remount and image decode. A device stays only if one of its options
+  // documents every selected property.
   const visibleCount = useMemo(() => {
     let count = 0;
     for (const group of groups) {
-      if ((group.mask & selectedMask) !== 0) count++;
+      const visible = group.options.some((option) =>
+        matchesAll(masks.get(option) ?? 0, selectedMask),
+      );
+      if (visible) count++;
     }
     return count;
-  }, [groups, selectedMask]);
+  }, [groups, masks, selectedMask]);
 
   const toggle = useCallback((bit: number) => {
     setSelectedMask((mask) => mask ^ bit);
@@ -479,7 +488,7 @@ function PairListView({
   );
 }
 
-/** Independent property toggles for the pair-card view. */
+/** Property toggles for the pair-card view; every selected one is required. */
 function FilterRow({
   selectedMask,
   onToggle,
@@ -543,8 +552,6 @@ interface DeviceGroup {
   options: DeviceOption[];
   /** The device's best documented tier; the section it belongs to. */
   bestTier: "hardened" | "relock";
-  /** Union of the properties its options document. */
-  mask: number;
 }
 
 /**
@@ -564,13 +571,11 @@ function buildDeviceGroups(pairs: {
     if (group) {
       if (tier === "hardened") group.bestTier = "hardened";
       group.options.push(option);
-      group.mask |= optionMask(option);
     } else {
       groups.set(key, {
         device: option,
         options: [option],
         bestTier: tier,
-        mask: optionMask(option),
       });
       order.push(key);
     }
@@ -614,7 +619,7 @@ function DeviceGrid({
     >
       {groups.map((group) => {
         const visibleRows = group.options.reduce((bits, option, index) => {
-          const visible = ((masks.get(option) ?? 0) & selectedMask) !== 0;
+          const visible = matchesAll(masks.get(option) ?? 0, selectedMask);
           return visible ? bits | (1 << index) : bits;
         }, 0);
         return (

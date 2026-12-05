@@ -20,6 +20,7 @@ interface Option {
   build: { date: string | null; securityPatch: string | null } | null;
   hardened: boolean;
   relock: { status: string } | null;
+  verifiedBoot: { status: string } | null;
 }
 
 const byQuality = (a: Option, b: Option): number =>
@@ -52,13 +53,14 @@ test("choose a device opens with the best-supported combinations", async ({
   page,
   request,
 }) => {
+  // Every property is required by default, so the opening list is the options
+  // that document hardening, relocking, verified boot and mitigations.
   const hardened = (await options(request, "hardened=true")).sort(byQuality);
-  const relock = (await options(request, "relock=supported"))
-    .filter((option) => !option.hardened)
-    .sort(byQuality);
-  expect(hardened.length).toBeGreaterThan(0);
-  expect(relock.length).toBeGreaterThan(0);
-  const top = hardened[0];
+  const required = hardened.filter(
+    (option) => option.verifiedBoot?.status === "supported",
+  );
+  expect(required.length).toBeGreaterThan(0);
+  const top = required[0];
 
   await page.goto("/choose-device");
 
@@ -72,16 +74,17 @@ test("choose a device opens with the best-supported combinations", async ({
   ).toBeVisible();
 
   const key = (option: Option) => `${option.vendor}/${option.codename}`;
-  const allOptions = [...hardened, ...relock];
-  const deviceCount = new Set(allOptions.map(key)).size;
+  const deviceCount = new Set(required.map(key)).size;
 
   const list = page.getByRole("list", {
     name: "Devices with documented support",
   });
-  await expect(list.locator("> li")).toHaveCount(deviceCount);
-  await expect(list.locator("> li ul > li")).toHaveCount(allOptions.length);
+  await expect(list.locator("> li:visible")).toHaveCount(deviceCount);
+  await expect(list.locator("> li ul > li:visible")).toHaveCount(
+    required.length,
+  );
 
-  const first = list.locator("> li").first();
+  const first = list.locator("> li:visible").first();
   await expect(first).toContainText(top.name ?? "");
   await expect(
     first.locator(`a[href="/devices/${top.vendor}/${top.codename}"]`),
@@ -106,6 +109,12 @@ test("a device name that already carries its brand is not branded twice", async 
 }) => {
   await page.goto("/choose-device");
 
+  // The default requires every property, which hides relock-only pairs such as
+  // the Fairphone. Leave relocking as the only requirement to list them.
+  for (const name of ["Patches", "Mitigations", "Verified boot"]) {
+    await page.getByRole("button", { name, exact: true }).click();
+  }
+
   // The source name is "The Fairphone (Gen. 6)"; the card must not prepend
   // the vendor and read "Fairphone The Fairphone (Gen. 6)".
   await expect(
@@ -113,45 +122,66 @@ test("a device name that already carries its brand is not branded twice", async 
   ).toBeVisible();
 });
 
-test("property pills toggle independently and filter the rows in place", async ({
+test("property pills require every selected property", async ({
   page,
   request,
 }) => {
+  const relock = (await options(request, "relock=supported")).sort(byQuality);
   const hardened = (await options(request, "hardened=true")).sort(byQuality);
   const key = (option: Option) => `${option.vendor}/${option.codename}`;
-  const hardenedDevices = new Set(hardened.map(key));
+  const deviceCount = (subset: Option[]) => new Set(subset.map(key)).size;
+  const withBoot = (subset: Option[]) =>
+    subset.filter((option) => option.verifiedBoot?.status === "supported");
 
   await page.goto("/choose-device");
 
-  const relocking = page.getByRole("button", { name: "Relocking" });
-  await expect(relocking).toHaveAttribute("aria-pressed", "true");
+  const list = page.getByRole("list", {
+    name: "Devices with documented support",
+  });
+  const pill = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+
+  // All four properties start required: only the options documenting all of
+  // them (hardened and verified boot) are listed.
+  await expect(pill("Relocking")).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("button", {
       name: /^(Relocking|Verified boot|Patches|Mitigations)$/,
     }),
   ).toHaveCount(4);
+  const allFour = withBoot(hardened);
+  await expect(list.locator("> li:visible")).toHaveCount(deviceCount(allFour));
+  await expect(list.locator("> li ul > li:visible")).toHaveCount(
+    allFour.length,
+  );
+  await expect(page.getByRole("status")).toHaveText(
+    `${deviceCount(allFour)} devices.`,
+  );
 
-  const list = page.getByRole("list", {
-    name: "Devices with documented support",
-  });
-  await relocking.click();
+  // Dropping the two hardening properties leaves relocking and verified boot
+  // required, so only the options documenting both remain. An OR reading would
+  // have listed every relock option instead.
+  await pill("Patches").click();
+  await pill("Mitigations").click();
+  const relockAndBoot = withBoot(relock);
+  await expect(pill("Patches")).toHaveAttribute("aria-pressed", "false");
+  await expect(pill("Mitigations")).toHaveAttribute("aria-pressed", "false");
+  await expect(list.locator("> li:visible")).toHaveCount(
+    deviceCount(relockAndBoot),
+  );
+  await expect(list.locator("> li ul > li:visible")).toHaveCount(
+    relockAndBoot.length,
+  );
+
+  // With verified boot dropped too, relocking alone is required, which every
+  // pair documents.
+  await pill("Verified boot").click();
+  await expect(list.locator("> li:visible")).toHaveCount(deviceCount(relock));
+  await expect(list.locator("> li ul > li:visible")).toHaveCount(relock.length);
 
   // In-place state: no URL parameter, no reset control.
   await expect(page).toHaveURL(/\/choose-device$/);
-  await expect(relocking).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByRole("button", { name: "Show all" })).toHaveCount(0);
-
-  // Only the hardened options still match one of the selected properties.
-  await expect(list.locator("> li:visible")).toHaveCount(hardenedDevices.size);
-  await expect(list.locator("> li ul > li:visible")).toHaveCount(
-    hardened.length,
-  );
-  await expect(page.getByRole("status")).toHaveText(
-    `${hardenedDevices.size} devices.`,
-  );
-
-  await relocking.click();
-  await expect(relocking).toHaveAttribute("aria-pressed", "true");
 });
 
 test("the full comparison keeps the three documented-support tiers", async ({
