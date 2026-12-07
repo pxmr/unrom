@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T15:54:31.468Z",
+  "generatedAt": "2026-12-07T11:32:27.691Z",
   "dead": [
     "https://doc.e.foundation/devices/DRG",
     "https://doc.e.foundation/devices/PL2",
@@ -11,5 +11,5 @@
     "https://evolution-x.org/device/zorn",
     "https://sourceforge.net/projects/derpfest/files/olivewood/"
   ],
-  "deadHosts": ["awakenos.vercel.app"]
+  "deadHosts": []
 }
