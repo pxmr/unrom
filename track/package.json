@@ -4,7 +4,7 @@
   "private": true,
   "description": "A low-level browser navigation probe with build-time field selection.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "build": "node --disable-warning=ExperimentalWarning build.ts",
     "check": "tsc --noEmit",

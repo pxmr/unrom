@@ -61,7 +61,9 @@ const result = await build({
   minify: true,
   legalComments: "none",
   write: false,
-  banner: { js: `/* ${label} v1 · ${selected.join(" ")} */` },
+  banner: {
+    js: `/*! ${label} v1 · MIT License · Copyright (c) 2026 The navprobe Authors · fields: ${selected.join(" ")} */`,
+  },
 });
 
 const code = result.outputFiles?.[0]?.text;

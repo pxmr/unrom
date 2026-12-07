@@ -116,3 +116,9 @@ the consumer's browser suite, run against the built artifact.
 
 Bot filtering, geography, retention, forwarding, dashboards, consent UI and
 storage of events. The browser reports; the collector decides.
+
+## License
+
+MIT. The copyright line and SPDX identifier are emitted in the artifact's
+banner; anyone redistributing the built file must also include the licence text
+in [`LICENSE`](./LICENSE).
