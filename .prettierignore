@@ -9,5 +9,5 @@ package-lock.json
 /data/
 /seo-audit/
 web/app/components/ui/
-web/public/track.js
-web/track-manifest.json
+web/public/navprobe.js
+web/navprobe-manifest.json

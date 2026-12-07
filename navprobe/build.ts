@@ -2,7 +2,7 @@
 // imports only those fields, and bundles it with esbuild so an unselected field
 // is not in the served file at all.
 //
-//   node build.ts --fields path,title,visit --out public/track.js
+//   node build.ts --fields path,title,visit --out public/navprobe.js
 //
 // Outputs the artifact and a manifest beside it (fields, privacy classes,
 // sizes, sha256). Nothing here knows which site it is building for.

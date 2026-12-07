@@ -9,7 +9,7 @@ import { WEB_URL } from "./env.ts";
  */
 async function collectBeacons(page: Page): Promise<Record<string, unknown>[]> {
   const beacons: Record<string, unknown>[] = [];
-  await page.route("**/track", async (route) => {
+  await page.route("**/navprobe", async (route) => {
     const body = route.request().postData();
     if (body) {
       try {
@@ -27,7 +27,7 @@ const FIXTURE = `<!doctype html>
 <html lang="en">
   <head>
     <title>Tracker fixture</title>
-    <script defer src="/track.js" data-endpoint="/track"></script>
+    <script defer src="/navprobe.js" data-endpoint="/navprobe"></script>
   </head>
   <body>fixture</body>
 </html>`;
@@ -35,10 +35,10 @@ const FIXTURE = `<!doctype html>
 /** Opens the fixture and returns the beacons it sent, initial one included. */
 async function openFixture(page: Page): Promise<Record<string, unknown>[]> {
   const beacons = await collectBeacons(page);
-  await page.route("**/tracker-fixture*", (route) =>
+  await page.route("**/navprobe-fixture*", (route) =>
     route.fulfill({ contentType: "text/html", body: FIXTURE }),
   );
-  await page.goto("/tracker-fixture");
+  await page.goto("/navprobe-fixture");
   await expect.poll(() => beacons.length).toBe(1);
   return beacons;
 }
@@ -62,7 +62,7 @@ test("a script tag reports the document and each URL change once", async ({
   ]);
   expect(beacons[0]).toMatchObject({
     v: 1,
-    path: "/tracker-fixture",
+    path: "/navprobe-fixture",
     title: "Tracker fixture",
     nav: "load",
   });
@@ -84,7 +84,7 @@ test("a script tag reports the document and each URL change once", async ({
   await page.goBack();
   await expect.poll(() => beacons.length).toBe(3);
   expect(beacons[2]).toMatchObject({
-    path: "/tracker-fixture",
+    path: "/navprobe-fixture",
     nav: "traverse",
   });
 });
@@ -118,8 +118,8 @@ test("a domain gate keeps the beacon off other hosts", async ({ page }) => {
     route.fulfill({
       contentType: "text/html",
       body: FIXTURE.replace(
-        'data-endpoint="/track"',
-        'data-endpoint="/track" data-domains="unrom.com"',
+        'data-endpoint="/navprobe"',
+        'data-endpoint="/navprobe" data-domains="unrom.com"',
       ),
     }),
   );
@@ -132,23 +132,23 @@ test("a domain gate keeps the beacon off other hosts", async ({ page }) => {
 test("the layout installs the first-party beacon", async ({ request }) => {
   const html = await (await request.get("/")).text();
 
-  expect(html).toContain('src="/track.js"');
+  expect(html).toContain('src="/navprobe.js"');
   expect(html).toContain('data-domains="unrom.com"');
   // The analytics instance must not be loaded into the page any more.
   expect(html).not.toContain("stats.unrom.com/script.js");
 });
 
 test("the beacon file and endpoint are served", async ({ request }) => {
-  const script = await request.get("/track.js");
+  const script = await request.get("/navprobe.js");
   expect(script.status()).toBe(200);
   expect(script.headers()["content-type"]).toContain("javascript");
 
-  const malformed = await request.post("/track", {
+  const malformed = await request.post("/navprobe", {
     data: { visit: "too-short" },
   });
   expect(malformed.status()).toBe(400);
 
-  const protocolRelative = await request.post("/track", {
+  const protocolRelative = await request.post("/navprobe", {
     data: {
       visit: "5a0f9c0e-1a9b-4a70-9f1e-4b0f2c3a5d7e",
       path: "//evil.example",
@@ -156,7 +156,7 @@ test("the beacon file and endpoint are served", async ({ request }) => {
   });
   expect(protocolRelative.status()).toBe(400);
 
-  const accepted = await request.post("/track", {
+  const accepted = await request.post("/navprobe", {
     data: {
       v: 1,
       visit: "5a0f9c0e-1a9b-4a70-9f1e-4b0f2c3a5d7e",

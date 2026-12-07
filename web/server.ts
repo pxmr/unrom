@@ -31,7 +31,7 @@ app.use((_req, res, next) => {
   next();
 });
 
-// Pageviews arrive from `public/track.js` as a same-origin beacon, so the
+// Pageviews arrive from `public/navprobe.js` as a same-origin beacon, so the
 // browser never talks to the analytics instance directly. This handler
 // validates the event and forwards it to Umami; the reader's response is sent
 // first and a failed forward only logs, because a pageview is worth less than
@@ -129,7 +129,7 @@ function clientAddress(req: Request): string {
   return first || req.ip || "";
 }
 
-app.post("/track", express.json({ limit: "4kb" }), (req, res) => {
+app.post("/navprobe", express.json({ limit: "4kb" }), (req, res) => {
   const view = parsePageView(req.body);
   const userAgent = req.get("user-agent") ?? "";
   if (!view) {

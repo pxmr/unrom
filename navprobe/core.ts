@@ -19,12 +19,12 @@ export function start(fields: readonly Field[]): void {
   if (!script) return;
 
   const config: Config = {
-    endpoint: script.getAttribute("data-endpoint") || "/track",
+    endpoint: script.getAttribute("data-endpoint") || "/navprobe",
     domains: (script.getAttribute("data-domains") || "")
       .split(",")
       .map((host) => host.trim())
       .filter(Boolean),
-    namespace: script.getAttribute("data-namespace") || "track",
+    namespace: script.getAttribute("data-namespace") || "navprobe",
   };
 
   // Opt-out for previews and other hosts that happen to load the page.

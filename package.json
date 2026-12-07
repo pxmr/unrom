@@ -14,14 +14,14 @@
     "web",
     "server",
     "contract",
-    "track"
+    "navprobe"
   ],
   "scripts": {
     "dev": "node --disable-warning=ExperimentalWarning scripts/dev.ts",
     "dev:host": "node --disable-warning=ExperimentalWarning scripts/dev.ts --host",
     "build": "npm run build --workspace web",
     "preview": "npm run preview --workspace web",
-    "check": "npm run typecheck --workspace web && npm run check --workspace server && npm run check --workspace contract && npm run check --workspace track && npm run check:scripts",
+    "check": "npm run typecheck --workspace web && npm run check --workspace server && npm run check --workspace contract && npm run check --workspace navprobe && npm run check:scripts",
     "check:scripts": "tsc -p scripts",
     "check:sources": "npm run check:sources --workspace server",
     "check:vendor-support": "npm run check:vendor-support --workspace server",
@@ -36,7 +36,7 @@
     "audit": "npm audit --omit=dev",
     "audit:all": "npm audit",
     "hooks": "git config core.hooksPath .githooks",
-    "test": "npm run test:scripts && npm run test --workspace track && npm run test --workspace server",
+    "test": "npm run test:scripts && npm run test --workspace navprobe && npm run test --workspace server",
     "test:scripts": "node --disable-warning=ExperimentalWarning --test scripts/*.test.ts",
     "test:e2e": "playwright test",
     "ingest": "npm run ingest --workspace server",
@@ -46,7 +46,7 @@
     "registry:suggest": "npm run registry:suggest --workspace server",
     "api": "npm run start --workspace server",
     "catalog:report": "npm run catalog:report --workspace server",
-    "test:track": "npm run test --workspace track"
+    "test:navprobe": "npm run test --workspace navprobe"
   },
   "allowScripts": {
     "esbuild": true

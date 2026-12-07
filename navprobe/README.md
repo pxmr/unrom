@@ -12,17 +12,17 @@ in. Every deployment supplies its own selection and output path.
 ```html
 <script
   defer
-  src="/track.js"
-  data-endpoint="/track"
+  src="/navprobe.js"
+  data-endpoint="/navprobe"
   data-domains="example.com"
 ></script>
 ```
 
-| Attribute        | Default  | Meaning                                     |
-| ---------------- | -------- | ------------------------------------------- |
-| `data-endpoint`  | `/track` | Where the beacon is POSTed                  |
-| `data-domains`   | any      | Comma-separated hostnames allowed to report |
-| `data-namespace` | `track`  | Prefix for storage keys                     |
+| Attribute        | Default     | Meaning                                     |
+| ---------------- | ----------- | ------------------------------------------- |
+| `data-endpoint`  | `/navprobe` | Where the beacon is POSTed                  |
+| `data-domains`   | any         | Comma-separated hostnames allowed to report |
+| `data-namespace` | `navprobe`  | Prefix for storage keys                     |
 
 One event is sent per committed URL change, as JSON:
 
@@ -84,7 +84,7 @@ there is no persistent identifier.
 ## Build
 
 ```sh
-node build.ts --fields path,title,visit --out public/track.js
+node build.ts --fields path,title,visit --out public/navprobe.js
 ```
 
 | Flag         | Default      | Meaning                                        |
@@ -92,7 +92,7 @@ node build.ts --fields path,title,visit --out public/track.js
 | `--fields`   | required     | Comma-separated field names                    |
 | `--out`      | required     | Artifact path                                  |
 | `--manifest` | `<out>.json` | Manifest path (fields, privacy, sizes, sha256) |
-| `--name`     | `track`      | Banner label in the artifact                   |
+| `--name`     | `navprobe`   | Banner label in the artifact                   |
 | `--budget`   | `4096`       | Gzip budget in bytes; the build fails above it |
 
 The build validates names and dependencies, generates an entry importing only
