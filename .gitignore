@@ -11,3 +11,4 @@ blob-report/
 !.env.example
 .DS_Store
 /web/public/track.js
+/web/track/manifest.json

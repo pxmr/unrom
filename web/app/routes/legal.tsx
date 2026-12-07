@@ -115,12 +115,13 @@ export default function LegalRoute() {
           <dt className="text-muted-foreground">Analytics</dt>
           <dd className="text-muted-foreground">
             Page views are reported to unrom's own endpoint on this site, not by
-            loading a script from a third party. A random session identifier is
-            stored in your browser's session storage and lasts until you close
-            the tab; it is not a cookie and it does not persist across visits.
-            Each view records page URL, referrer, title, screen size, and
-            language, which unrom's server forwards with your IP address and
-            browser identification to a self-hosted Umami instance at{" "}
+            loading a script from a third party. A random visit identifier is
+            stored in your browser's session storage and shared between the
+            unrom tabs you have open at the same time; it is discarded when they
+            close, is not a cookie, and does not persist across visits. Each
+            view records page URL, referrer, title, screen size, and language,
+            which unrom's server forwards with your IP address and browser
+            identification to a self-hosted Umami instance at{" "}
             <a
               href="https://stats.unrom.com"
               target="_blank"

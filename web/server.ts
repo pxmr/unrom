@@ -42,8 +42,9 @@ const UMAMI_WEBSITE_ID =
 const TRACK_HOSTNAME = process.env.TRACK_HOSTNAME ?? "unrom.com";
 
 interface PageView {
-  session: string;
-  url: string;
+  visit: string;
+  path: string;
+  query: string;
   title: string;
   referrer: string;
   screen: string;
@@ -65,15 +66,25 @@ function hasControlCharacter(value: string): boolean {
 function parsePageView(body: unknown): PageView | null {
   if (!body || typeof body !== "object") return null;
   const value = body as Record<string, unknown>;
-  const session = value.session;
-  const url = value.url;
-  if (typeof session !== "string" || !ID_PATTERN.test(session)) return null;
+  const visit = value.visit;
+  const path = value.path;
+  const query = value.query;
+  if (typeof visit !== "string" || !ID_PATTERN.test(visit)) return null;
   if (
-    typeof url !== "string" ||
-    url.length > 512 ||
-    !url.startsWith("/") ||
-    url.startsWith("//") ||
-    hasControlCharacter(url)
+    typeof path !== "string" ||
+    path.length > 512 ||
+    !path.startsWith("/") ||
+    path.startsWith("//") ||
+    hasControlCharacter(path)
+  ) {
+    return null;
+  }
+  if (
+    query !== undefined &&
+    (typeof query !== "string" ||
+      query.length > 512 ||
+      (query !== "" && !query.startsWith("?")) ||
+      hasControlCharacter(query))
   ) {
     return null;
   }
@@ -82,8 +93,9 @@ function parsePageView(body: unknown): PageView | null {
     return typeof field === "string" ? field.slice(0, max) : "";
   };
   return {
-    session,
-    url,
+    visit,
+    path,
+    query: typeof query === "string" ? query : "",
     title: text("title", 200),
     referrer: text("referrer", 512),
     screen: text("screen", 20),
@@ -132,14 +144,14 @@ app.post("/track", express.json({ limit: "4kb" }), (req, res) => {
   const payload = {
     website: UMAMI_WEBSITE_ID,
     hostname: TRACK_HOSTNAME,
-    url: view.url,
+    url: view.path + view.query,
     title: view.title,
     referrer: view.referrer,
     screen: view.screen,
     language: view.language,
     // Umami treats this as the visitor's distinct id. It is per-visit, so two
-    // visits never share a visitor unless the tab is duplicated.
-    id: view.session,
+    // visits never share a visitor unless a tab is duplicated.
+    id: view.visit,
   };
 
   void fetch(`${UMAMI_URL}/api/send`, {

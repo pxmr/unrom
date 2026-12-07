@@ -35,7 +35,7 @@
     "audit": "npm audit --omit=dev",
     "audit:all": "npm audit",
     "hooks": "git config core.hooksPath .githooks",
-    "test": "npm run test:scripts && npm run test --workspace server",
+    "test": "npm run test:scripts && npm run test:track && npm run test --workspace server",
     "test:scripts": "node --disable-warning=ExperimentalWarning --test scripts/*.test.ts",
     "test:e2e": "playwright test",
     "ingest": "npm run ingest --workspace server",
@@ -44,7 +44,8 @@
     "refresh:auto": "bash scripts/refresh-data.sh",
     "registry:suggest": "npm run registry:suggest --workspace server",
     "api": "npm run start --workspace server",
-    "catalog:report": "npm run catalog:report --workspace server"
+    "catalog:report": "npm run catalog:report --workspace server",
+    "test:track": "node --disable-warning=ExperimentalWarning --test web/track/*.test.ts"
   },
   "allowScripts": {
     "esbuild": true

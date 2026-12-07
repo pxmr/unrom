@@ -131,7 +131,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
         {/* First-party pageview beacon. It observes navigations in the browser
             and posts to unrom's own endpoint, so no analytics host is loaded
-            into the page. See public/track.js for the contract. */}
+            into the page. The fields it collects are chosen at build time; see
+            web/track/README.md. */}
         <script
           defer
           src="/track.js"

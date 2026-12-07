@@ -32,31 +32,49 @@ const FIXTURE = `<!doctype html>
   <body>fixture</body>
 </html>`;
 
-test("a script tag reports the document and each URL change once", async ({
-  page,
-}) => {
+/** Opens the fixture and returns the beacons it sent, initial one included. */
+async function openFixture(page: Page): Promise<Record<string, unknown>[]> {
   const beacons = await collectBeacons(page);
   await page.route("**/tracker-fixture*", (route) =>
     route.fulfill({ contentType: "text/html", body: FIXTURE }),
   );
-
   await page.goto("/tracker-fixture");
   await expect.poll(() => beacons.length).toBe(1);
+  return beacons;
+}
+
+test("a script tag reports the document and each URL change once", async ({
+  page,
+}) => {
+  const beacons = await openFixture(page);
+
+  // Exactly the fields this build selects, nothing else.
+  expect(Object.keys(beacons[0]).sort()).toEqual([
+    "elapsed",
+    "language",
+    "nav",
+    "path",
+    "screen",
+    "tab",
+    "title",
+    "v",
+    "visit",
+  ]);
   expect(beacons[0]).toMatchObject({
     v: 1,
-    url: "/tracker-fixture",
+    path: "/tracker-fixture",
     title: "Tracker fixture",
+    nav: "load",
   });
-  expect(beacons[0].session).toMatch(/^[\w-]{8,64}$/);
-  expect(beacons[0]).not.toHaveProperty("id");
-  // Session-only: nothing persists beyond the tab.
-  expect(
-    await page.evaluate(() => localStorage.getItem("track.visitor")),
-  ).toBeNull();
+  expect(beacons[0].visit).toMatch(/^[\w-]{8,64}$/);
 
   await page.evaluate(() => history.pushState({}, "", "/devices?q=pixel"));
   await expect.poll(() => beacons.length).toBe(2);
-  expect(beacons[1].url).toBe("/devices?q=pixel");
+  expect(beacons[1]).toMatchObject({
+    path: "/devices",
+    query: "?q=pixel",
+    nav: "push",
+  });
 
   // The same URL twice is one pageview, not two.
   await page.evaluate(() => history.replaceState({}, "", "/devices?q=pixel"));
@@ -65,7 +83,33 @@ test("a script tag reports the document and each URL change once", async ({
 
   await page.goBack();
   await expect.poll(() => beacons.length).toBe(3);
-  expect(beacons[2].url).toBe("/tracker-fixture");
+  expect(beacons[2]).toMatchObject({
+    path: "/tracker-fixture",
+    nav: "traverse",
+  });
+});
+
+test("open tabs share one visit, and a closed one starts fresh", async ({
+  context,
+  page,
+}) => {
+  const first = await openFixture(page);
+
+  const second = await context.newPage();
+  const secondBeacons = await openFixture(second);
+  expect(secondBeacons[0].visit).toBe(first[0].visit);
+
+  // Reloading keeps the visit: sessionStorage outlives the document.
+  await page.reload();
+  await expect.poll(() => first.length).toBe(2);
+  expect(first[1].visit).toBe(first[0].visit);
+
+  await page.close();
+  await second.close();
+
+  const third = await context.newPage();
+  const thirdBeacons = await openFixture(third);
+  expect(thirdBeacons[0].visit).not.toBe(first[0].visit);
 });
 
 test("a domain gate keeps the beacon off other hosts", async ({ page }) => {
@@ -94,25 +138,37 @@ test("the layout installs the first-party beacon", async ({ request }) => {
   expect(html).not.toContain("stats.unrom.com/script.js");
 });
 
-test("the beacon file and endpoint are served", async ({ page, request }) => {
+test("the beacon file and endpoint are served", async ({ request }) => {
   const script = await request.get("/track.js");
   expect(script.status()).toBe(200);
   expect(script.headers()["content-type"]).toContain("javascript");
 
   const malformed = await request.post("/track", {
-    data: { id: "too-short" },
+    data: { visit: "too-short" },
   });
   expect(malformed.status()).toBe(400);
+
+  const protocolRelative = await request.post("/track", {
+    data: {
+      visit: "5a0f9c0e-1a9b-4a70-9f1e-4b0f2c3a5d7e",
+      path: "//evil.example",
+    },
+  });
+  expect(protocolRelative.status()).toBe(400);
 
   const accepted = await request.post("/track", {
     data: {
       v: 1,
-      session: "5a0f9c0e-1a9b-4a70-9f1e-4b0f2c3a5d7e",
-      url: "/devices/google/akita",
+      visit: "5a0f9c0e-1a9b-4a70-9f1e-4b0f2c3a5d7e",
+      tab: "0b3c1f6a-6a54-4a2e-8a45-6f0f2ba6d8c1",
+      path: "/devices/google/akita",
+      query: "?q=pixel",
       title: "Pixel 8a",
       referrer: `${WEB_URL}/`,
       screen: "1280x720",
       language: "en-GB",
+      nav: "push",
+      elapsed: 1200,
     },
   });
   expect(accepted.status()).toBe(204);

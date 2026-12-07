@@ -10,3 +10,4 @@ package-lock.json
 /seo-audit/
 web/app/components/ui/
 web/public/track.js
+web/track/manifest.json
