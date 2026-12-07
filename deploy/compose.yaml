@@ -7,9 +7,8 @@
 # image, so a deploy is
 # just `pull` + `up -d`. The API serves the built SQLite/JSON from the image.
 #
-# `--profile deploy` adds freshdock, which updates the stack by pulling new
-# images from the registry (no inbound access, no SSH credentials). Give it a
-# writable Docker socket; healthchecks gate updates and enable rollback.
+# The edge host's edge-apps timer applies new digests: it pulls, recreates
+# health-gated, and rolls back a failed apply.
 
 name: unrom
 
@@ -34,9 +33,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
-    labels:
-      - "freshdock.enable=true"
-      - "freshdock.mode=live"
     restart: unless-stopped
 
   web:
@@ -66,9 +62,6 @@ services:
         # The loaders query the API per request; wait until it is actually
         # serving so the first pages cannot fail or render an empty dataset.
         condition: service_healthy
-    labels:
-      - "freshdock.enable=true"
-      - "freshdock.mode=live"
     restart: unless-stopped
 
   # Optional bundled reverse proxy. Skip it if the host already runs one.
@@ -85,18 +78,6 @@ services:
     depends_on:
       - web
       - api
-    restart: unless-stopped
-
-  # Pull-based auto-updater (opt-in): recreates api/web when a new image is
-  # published. Needs a writable Docker socket.
-  freshdock:
-    image: ghcr.io/turbootzz/freshdock:latest
-    profiles: ["deploy"]
-    command: ["run"]
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    labels:
-      - "freshdock.mode=off"
     restart: unless-stopped
 
 volumes:

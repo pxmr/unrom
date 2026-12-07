@@ -47,7 +47,7 @@ npm run refresh        # ingest → checks → build → verify → prints chang
 git diff --stat data/  # review what the sources changed
 git add data/ server/reference-overrides.json server/source-health.json server/vendor-support.json
 git commit -s -m "chore(data): refresh source snapshots"
-git push               # images.yml builds and freshdock deploys
+git push               # images.yml builds, the edge host deploys
 ```
 
 It exits non-zero while a source is stale or unreachable, even though everything
@@ -125,11 +125,10 @@ npm run registry:suggest -- asus    # paste-ready entries for one vendor
   `latest`. Tests and typechecks run in CI (`.github/workflows/ci.yml`); run
   `npm run verify` locally, or `npm run verify:all` to include the browser
   suite.
-- **Deploy is pull-based**: the server runs [freshdock](https://github.com/Turbootzz/freshdock)
-  (`--profile deploy`), which recreates `api`/`web` when a new image is
-  published. No SSH credentials or inbound access; healthchecks gate updates and
-  roll back a broken image. `git pull` is only needed when the compose file or
-  Caddyfile changes.
+- **Deploy is pull-based**: the edge host's `edge-apps` timer pulls the images
+  and recreates `api`/`web` health-gated, rolling back a failed apply. No SSH
+  credentials or inbound access. `git pull` is only needed when the compose file
+  or Caddyfile changes.
 - **Refresh data**: `npm run refresh` for the reviewed local flow, or
   `scripts/refresh-data.sh` when scheduled. Pushes to `main` build and deploy the
   images; there is no GitHub refresh job.

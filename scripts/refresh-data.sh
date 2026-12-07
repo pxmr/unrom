@@ -264,7 +264,7 @@ git commit -s -m "chore(data): refresh source snapshots" -- "${snapshot_paths[@]
 if [ "$do_push" = 1 ]; then
   log "pushing"
   git push
-  log "published; the images workflow will build and freshdock will deploy"
+  log "published; the images workflow will build and the edge host will deploy"
   pushed=true
 else
   log "commit created; push skipped (--no-push)"
