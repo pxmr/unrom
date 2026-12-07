@@ -1,5 +1,5 @@
 import { createRequestHandler } from "@react-router/express";
-import express from "express";
+import express, { type Request } from "express";
 import { Readable } from "node:stream";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -29,6 +29,133 @@ app.disable("x-powered-by");
 app.use((_req, res, next) => {
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   next();
+});
+
+// Pageviews arrive from `public/track.js` as a same-origin beacon, so the
+// browser never talks to the analytics instance directly. This handler
+// validates the event and forwards it to Umami; the reader's response is sent
+// first and a failed forward only logs, because a pageview is worth less than
+// the page.
+const UMAMI_URL = process.env.UMAMI_URL ?? "https://stats.unrom.com";
+const UMAMI_WEBSITE_ID =
+  process.env.UMAMI_WEBSITE_ID ?? "d94ac089-b728-4feb-9833-bab08f629ad5";
+const TRACK_HOSTNAME = process.env.TRACK_HOSTNAME ?? "unrom.com";
+
+interface PageView {
+  session: string;
+  url: string;
+  title: string;
+  referrer: string;
+  screen: string;
+  language: string;
+}
+
+const ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
+const BOT_PATTERN =
+  /bot\b|crawl|spider|slurp|headless|lighthouse|preview|monitor|curl|wget|python-requests|axios|node-fetch/i;
+
+function hasControlCharacter(value: string): boolean {
+  for (const character of value) {
+    const code = character.codePointAt(0) ?? 0;
+    if (code < 0x20 || code === 0x7f) return true;
+  }
+  return false;
+}
+
+function parsePageView(body: unknown): PageView | null {
+  if (!body || typeof body !== "object") return null;
+  const value = body as Record<string, unknown>;
+  const session = value.session;
+  const url = value.url;
+  if (typeof session !== "string" || !ID_PATTERN.test(session)) return null;
+  if (
+    typeof url !== "string" ||
+    url.length > 512 ||
+    !url.startsWith("/") ||
+    url.startsWith("//") ||
+    hasControlCharacter(url)
+  ) {
+    return null;
+  }
+  const text = (key: string, max: number): string => {
+    const field = value[key];
+    return typeof field === "string" ? field.slice(0, max) : "";
+  };
+  return {
+    session,
+    url,
+    title: text("title", 200),
+    referrer: text("referrer", 512),
+    screen: text("screen", 20),
+    language: text("language", 35),
+  };
+}
+
+// The beacon path is public, like Umami's own. A small per-address budget keeps
+// a misbehaving script or a scraper from turning it into a write amplifier.
+const TRACK_WINDOW_MS = 60_000;
+const TRACK_LIMIT = 60;
+const trackHits = new Map<string, { count: number; reset: number }>();
+
+function allowTrack(address: string): boolean {
+  const now = Date.now();
+  const entry = trackHits.get(address);
+  if (!entry || entry.reset <= now) {
+    if (trackHits.size > 10_000) trackHits.clear();
+    trackHits.set(address, { count: 1, reset: now + TRACK_WINDOW_MS });
+    return true;
+  }
+  entry.count += 1;
+  return entry.count <= TRACK_LIMIT;
+}
+
+function clientAddress(req: Request): string {
+  const forwarded = req.headers["x-forwarded-for"];
+  const first = (Array.isArray(forwarded) ? forwarded[0] : forwarded)
+    ?.split(",")[0]
+    ?.trim();
+  return first || req.ip || "";
+}
+
+app.post("/track", express.json({ limit: "4kb" }), (req, res) => {
+  const view = parsePageView(req.body);
+  const userAgent = req.get("user-agent") ?? "";
+  if (!view) {
+    res.status(400).type("text/plain").send("Bad Request");
+    return;
+  }
+  res.status(204).end();
+  if (!UMAMI_URL || BOT_PATTERN.test(userAgent)) return;
+  const address = clientAddress(req);
+  if (!allowTrack(address)) return;
+
+  const payload = {
+    website: UMAMI_WEBSITE_ID,
+    hostname: TRACK_HOSTNAME,
+    url: view.url,
+    title: view.title,
+    referrer: view.referrer,
+    screen: view.screen,
+    language: view.language,
+    // Umami treats this as the visitor's distinct id. It is per-visit, so two
+    // visits never share a visitor unless the tab is duplicated.
+    id: view.session,
+  };
+
+  void fetch(`${UMAMI_URL}/api/send`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-umami-website-id": UMAMI_WEBSITE_ID,
+      "x-umami-hostname": TRACK_HOSTNAME,
+      "x-forwarded-for": address,
+      "user-agent": userAgent,
+    },
+    body: JSON.stringify({ type: "event", payload }),
+    signal: AbortSignal.timeout(5_000),
+  }).catch((error) => {
+    console.error("[web] analytics forward failed", error);
+  });
 });
 
 app.use("/api", async (req, res) => {

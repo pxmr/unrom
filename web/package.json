@@ -8,8 +8,9 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "react-router dev",
-    "build": "react-router build",
+    "build:track": "tsc -p track && node --disable-warning=ExperimentalWarning track/check-size.ts",
+    "dev": "npm run build:track && react-router dev",
+    "build": "npm run build:track && react-router build",
     "start": "node --disable-warning=ExperimentalWarning server.ts",
     "preview": "vite preview --outDir build/client",
     "lint": "eslint .",

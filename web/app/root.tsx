@@ -129,10 +129,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
         <Links />
+        {/* First-party pageview beacon. It observes navigations in the browser
+            and posts to unrom's own endpoint, so no analytics host is loaded
+            into the page. See public/track.js for the contract. */}
         <script
           defer
-          src="https://stats.unrom.com/script.js"
-          data-website-id="d94ac089-b728-4feb-9833-bab08f629ad5"
+          src="/track.js"
+          data-endpoint="/track"
           data-domains="unrom.com"
         />
         {/* Tables ship every row but hide the ones past the first page. Without

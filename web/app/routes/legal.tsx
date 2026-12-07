@@ -114,7 +114,13 @@ export default function LegalRoute() {
 
           <dt className="text-muted-foreground">Analytics</dt>
           <dd className="text-muted-foreground">
-            A self-hosted Umami instance at{" "}
+            Page views are reported to unrom's own endpoint on this site, not by
+            loading a script from a third party. A random session identifier is
+            stored in your browser's session storage and lasts until you close
+            the tab; it is not a cookie and it does not persist across visits.
+            Each view records page URL, referrer, title, screen size, and
+            language, which unrom's server forwards with your IP address and
+            browser identification to a self-hosted Umami instance at{" "}
             <a
               href="https://stats.unrom.com"
               target="_blank"
@@ -122,13 +128,11 @@ export default function LegalRoute() {
               className="hover:text-foreground hover:underline"
             >
               stats.unrom.com
-            </a>{" "}
-            records page URL, referrer, title, screen size, language, browser,
-            operating system, device type, and country. It is cookieless. Umami
-            uses the IP address to derive the country; the analytics database
-            does not store the IP address. The access logs described above do
-            retain it for up to 30 days. Purpose: audience measurement. Legal
-            basis: legitimate interest. Retention: up to 12 months.
+            </a>
+            . That instance derives the country from the IP address and does not
+            store it; it also records browser, operating system, and device
+            type. Purpose: audience measurement. Legal basis: legitimate
+            interest. Retention: up to 12 months.
           </dd>
 
           <dt className="text-muted-foreground">Recipients</dt>

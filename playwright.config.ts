@@ -27,7 +27,8 @@ export default defineConfig({
     {
       command: "npm run build --workspace web && npm run start --workspace web",
       url: WEB_URL,
-      env: { API_URL, PORT: WEB_PORT, HOST: "127.0.0.1" },
+      // A test run never forwards pageviews to a real analytics instance.
+      env: { API_URL, PORT: WEB_PORT, HOST: "127.0.0.1", UMAMI_URL: "" },
       timeout: 120_000,
     },
   ],

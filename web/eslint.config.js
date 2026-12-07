@@ -4,7 +4,14 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["build/**", ".react-router/**", "app/components/ui/**"] },
+  {
+    ignores: [
+      "build/**",
+      ".react-router/**",
+      "public/**",
+      "app/components/ui/**",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   jsxA11y.flatConfigs.recommended,
