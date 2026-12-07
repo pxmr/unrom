@@ -82,9 +82,10 @@ async function open(page: Page): Promise<Record<string, unknown>> {
   return beacons[before];
 }
 
-test("the id build actually contains the id code", () => {
-  expect(source).toContain("sessionStorage");
+test("the id build coordinates over BroadcastChannel and stores nothing", () => {
   expect(source).toContain("BroadcastChannel");
+  expect(source).not.toContain("sessionStorage");
+  expect(source).not.toContain("localStorage");
 });
 
 test("open tabs share one visit, and closing them starts a new one", async ({
@@ -101,11 +102,12 @@ test("open tabs share one visit, and closing them starts a new one", async ({
   // A tab is its own document, so it has its own tab id.
   expect(secondBeacon.tab).not.toBe(first.tab);
 
-  // Reloading keeps both ids: sessionStorage outlives the document.
+  // Reloading one page keeps the shared visit but makes a new document, so its
+  // tab id changes.
   await page.reload();
   await expect.poll(() => beacons.length).toBe(3);
   expect(beacons[2].visit).toBe(first.visit);
-  expect(beacons[2].tab).toBe(first.tab);
+  expect(beacons[2].tab).not.toBe(first.tab);
 
   await page.close();
   await second.close();
@@ -114,4 +116,22 @@ test("open tabs share one visit, and closing them starts a new one", async ({
   const third = await context.newPage();
   const thirdBeacon = await open(third);
   expect(thirdBeacon.visit).not.toBe(first.visit);
+});
+
+test("reloading the only open page starts a new visit", async ({ page }) => {
+  const first = await open(page);
+  await page.reload();
+  await expect.poll(() => beacons.length).toBe(2);
+  expect(beacons[1].visit).not.toBe(first.visit);
+});
+
+test("simultaneously opened tabs elect one visit", async ({
+  context,
+  page,
+}) => {
+  const second = await context.newPage();
+  await Promise.all([page.goto(`${origin}/`), second.goto(`${origin}/`)]);
+  await expect.poll(() => beacons.length).toBe(2);
+  const [a, b] = beacons;
+  expect(a.visit).toBe(b.visit);
 });

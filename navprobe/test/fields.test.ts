@@ -72,9 +72,8 @@ test("every field is well formed and registered under its own key", () => {
   }
 });
 
-test("only ids touch device storage", () => {
+test("no field stores anything on the device", () => {
   for (const [name, field] of Object.entries(FIELDS)) {
-    const expected = name === "tab" || name === "visit" ? "storage" : "none";
-    assert.equal(field.privacy, expected, name);
+    assert.equal(field.privacy, "none", name);
   }
 });

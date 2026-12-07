@@ -77,14 +77,17 @@ not selected is not bundled: the served file contains no code that reads it.
 | `tab`      | storage | `tab`      | Random per document, in `sessionStorage`                           |
 | `visit`    | storage | `visit`    | Shared by open tabs via `BroadcastChannel`; ends with the last tab |
 
-`visit` is not a timer: a tab asks other tabs for the open visit and adopts it,
-or mints one. Nothing survives the last tab, so a restart is a new visit, and
-there is no persistent identifier.
+`visit` is not a timer and stores nothing: a page asks the origin's other open
+pages for an open visit and adopts it, or elects one when several start at the
+same time. A visit lasts while at least one page holding it is alive, so
+reloading the only open page starts a new one; reloading with another page open
+keeps the visit, while `tab` changes because a reload is a new document.
 
 Identifier code lives in `ids.ts`, imported only when `tab` or `visit` is
-selected. A build with neither contains no storage API and no
-`BroadcastChannel` — verifiable in the bytes, not just at runtime — which is
-what makes a storage-free, consent-free deployment possible.
+selected; a build with neither contains neither. Because the identifiers live in
+memory, no build contains a storage API at all — the artifact cannot write to
+the device, which keeps it outside the "storage on terminal equipment" consent
+rule.
 
 ## Build
 

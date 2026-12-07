@@ -1,46 +1,62 @@
 // Identifier fields. This module is imported only when the build selects
-// `tab` or `visit`, so a build without identifiers contains no storage or
-// BroadcastChannel code at all.
+// `tab` or `visit`, so a build without identifiers contains neither code.
 //
-// `tab` is random per document. `visit` is random per visit and shared with
-// every open tab of the origin: a tab adopts an existing visit through
-// BroadcastChannel, or mints one. Nothing persists after the last tab closes,
-// so there is no timer and no persistent identifier.
+// Neither identifier is ever stored: `tab` is a random value for the current
+// document, and `visit` lives in memory and is shared with the origin's other
+// open pages through BroadcastChannel. A visit therefore lasts as long as at
+// least one page holding it is alive; reloading the only open page starts a
+// new one. Nothing is written to localStorage or sessionStorage, which keeps
+// the beacon outside the "storage on terminal equipment" consent rule.
 
-const VISIT_TIMEOUT_MS = 60;
+const ELECTION_MS = 80;
 
-export function resolveTab(namespace: string): string | undefined {
-  const area = safeSession();
-  if (!area) return undefined;
-  const key = `${namespace}.tab`;
-  const existing = read(area, key);
-  if (existing) return existing;
-  const id = mint();
-  write(area, key, id);
-  return id;
+/** Random per document. No persistence, so a reload is a new document. */
+export function resolveTab(): string {
+  return mint();
 }
 
 export function resolveVisit(namespace: string): Promise<string> {
-  const area = safeSession();
-  const key = `${namespace}.visit`;
-  const stored = area ? read(area, key) : undefined;
-  if (stored) {
-    hold(namespace, stored);
-    return Promise.resolve(stored);
-  }
-
   const shared = channel(namespace);
-  if (!shared) {
-    const id = mint();
-    if (area) write(area, key, id);
-    return Promise.resolve(id);
-  }
+  let candidate = mint();
+  if (!shared) return Promise.resolve(candidate);
 
-  return ask(shared).then((existing) => {
-    const id = existing ?? mint();
-    if (area) write(area, key, id);
-    hold(namespace, id);
-    return id;
+  return new Promise((resolve) => {
+    let settled = false;
+    let answer: (event: MessageEvent) => void = () => {};
+
+    const finish = (id: string, announce: boolean) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      shared.removeEventListener("message", onMessage);
+      shared.removeEventListener("message", answer);
+      hold(shared, id);
+      if (announce) shared.postMessage({ type: "have", visit: id });
+      resolve(id);
+    };
+
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data as { type?: string; visit?: unknown };
+      if (typeof data?.visit !== "string") return;
+      if (data.type === "have") finish(data.visit, false);
+      // Tabs that have not settled yet announce their candidate; everyone
+      // keeps the lowest, so simultaneous openers agree on one id.
+      else if (data.type === "candidate" && data.visit < candidate)
+        candidate = data.visit;
+    };
+
+    answer = (event: MessageEvent) => {
+      if (settled) return;
+      const data = event.data as { type?: string };
+      if (data?.type === "who")
+        shared.postMessage({ type: "candidate", visit: candidate });
+    };
+
+    const timer = setTimeout(() => finish(candidate, true), ELECTION_MS);
+
+    shared.addEventListener("message", onMessage);
+    shared.addEventListener("message", answer);
+    shared.postMessage({ type: "who" });
   });
 }
 
@@ -61,28 +77,9 @@ function channel(namespace: string): BroadcastChannel | undefined {
   return shared ?? undefined;
 }
 
-function ask(shared: BroadcastChannel): Promise<string | undefined> {
-  return new Promise((resolve) => {
-    const finish = (value?: string) => {
-      clearTimeout(timer);
-      shared.removeEventListener("message", onMessage);
-      resolve(value);
-    };
-    const timer = setTimeout(() => finish(), VISIT_TIMEOUT_MS);
-    const onMessage = (event: MessageEvent) => {
-      const data = event.data as { type?: string; visit?: unknown };
-      if (data?.type === "have" && typeof data.visit === "string")
-        finish(data.visit);
-    };
-    shared.addEventListener("message", onMessage);
-    shared.postMessage({ type: "who" });
-  });
-}
-
-/** Answer later tabs so they adopt this visit instead of minting one. */
-function hold(namespace: string, id: string): void {
-  const shared = channel(namespace);
-  if (!shared || answering) return;
+/** Answer later pages so they adopt this visit instead of electing one. */
+function hold(shared: BroadcastChannel, id: string): void {
+  if (answering) return;
   answering = true;
   shared.addEventListener("message", (event: MessageEvent) => {
     const data = event.data as { type?: string };
@@ -95,30 +92,4 @@ function mint(): string {
     return crypto.randomUUID();
   }
   return `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
-}
-
-function read(area: Storage | undefined, key: string): string | undefined {
-  if (!area) return undefined;
-  try {
-    return area.getItem(key) ?? undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function write(area: Storage | undefined, key: string, value: string): void {
-  if (!area) return;
-  try {
-    area.setItem(key, value);
-  } catch {
-    // Private mode or disabled storage: the id still works for this document.
-  }
-}
-
-function safeSession(): Storage | undefined {
-  try {
-    return sessionStorage;
-  } catch {
-    return undefined;
-  }
 }

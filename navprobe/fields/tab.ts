@@ -1,9 +1,9 @@
 import type { Field } from "../types.ts";
 
-/** Random per document, from sessionStorage; no coordination, no timer. */
+/** Random per document, held in memory. */
 export const tab: Field = {
   key: "tab",
-  privacy: "storage",
+  privacy: "none",
   bytes: 60,
   collect: (env) => env.tab,
 };

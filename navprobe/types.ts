@@ -6,7 +6,8 @@ export type NavigationKind =
  * What enabling a field costs the reader, and therefore which disclosure the
  * build has to carry:
  *
- * - `none`: nothing is stored or read on the device.
+ * - `none`: nothing is stored or read on the device. Identifiers held in
+ *   memory and shared over BroadcastChannel count here.
  * - `storage`: device storage, discarded when the tab or app closes.
  * - `persistent`: device storage that survives a restart.
  */
