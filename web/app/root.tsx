@@ -129,22 +129,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
         <Links />
-        {/* Umami: a separate, self-hosted analytics setup with its own script
-            and reports. It shares no code or data with navprobe below. */}
+        {/* Self-hosted analytics: its own script, its own reports. */}
         <script
           defer
           src="https://stats.unrom.com/script.js"
           data-website-id="d94ac089-b728-4feb-9833-bab08f629ad5"
-          data-domains="unrom.com"
-        />
-        {/* navprobe: first-party pageview beacon in development. It observes
-            navigations and posts to unrom's own endpoint, which currently only
-            validates. The fields are chosen at build time; see
-            navprobe/README.md. */}
-        <script
-          defer
-          src="/navprobe.js"
-          data-endpoint="/navprobe"
           data-domains="unrom.com"
         />
         {/* Tables ship every row but hide the ones past the first page. Without

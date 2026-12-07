@@ -113,34 +113,22 @@ export default function LegalRoute() {
           </dd>
 
           <dt className="text-muted-foreground">Analytics</dt>
-          <dd className="space-y-2 text-muted-foreground">
-            <p>
-              A self-hosted Umami instance at{" "}
-              <a
-                href="https://stats.unrom.com"
-                target="_blank"
-                rel="noopener"
-                className="hover:text-foreground hover:underline"
-              >
-                stats.unrom.com
-              </a>{" "}
-              records page URL, referrer, title, screen size, language, browser,
-              operating system, device type, and country. It is cookieless.
-              Umami uses the IP address to derive the country; the analytics
-              database does not store the IP address. The access logs described
-              above do retain it for up to 30 days. Purpose: audience
-              measurement. Legal basis: legitimate interest. Retention: up to 12
-              months.
-            </p>
-            <p>
-              Separately, unrom's own script reports page views to an endpoint
-              on this site. It stores no identifier and sets no cookie: the
-              script keeps nothing on your device, and the server validates each
-              event and discards it. No report is produced and no Umami data
-              includes these events. Purpose: developing unrom's own
-              measurement. Legal basis: legitimate interest. Retention: none,
-              the events are not stored.
-            </p>
+          <dd className="text-muted-foreground">
+            A self-hosted Umami instance at{" "}
+            <a
+              href="https://stats.unrom.com"
+              target="_blank"
+              rel="noopener"
+              className="hover:text-foreground hover:underline"
+            >
+              stats.unrom.com
+            </a>{" "}
+            records page URL, referrer, title, screen size, language, browser,
+            operating system, device type, and country. It is cookieless. Umami
+            uses the IP address to derive the country; the analytics database
+            does not store the IP address. The access logs described above do
+            retain it for up to 30 days. Purpose: audience measurement. Legal
+            basis: legitimate interest. Retention: up to 12 months.
           </dd>
 
           <dt className="text-muted-foreground">Recipients</dt>

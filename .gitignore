@@ -10,5 +10,3 @@ blob-report/
 .env.*
 !.env.example
 .DS_Store
-/web/public/navprobe.js
-/web/navprobe-manifest.json

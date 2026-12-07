@@ -8,10 +8,12 @@
   "scripts": {
     "build": "node --disable-warning=ExperimentalWarning build.ts",
     "check": "tsc --noEmit",
-    "test": "node --disable-warning=ExperimentalWarning --test 'test/*.test.ts'"
+    "test": "node --disable-warning=ExperimentalWarning --test 'test/*.test.ts'",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "@playwright/test": "^1.63.0"
   }
 }

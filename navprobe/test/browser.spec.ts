@@ -30,7 +30,7 @@ test.beforeAll(async () => {
   const artifact = join(dir, "navprobe.js");
   execFileSync(process.execPath, [
     "--disable-warning=ExperimentalWarning",
-    resolve(process.cwd(), "navprobe/build.ts"),
+    resolve(process.cwd(), "build.ts"),
     "--fields",
     "path,tab,visit",
     "--out",
