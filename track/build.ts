@@ -1,35 +1,45 @@
-// Builds the beacon for one deployment: validates the selected field list,
-// generates an entry that imports only those fields, and bundles it with
-// esbuild so an unselected field is not in the served file at all.
+// Builds one beacon: validates the selected field list, generates an entry that
+// imports only those fields, and bundles it with esbuild so an unselected field
+// is not in the served file at all.
 //
-//   npm run build:track -- --fields path,title,visit
+//   node build.ts --fields path,title,visit --out public/track.js
 //
-// Outputs `public/track.js` and `track/manifest.json` (fields, sizes, hash).
+// Outputs the artifact and a manifest beside it (fields, privacy classes,
+// sizes, sha256). Nothing here knows which site it is building for.
 import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
 import { build } from "esbuild";
 
-import { DEFAULT_FIELDS, FIELDS } from "./registry.ts";
+import { FIELDS } from "./registry.ts";
 import { resolveSelection } from "./selection.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const OUT_FILE = `${here}/../public/track.js`;
-const MANIFEST_FILE = `${here}/manifest.json`;
 const BUDGET_BYTES = 4096;
 
 const args = process.argv.slice(2);
 const requested = readOption(args, "--fields");
+const out = readOption(args, "--out");
+const label = readOption(args, "--name") ?? "navprobe";
+const budget = Number(readOption(args, "--budget") ?? BUDGET_BYTES);
+
+if (!requested) fail("--fields is required (comma-separated field names)");
+if (!out) fail("--out is required (path to the generated .js)");
+
 const selected = resolveSelection(
   requested
-    ? requested
-        .split(",")
-        .map((name) => name.trim())
-        .filter(Boolean)
-    : DEFAULT_FIELDS,
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean),
+);
+
+const outputFile = resolve(process.cwd(), out);
+const manifestFile = resolve(
+  process.cwd(),
+  readOption(args, "--manifest") ?? `${out}.json`,
 );
 
 const imports = selected
@@ -51,20 +61,18 @@ const result = await build({
   minify: true,
   legalComments: "none",
   write: false,
-  banner: { js: `/* unrom track v1 · ${selected.join(" ")} */` },
+  banner: { js: `/* ${label} v1 · ${selected.join(" ")} */` },
 });
 
-const code = result.outputFiles[0].text;
-const gzipped = gzipSync(code).length;
+const code = result.outputFiles?.[0]?.text;
+if (code === undefined) fail("esbuild produced no output");
 
-if (gzipped > BUDGET_BYTES) {
-  console.error(
-    `track.js is ${gzipped} B gzipped, over the ${BUDGET_BYTES} B budget`,
-  );
-  process.exit(1);
+const gzipped = gzipSync(code).length;
+if (gzipped > budget) {
+  fail(`artifact is ${gzipped} B gzipped, over the ${budget} B budget`);
 }
 
-await writeFile(OUT_FILE, code);
+await writeFile(outputFile, code);
 
 const privacy = {
   storage: selected.filter(
@@ -76,7 +84,7 @@ const privacy = {
 };
 
 await writeFile(
-  MANIFEST_FILE,
+  manifestFile,
   `${JSON.stringify(
     {
       version: 1,
@@ -92,7 +100,7 @@ await writeFile(
 );
 
 console.log(
-  `track.js ${code.length} B (${gzipped} B gzipped) · fields: ${selected.join(", ")}`,
+  `${outputFile} ${code.length} B (${gzipped} B gzipped) · fields: ${selected.join(", ")}`,
 );
 console.log(`privacy: ${describePrivacy(privacy)}`);
 
@@ -115,4 +123,9 @@ function describePrivacy(summary: {
   if (summary.storage.length > 0)
     return `device storage for ${summary.storage.join(", ")}; nothing persistent`;
   return "nothing stored on the device";
+}
+
+function fail(message: string): never {
+  console.error(message);
+  process.exit(1);
 }

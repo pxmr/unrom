@@ -1,0 +1,118 @@
+# navprobe
+
+A low-level browser navigation probe: a standalone pageview beacon with
+build-time field selection. It reports facts and identifiers; what to do with
+them is the collector's business.
+
+The library has no site, endpoint, storage namespace or default field list baked
+in. Every deployment supplies its own selection and output path.
+
+## Install
+
+```html
+<script
+  defer
+  src="/track.js"
+  data-endpoint="/track"
+  data-domains="example.com"
+></script>
+```
+
+| Attribute        | Default  | Meaning                                     |
+| ---------------- | -------- | ------------------------------------------- |
+| `data-endpoint`  | `/track` | Where the beacon is POSTed                  |
+| `data-domains`   | any      | Comma-separated hostnames allowed to report |
+| `data-namespace` | `track`  | Prefix for storage keys                     |
+
+One event is sent per committed URL change, as JSON:
+
+```json
+{
+  "v": 1,
+  "path": "/docs",
+  "query": "?q=pixel",
+  "title": "…",
+  "referrer": "…",
+  "screen": "390x844",
+  "language": "en-GB",
+  "nav": "push",
+  "elapsed": 1200,
+  "tab": "…",
+  "visit": "…"
+}
+```
+
+Only the fields the build selected appear. Consumers must treat absence as
+normal, not as an error.
+
+## Why one event per navigation
+
+Each event is self-contained: the full field set for that moment, with no
+reference to an earlier message. That keeps the collector stateless — nothing
+has to be stored before ingest, no ordering is required, and a lost beacon
+cannot orphan later events. It also fits `sendBeacon`'s fire-and-forget model
+and lets any build send any subset of fields without reconstructing context.
+
+The trade only changes with the event rate. At one event per committed URL
+change the body is ~250–300 B, a visit sends a couple of kilobytes, and the
+headers cost more than the payload. Batching or delta encoding becomes worth
+considering when the library gains a second event type (clicks, heartbeats,
+vitals) — not for pageviews.
+
+## Fields
+
+Every fact is a field in `registry.ts`, selected at build time. A field that is
+not selected is not bundled: the served file contains no code that reads it.
+
+| Field      | Privacy | Payload    | Notes                                                              |
+| ---------- | ------- | ---------- | ------------------------------------------------------------------ |
+| `path`     | none    | `path`     | `location.pathname`                                                |
+| `query`    | none    | `query`    | `location.search`, `?` included                                    |
+| `title`    | none    | `title`    | Document title                                                     |
+| `referrer` | none    | `referrer` | Document referrer                                                  |
+| `screen`   | none    | `screen`   | `390x844`                                                          |
+| `language` | none    | `language` | `navigator.language`                                               |
+| `nav`      | none    | `nav`      | `load`, `reload`, `traverse`, `push`, `replace`, `restore`         |
+| `elapsed`  | none    | `elapsed`  | ms since navigation start                                          |
+| `tab`      | storage | `tab`      | Random per document, in `sessionStorage`                           |
+| `visit`    | storage | `visit`    | Shared by open tabs via `BroadcastChannel`; ends with the last tab |
+
+`visit` is not a timer: a tab asks other tabs for the open visit and adopts it,
+or mints one. Nothing survives the last tab, so a restart is a new visit, and
+there is no persistent identifier.
+
+## Build
+
+```sh
+node build.ts --fields path,title,visit --out public/track.js
+```
+
+| Flag         | Default      | Meaning                                        |
+| ------------ | ------------ | ---------------------------------------------- |
+| `--fields`   | required     | Comma-separated field names                    |
+| `--out`      | required     | Artifact path                                  |
+| `--manifest` | `<out>.json` | Manifest path (fields, privacy, sizes, sha256) |
+| `--name`     | `track`      | Banner label in the artifact                   |
+| `--budget`   | `4096`       | Gzip budget in bytes; the build fails above it |
+
+The build validates names and dependencies, generates an entry importing only
+the selected fields, bundles with esbuild, enforces the budget, writes the
+artifact and prints the privacy line implied by the field table — that line is
+the text a site's legal page should carry.
+
+Output is deterministic: the same selection produces the same bytes and hash.
+
+## Tests
+
+```sh
+npm test          # per-field and selection unit tests
+```
+
+Navigation semantics (push, replace, traverse, reload, bfcache), cross-tab visit
+adoption and the endpoint round trip are integration concerns: they belong to
+the consumer's browser suite, run against the built artifact.
+
+## Not in scope
+
+Bot filtering, geography, retention, forwarding, dashboards, consent UI and
+storage of events. The browser reports; the collector decides.

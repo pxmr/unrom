@@ -1,18 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { FIELDS } from "./registry.ts";
-import type { Env } from "./types.ts";
+import { FIELDS } from "../registry.ts";
+import type { Env } from "../types.ts";
 
 const env: Env = {
   kind: "push",
   elapsed: 42.6,
   location: {
-    pathname: "/devices/google/akita",
+    pathname: "/docs/getting-started",
     search: "?q=pixel",
-    hostname: "unrom.com",
+    hostname: "example.com",
   },
-  document: { title: "Pixel 8a", referrer: "https://unrom.com/" },
+  document: { title: "Getting started", referrer: "https://example.com/" },
   screen: { width: 390, height: 844 },
   navigator: { language: "en-GB" },
   tab: "tab-id",
@@ -20,7 +20,7 @@ const env: Env = {
 };
 
 test("path and query stay separate", () => {
-  assert.equal(FIELDS.path.collect(env), "/devices/google/akita");
+  assert.equal(FIELDS.path.collect(env), "/docs/getting-started");
   assert.equal(FIELDS.query.collect(env), "?q=pixel");
 });
 
@@ -30,8 +30,8 @@ test("an absent query is omitted rather than empty", () => {
 });
 
 test("document facts are reported as the browser has them", () => {
-  assert.equal(FIELDS.title.collect(env), "Pixel 8a");
-  assert.equal(FIELDS.referrer.collect(env), "https://unrom.com/");
+  assert.equal(FIELDS.title.collect(env), "Getting started");
+  assert.equal(FIELDS.referrer.collect(env), "https://example.com/");
   assert.equal(FIELDS.language.collect(env), "en-GB");
 });
 

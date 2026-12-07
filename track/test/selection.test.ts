@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { FIELDS } from "./registry.ts";
-import { resolveSelection } from "./selection.ts";
-import type { Field } from "./types.ts";
+import { FIELDS } from "../registry.ts";
+import { resolveSelection } from "../selection.ts";
+import type { Field } from "../types.ts";
 
 const field = (key: string, deps?: string[]): Field => ({
   key,

@@ -8,7 +8,7 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "build:track": "node --disable-warning=ExperimentalWarning track/build.ts",
+    "build:track": "node --disable-warning=ExperimentalWarning ../track/build.ts --fields path,query,title,referrer,screen,language,nav,elapsed,tab,visit --out public/track.js --manifest track-manifest.json",
     "dev": "npm run build:track && react-router dev",
     "build": "npm run build:track && react-router build",
     "start": "node --disable-warning=ExperimentalWarning server.ts",
@@ -41,7 +41,6 @@
     "@types/node": "^26",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.3.0",
-    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",

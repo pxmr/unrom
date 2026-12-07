@@ -29,17 +29,3 @@ export const FIELDS = {
 } satisfies Record<string, Field>;
 
 export type FieldName = keyof typeof FIELDS;
-
-/** What unrom collects: page facts plus one visit id shared by its tabs. */
-export const DEFAULT_FIELDS: readonly FieldName[] = [
-  "path",
-  "query",
-  "title",
-  "referrer",
-  "screen",
-  "language",
-  "nav",
-  "elapsed",
-  "tab",
-  "visit",
-];
