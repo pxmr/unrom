@@ -51,7 +51,7 @@ SPDX-License-Identifier = "LicenseRef-ThirdParty-API-Output"
 # navprobe: an independent library, permissively licensed so any project can
 # embed it. Unrelated to the AGPL terms of the site and pipeline.
 [[annotations]]
-path = "track/**"
+path = "navprobe/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 The navprobe Authors"
 SPDX-License-Identifier = "MIT"
