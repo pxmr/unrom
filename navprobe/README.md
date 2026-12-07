@@ -59,6 +59,16 @@ headers cost more than the payload. Batching or delta encoding becomes worth
 considering when the library gains a second event type (clicks, heartbeats,
 vitals) — not for pageviews.
 
+## Modules
+
+- `detect.ts` — when a view happened, in the browser's own vocabulary.
+- `extract.ts` — what is true at that view, from the selected fields.
+- `transport.ts` — how the event leaves the browser.
+- `install.ts` — reads the script tag and wires the three together.
+- `ids.ts` — optional identifiers, imported only when a build selects them.
+
+None of them knows the site, and each can change without the others.
+
 ## Fields
 
 Every fact is a field in `registry.ts`, selected at build time. A field that is

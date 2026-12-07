@@ -59,7 +59,7 @@ const idArgs = idNames.length
       .map((name) => `${name === "resolveTab" ? "tab" : "visit"}: ${name}`)
       .join(", ")} }`
   : "{}";
-const contents = `${imports}${idImports}\nimport { start } from "./core.ts";\nstart([${selected.join(", ")}], ${idArgs});\n`;
+const contents = `${imports}${idImports}\nimport { start } from "./install.ts";\nstart([${selected.join(", ")}], ${idArgs});\n`;
 
 const result = await build({
   stdin: {
