@@ -134,13 +134,12 @@ export default function LegalRoute() {
             </p>
             <p>
               Separately, unrom's own script reports page views to an endpoint
-              on this site. The server currently validates them and then
-              discards them: no report is produced and no Umami data includes
-              them. The script stores a random visit identifier in your
-              browser's session storage, shared between the unrom tabs you have
-              open at the same time and discarded when they close; it is not a
-              cookie. Purpose: developing unrom's own measurement. Legal basis:
-              legitimate interest. Retention: none, the events are not stored.
+              on this site. It stores no identifier and sets no cookie: the
+              script keeps nothing on your device, and the server validates each
+              event and discards it. No report is produced and no Umami data
+              includes these events. Purpose: developing unrom's own
+              measurement. Legal basis: legitimate interest. Retention: none,
+              the events are not stored.
             </p>
           </dd>
 

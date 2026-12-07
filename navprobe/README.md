@@ -81,6 +81,11 @@ not selected is not bundled: the served file contains no code that reads it.
 or mints one. Nothing survives the last tab, so a restart is a new visit, and
 there is no persistent identifier.
 
+Identifier code lives in `ids.ts`, imported only when `tab` or `visit` is
+selected. A build with neither contains no storage API and no
+`BroadcastChannel` — verifiable in the bytes, not just at runtime — which is
+what makes a storage-free, consent-free deployment possible.
+
 ## Build
 
 ```sh

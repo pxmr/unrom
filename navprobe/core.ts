@@ -1,12 +1,20 @@
 import type { Env, Field, NavigationKind } from "./types.ts";
 
 /**
- * The shared core: reads config, resolves the ids the selected fields need,
- * and reports one event per committed URL change. It knows nothing about which
- * facts are collected — that is decided at build time by the field list.
+ * Resolvers for the identifier fields. The build only imports the ones whose
+ * fields are selected, so a build without identifiers contains no storage code
+ * at all — not even a branch that could reach it.
  */
+export interface IdResolvers {
+  tab?: (namespace: string) => string | undefined;
+  visit?: (namespace: string) => Promise<string>;
+}
 
-const VISIT_TIMEOUT_MS = 60;
+/**
+ * The shared core: reads config, reports one event per committed URL change.
+ * It knows nothing about which facts are collected or which identifiers exist;
+ * both are decided at build time by the field list and the resolvers.
+ */
 
 interface Config {
   endpoint: string;
@@ -14,7 +22,7 @@ interface Config {
   namespace: string;
 }
 
-export function start(fields: readonly Field[]): void {
+export function start(fields: readonly Field[], ids: IdResolvers = {}): void {
   const script = document.currentScript as HTMLScriptElement | null;
   if (!script) return;
 
@@ -31,15 +39,14 @@ export function start(fields: readonly Field[]): void {
   if (config.domains.length > 0 && !config.domains.includes(location.hostname))
     return;
 
+  const needsTab = fields.some((field) => field.key === "tab");
   const needsVisit = fields.some((field) => field.key === "visit");
-  const needsTab = needsVisit || fields.some((field) => field.key === "tab");
 
   let ready = false;
   let last = "";
   let kind: NavigationKind = initialKind();
   let tab: string | undefined;
   let visit: string | undefined;
-  let channel: BroadcastChannel | undefined;
 
   // Live references, not copied values: a field reads the browser itself, so
   // removing a field removes the only code that touches that fact.
@@ -104,89 +111,11 @@ export function start(fields: readonly Field[]): void {
   }
 
   async function prepare(): Promise<void> {
-    const area = safeSession();
-    if (needsTab) {
-      tab =
-        (area ? read(area, `${config.namespace}.tab`) : undefined) ?? mint();
-      if (area) write(area, `${config.namespace}.tab`, tab);
-    }
-    if (needsVisit) visit = await resolveVisit(config.namespace, area, tab);
+    if (needsTab) tab = ids.tab?.(config.namespace);
+    if (needsVisit) visit = await ids.visit?.(config.namespace);
     ready = true;
     report();
   }
-
-  /** One visit id per origin while any tab is open; no timer, nothing persists. */
-  function resolveVisit(
-    namespace: string,
-    area: Storage | undefined,
-    tabId?: string,
-  ): Promise<string> {
-    const key = `${namespace}.visit`;
-    const stored = area ? read(area, key) : undefined;
-    if (stored) {
-      hold(namespace, stored);
-      return Promise.resolve(stored);
-    }
-
-    const shared = makeChannel(namespace);
-    if (!shared) {
-      const id = mint();
-      if (area) write(area, key, id);
-      return Promise.resolve(id);
-    }
-
-    return ask(shared, tabId).then((existing) => {
-      const id = existing ?? mint();
-      if (area) write(area, key, id);
-      hold(namespace, id);
-      return id;
-    });
-  }
-
-  function makeChannel(namespace: string): BroadcastChannel | undefined {
-    if (typeof BroadcastChannel === "undefined") return undefined;
-    try {
-      channel = new BroadcastChannel(`${namespace}.visit`);
-      return channel;
-    } catch {
-      return undefined;
-    }
-  }
-
-  function ask(
-    shared: BroadcastChannel,
-    tabId?: string,
-  ): Promise<string | undefined> {
-    return new Promise((resolve) => {
-      const finish = (value?: string) => {
-        clearTimeout(timer);
-        shared.removeEventListener("message", onMessage);
-        resolve(value);
-      };
-      const timer = setTimeout(() => finish(), VISIT_TIMEOUT_MS);
-      const onMessage = (event: MessageEvent) => {
-        const data = event.data as { type?: string; visit?: unknown };
-        if (data?.type === "have" && typeof data.visit === "string")
-          finish(data.visit);
-      };
-      shared.addEventListener("message", onMessage);
-      shared.postMessage({ type: "who", tab: tabId });
-    });
-  }
-
-  /** Answer later tabs so they adopt this visit instead of minting one. */
-  function hold(namespace: string, id: string): void {
-    const shared = channel ?? makeChannel(namespace);
-    if (!shared) return;
-    if (channel === shared && sharedHandlers.has(shared)) return;
-    sharedHandlers.add(shared);
-    shared.addEventListener("message", (event: MessageEvent) => {
-      const data = event.data as { type?: string };
-      if (data?.type === "who") shared.postMessage({ type: "have", visit: id });
-    });
-  }
-
-  const sharedHandlers = new WeakSet<BroadcastChannel>();
 
   if ((document as Document & { prerendering?: boolean }).prerendering) {
     document.addEventListener(
@@ -219,39 +148,6 @@ function initialKind(): NavigationKind {
     }
   } catch {
     return "load";
-  }
-}
-
-function mint(): string {
-  if (typeof crypto !== "undefined" && crypto.randomUUID) {
-    return crypto.randomUUID();
-  }
-  return `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
-}
-
-function read(area: Storage | undefined, key: string): string | undefined {
-  if (!area) return undefined;
-  try {
-    return area.getItem(key) ?? undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function write(area: Storage | undefined, key: string, value: string): void {
-  if (!area) return;
-  try {
-    area.setItem(key, value);
-  } catch {
-    // Private mode or disabled storage: the id still works for this document.
-  }
-}
-
-function safeSession(): Storage | undefined {
-  try {
-    return sessionStorage;
-  } catch {
-    return undefined;
   }
 }
 

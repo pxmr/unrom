@@ -26,7 +26,7 @@ async function collectBeacons(page: Page): Promise<Record<string, unknown>[]> {
 const FIXTURE = `<!doctype html>
 <html lang="en">
   <head>
-    <title>Tracker fixture</title>
+    <title>Navprobe fixture</title>
     <script defer src="/navprobe.js" data-endpoint="/navprobe"></script>
   </head>
   <body>fixture</body>
@@ -48,25 +48,23 @@ test("a script tag reports the document and each URL change once", async ({
 }) => {
   const beacons = await openFixture(page);
 
-  // Exactly the fields this build selects, nothing else.
+  // Exactly the fields this build selects, nothing else. Unrom ships the
+  // storage-free selection, so no identifier appears here.
   expect(Object.keys(beacons[0]).sort()).toEqual([
     "elapsed",
     "language",
     "nav",
     "path",
     "screen",
-    "tab",
     "title",
     "v",
-    "visit",
   ]);
   expect(beacons[0]).toMatchObject({
     v: 1,
     path: "/navprobe-fixture",
-    title: "Tracker fixture",
+    title: "Navprobe fixture",
     nav: "load",
   });
-  expect(beacons[0].visit).toMatch(/^[\w-]{8,64}$/);
 
   await page.evaluate(() => history.pushState({}, "", "/devices?q=pixel"));
   await expect.poll(() => beacons.length).toBe(2);
@@ -87,29 +85,6 @@ test("a script tag reports the document and each URL change once", async ({
     path: "/navprobe-fixture",
     nav: "traverse",
   });
-});
-
-test("open tabs share one visit, and a closed one starts fresh", async ({
-  context,
-  page,
-}) => {
-  const first = await openFixture(page);
-
-  const second = await context.newPage();
-  const secondBeacons = await openFixture(second);
-  expect(secondBeacons[0].visit).toBe(first[0].visit);
-
-  // Reloading keeps the visit: sessionStorage outlives the document.
-  await page.reload();
-  await expect.poll(() => first.length).toBe(2);
-  expect(first[1].visit).toBe(first[0].visit);
-
-  await page.close();
-  await second.close();
-
-  const third = await context.newPage();
-  const thirdBeacons = await openFixture(third);
-  expect(thirdBeacons[0].visit).not.toBe(first[0].visit);
 });
 
 test("a domain gate keeps the beacon off other hosts", async ({ page }) => {
@@ -142,11 +117,22 @@ test("the layout installs both independent trackers", async ({ request }) => {
   );
 });
 
-test("the beacon file and endpoint are served", async ({ request }) => {
+test("the served beacon stores nothing on the device", async ({ request }) => {
   const script = await request.get("/navprobe.js");
   expect(script.status()).toBe(200);
   expect(script.headers()["content-type"]).toContain("javascript");
 
+  // The consent-free build: no storage API and no coordination channel is even
+  // present in the bytes, not merely unused at runtime.
+  const source = await script.text();
+  expect(source).not.toContain("sessionStorage");
+  expect(source).not.toContain("localStorage");
+  expect(source).not.toContain("BroadcastChannel");
+});
+
+test("the endpoint validates and accepts events with or without ids", async ({
+  request,
+}) => {
   const malformed = await request.post("/navprobe", {
     data: { visit: "too-short" },
   });
@@ -163,8 +149,6 @@ test("the beacon file and endpoint are served", async ({ request }) => {
   const accepted = await request.post("/navprobe", {
     data: {
       v: 1,
-      visit: "5a0f9c0e-1a9b-4a70-9f1e-4b0f2c3a5d7e",
-      tab: "0b3c1f6a-6a54-4a2e-8a45-6f0f2ba6d8c1",
       path: "/devices/google/akita",
       query: "?q=pixel",
       title: "Pixel 8a",
@@ -177,15 +161,14 @@ test("the beacon file and endpoint are served", async ({ request }) => {
   });
   expect(accepted.status()).toBe(204);
 
-  // A build without ids is valid too: no visit, no storage.
-  const anonymous = await request.post("/navprobe", {
+  // A build with identifiers is valid too, for other deployments.
+  const identified = await request.post("/navprobe", {
     data: {
       v: 1,
+      visit: "5a0f9c0e-1a9b-4a70-9f1e-4b0f2c3a5d7e",
+      tab: "0b3c1f6a-6a54-4a2e-8a45-6f0f2ba6d8c1",
       path: "/devices",
-      title: "Devices",
-      nav: "load",
-      elapsed: 10,
     },
   });
-  expect(anonymous.status()).toBe(204);
+  expect(identified.status()).toBe(204);
 });
