@@ -140,3 +140,21 @@ storage of events. The browser reports; the collector decides.
 MIT. The copyright line and SPDX identifier are emitted in the artifact's
 banner; anyone redistributing the built file must also include the licence text
 in [`LICENSE`](./LICENSE).
+
+## Deployment boundary
+
+The library reports; it does not decide identity, sessions or retention. What a
+build guarantees, and what a deployment still owes:
+
+- No build contains a storage API. `tab` is a per-document value in memory, and
+  `visit` is shared through `BroadcastChannel`, never written to the device.
+- No client-side fingerprinting: identifiers are random, and the fields describe
+  the view only.
+- A build without identifiers is the safest default for a site that cannot ask
+  for consent; adding `tab` or `visit` adds a visit identity and belongs in the
+  deployment's disclosure.
+- Server-side identity (hashed IP and user agent, salt rotation), geography,
+  bot filtering, retention and any consent decision belong to the collector.
+
+Consumers should document what their selected fields collect; the build prints
+that sentence.

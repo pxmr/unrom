@@ -30,9 +30,10 @@ They want a shortlist of devices and the ROMs that support them well.
 Everything else is opportunistic: the full device directory, brands, custom
 ROMs, the compatibility explorer, and the data/API. Keep them accessible and
 indexable; do not let them displace the two jobs. A secondary surface may be
-promoted or removed, but not on intuition. Usage analytics is deferred for now;
-until it exists, decisions follow the documented focus and the observable data,
-and are revisited when measurements are available.
+promoted or removed, but not on intuition. Usage analytics runs (see
+[`ANALYTICS.md`](./ANALYTICS.md)), but there is no agreed rule for turning it
+into promotion or demotion; until there is one, decisions follow the documented
+focus and the observable data.
 
 ## Decision rules
 
@@ -49,8 +50,9 @@ and are revisited when measurements are available.
   URL is kept, or redirected deliberately for SEO. It is not removed as
   cleanup.
 - **Evidence before promotion.** A new primary surface needs evidence, not a
-  hunch. Usage analytics (Umami, Search Console) is deferred for now; until it
-  exists, the documented focus and the observable data are the evidence.
+  hunch. Analytics data is collected (see [`ANALYTICS.md`](./ANALYTICS.md)) but
+  is not yet a promotion rule; Search Console is still not set up, so the
+  documented focus and the observable data remain the evidence.
 
 ## Pair pages
 
@@ -70,8 +72,8 @@ indexable page. The decision is a hybrid:
 - **Evidence first.** Before a pair page is published, the hardening source and
   the project status are exposed on the pair surface. A “hardened” claim without
   the project’s own link does not meet the site’s standard.
-- **Measure, then expand.** Expansion waits for usage evidence; analytics is
-  deferred for now, so the gated set stands until it exists. Indexing all
+- **Measure, then expand.** Expansion waits for usage evidence and an agreed
+  rule for using it; until both exist, the gated set stands. Indexing all
   options at once is rejected as a doorway risk.
 
 At the 2026-11-30 snapshot: 4,392 pairs, of which 1,964 have a date, relock or
@@ -86,5 +88,6 @@ links that guide where the project has one. Play Integrity and banking status,
 hardware or price advice are also out: the dataset does not support them, and
 they are separate products.
 
-Usage analytics (Umami, Google Search Console) is deferred: no
-analytics-driven promotion or demotion until it returns.
+Search Console is not set up, and there is no analytics-driven promotion or
+demotion rule yet: data is collected, decisions still follow the documented
+focus. See [`ANALYTICS.md`](./ANALYTICS.md).
