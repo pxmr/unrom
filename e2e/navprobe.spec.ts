@@ -129,13 +129,17 @@ test("a domain gate keeps the beacon off other hosts", async ({ page }) => {
   expect(beacons).toHaveLength(0);
 });
 
-test("the layout installs the first-party beacon", async ({ request }) => {
+test("the layout installs both independent trackers", async ({ request }) => {
   const html = await (await request.get("/")).text();
 
+  // navprobe: first-party, own endpoint.
   expect(html).toContain('src="/navprobe.js"');
-  expect(html).toContain('data-domains="unrom.com"');
-  // The analytics instance must not be loaded into the page any more.
-  expect(html).not.toContain("stats.unrom.com/script.js");
+  expect(html).toContain('data-endpoint="/navprobe"');
+  // Umami: separate script, separate reports, no shared data path.
+  expect(html).toContain("stats.unrom.com/script.js");
+  expect(html).toContain(
+    'data-website-id="d94ac089-b728-4feb-9833-bab08f629ad5"',
+  );
 });
 
 test("the beacon file and endpoint are served", async ({ request }) => {
@@ -172,4 +176,16 @@ test("the beacon file and endpoint are served", async ({ request }) => {
     },
   });
   expect(accepted.status()).toBe(204);
+
+  // A build without ids is valid too: no visit, no storage.
+  const anonymous = await request.post("/navprobe", {
+    data: {
+      v: 1,
+      path: "/devices",
+      title: "Devices",
+      nav: "load",
+      elapsed: 10,
+    },
+  });
+  expect(anonymous.status()).toBe(204);
 });

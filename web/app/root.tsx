@@ -129,9 +129,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
         <Links />
-        {/* First-party pageview beacon. It observes navigations in the browser
-            and posts to unrom's own endpoint, so no analytics host is loaded
-            into the page. The fields it collects are chosen at build time; see
+        {/* Umami: a separate, self-hosted analytics setup with its own script
+            and reports. It shares no code or data with navprobe below. */}
+        <script
+          defer
+          src="https://stats.unrom.com/script.js"
+          data-website-id="d94ac089-b728-4feb-9833-bab08f629ad5"
+          data-domains="unrom.com"
+        />
+        {/* navprobe: first-party pageview beacon in development. It observes
+            navigations and posts to unrom's own endpoint, which currently only
+            validates. The fields are chosen at build time; see
             navprobe/README.md. */}
         <script
           defer

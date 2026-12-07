@@ -31,29 +31,25 @@ app.use((_req, res, next) => {
   next();
 });
 
-// Pageviews arrive from `public/navprobe.js` as a same-origin beacon, so the
-// browser never talks to the analytics instance directly. This handler
-// validates the event and forwards it to Umami; the reader's response is sent
-// first and a failed forward only logs, because a pageview is worth less than
-// the page.
-const UMAMI_URL = process.env.UMAMI_URL ?? "https://stats.unrom.com";
-const UMAMI_WEBSITE_ID =
-  process.env.UMAMI_WEBSITE_ID ?? "d94ac089-b728-4feb-9833-bab08f629ad5";
-const TRACK_HOSTNAME = process.env.TRACK_HOSTNAME ?? "unrom.com";
-
+// Pageviews arrive from `public/navprobe.js` as a same-origin beacon. This
+// endpoint is the end of the pipeline for now: it validates the event and
+// discards it. When unrom's own ingest exists it becomes the sink here; nothing
+// in navprobe or in this handler depends on a vendor, and nothing is forwarded
+// to Umami, which runs its own separate script.
 interface PageView {
-  visit: string;
+  visit?: string;
+  tab?: string;
   path: string;
   query: string;
   title: string;
   referrer: string;
   screen: string;
   language: string;
+  nav: string;
+  elapsed?: number;
 }
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
-const BOT_PATTERN =
-  /bot\b|crawl|spider|slurp|headless|lighthouse|preview|monitor|curl|wget|python-requests|axios|node-fetch/i;
 
 function hasControlCharacter(value: string): boolean {
   for (const character of value) {
@@ -63,13 +59,19 @@ function hasControlCharacter(value: string): boolean {
   return false;
 }
 
+function optionalId(value: unknown): string | undefined | null {
+  if (value === undefined) return undefined;
+  return typeof value === "string" && ID_PATTERN.test(value) ? value : null;
+}
+
 function parsePageView(body: unknown): PageView | null {
   if (!body || typeof body !== "object") return null;
   const value = body as Record<string, unknown>;
-  const visit = value.visit;
+  const visit = optionalId(value.visit);
+  const tab = optionalId(value.tab);
   const path = value.path;
   const query = value.query;
-  if (typeof visit !== "string" || !ID_PATTERN.test(visit)) return null;
+  if (visit === null || tab === null) return null;
   if (
     typeof path !== "string" ||
     path.length > 512 ||
@@ -92,33 +94,41 @@ function parsePageView(body: unknown): PageView | null {
     const field = value[key];
     return typeof field === "string" ? field.slice(0, max) : "";
   };
+  const elapsed = value.elapsed;
   return {
     visit,
+    tab,
     path,
     query: typeof query === "string" ? query : "",
     title: text("title", 200),
     referrer: text("referrer", 512),
     screen: text("screen", 20),
     language: text("language", 35),
+    nav: text("nav", 20),
+    elapsed:
+      typeof elapsed === "number" && Number.isFinite(elapsed) && elapsed >= 0
+        ? elapsed
+        : undefined,
   };
 }
 
-// The beacon path is public, like Umami's own. A small per-address budget keeps
-// a misbehaving script or a scraper from turning it into a write amplifier.
-const TRACK_WINDOW_MS = 60_000;
-const TRACK_LIMIT = 60;
-const trackHits = new Map<string, { count: number; reset: number }>();
+// The beacon path is public, like any analytics endpoint. A small per-address
+// budget keeps a misbehaving script or a scraper from turning it into a write
+// amplifier.
+const NAVPROBE_WINDOW_MS = 60_000;
+const NAVPROBE_LIMIT = 60;
+const navprobeHits = new Map<string, { count: number; reset: number }>();
 
-function allowTrack(address: string): boolean {
+function allowNavprobe(address: string): boolean {
   const now = Date.now();
-  const entry = trackHits.get(address);
+  const entry = navprobeHits.get(address);
   if (!entry || entry.reset <= now) {
-    if (trackHits.size > 10_000) trackHits.clear();
-    trackHits.set(address, { count: 1, reset: now + TRACK_WINDOW_MS });
+    if (navprobeHits.size > 10_000) navprobeHits.clear();
+    navprobeHits.set(address, { count: 1, reset: now + NAVPROBE_WINDOW_MS });
     return true;
   }
   entry.count += 1;
-  return entry.count <= TRACK_LIMIT;
+  return entry.count <= NAVPROBE_LIMIT;
 }
 
 function clientAddress(req: Request): string {
@@ -131,43 +141,12 @@ function clientAddress(req: Request): string {
 
 app.post("/navprobe", express.json({ limit: "4kb" }), (req, res) => {
   const view = parsePageView(req.body);
-  const userAgent = req.get("user-agent") ?? "";
   if (!view) {
     res.status(400).type("text/plain").send("Bad Request");
     return;
   }
   res.status(204).end();
-  if (!UMAMI_URL || BOT_PATTERN.test(userAgent)) return;
-  const address = clientAddress(req);
-  if (!allowTrack(address)) return;
-
-  const payload = {
-    website: UMAMI_WEBSITE_ID,
-    hostname: TRACK_HOSTNAME,
-    url: view.path + view.query,
-    title: view.title,
-    referrer: view.referrer,
-    screen: view.screen,
-    language: view.language,
-    // Umami treats this as the visitor's distinct id. It is per-visit, so two
-    // visits never share a visitor unless a tab is duplicated.
-    id: view.visit,
-  };
-
-  void fetch(`${UMAMI_URL}/api/send`, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-umami-website-id": UMAMI_WEBSITE_ID,
-      "x-umami-hostname": TRACK_HOSTNAME,
-      "x-forwarded-for": address,
-      "user-agent": userAgent,
-    },
-    body: JSON.stringify({ type: "event", payload }),
-    signal: AbortSignal.timeout(5_000),
-  }).catch((error) => {
-    console.error("[web] analytics forward failed", error);
-  });
+  allowNavprobe(clientAddress(req));
 });
 
 app.use("/api", async (req, res) => {

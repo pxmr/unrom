@@ -113,27 +113,35 @@ export default function LegalRoute() {
           </dd>
 
           <dt className="text-muted-foreground">Analytics</dt>
-          <dd className="text-muted-foreground">
-            Page views are reported to unrom's own endpoint on this site, not by
-            loading a script from a third party. A random visit identifier is
-            stored in your browser's session storage and shared between the
-            unrom tabs you have open at the same time; it is discarded when they
-            close, is not a cookie, and does not persist across visits. Each
-            view records page URL, referrer, title, screen size, and language,
-            which unrom's server forwards with your IP address and browser
-            identification to a self-hosted Umami instance at{" "}
-            <a
-              href="https://stats.unrom.com"
-              target="_blank"
-              rel="noopener"
-              className="hover:text-foreground hover:underline"
-            >
-              stats.unrom.com
-            </a>
-            . That instance derives the country from the IP address and does not
-            store it; it also records browser, operating system, and device
-            type. Purpose: audience measurement. Legal basis: legitimate
-            interest. Retention: up to 12 months.
+          <dd className="space-y-2 text-muted-foreground">
+            <p>
+              A self-hosted Umami instance at{" "}
+              <a
+                href="https://stats.unrom.com"
+                target="_blank"
+                rel="noopener"
+                className="hover:text-foreground hover:underline"
+              >
+                stats.unrom.com
+              </a>{" "}
+              records page URL, referrer, title, screen size, language, browser,
+              operating system, device type, and country. It is cookieless.
+              Umami uses the IP address to derive the country; the analytics
+              database does not store the IP address. The access logs described
+              above do retain it for up to 30 days. Purpose: audience
+              measurement. Legal basis: legitimate interest. Retention: up to 12
+              months.
+            </p>
+            <p>
+              Separately, unrom's own script reports page views to an endpoint
+              on this site. The server currently validates them and then
+              discards them: no report is produced and no Umami data includes
+              them. The script stores a random visit identifier in your
+              browser's session storage, shared between the unrom tabs you have
+              open at the same time and discarded when they close; it is not a
+              cookie. Purpose: developing unrom's own measurement. Legal basis:
+              legitimate interest. Retention: none, the events are not stored.
+            </p>
           </dd>
 
           <dt className="text-muted-foreground">Recipients</dt>
