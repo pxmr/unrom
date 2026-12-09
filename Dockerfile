@@ -3,16 +3,12 @@
 # ---- build -----------------------------------------------------------------
 FROM node:24-bookworm-slim AS base
 WORKDIR /app
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 COPY contract/package.json contract/
 COPY server/package.json server/
 COPY web/package.json web/
 
-# Native build tools are only needed while installing/compiling better-sqlite3.
 FROM base AS build
-RUN apt-get update \
- && apt-get install -y --no-install-recommends python3 make g++ \
- && rm -rf /var/lib/apt/lists/*
 RUN npm ci
 COPY . .
 # Validates the pipeline and bakes data for the standalone image.
@@ -21,9 +17,6 @@ RUN npm run build --workspace web
 
 # Production dependencies only, for the runtime images.
 FROM base AS prod-deps
-RUN apt-get update \
- && apt-get install -y --no-install-recommends python3 make g++ \
- && rm -rf /var/lib/apt/lists/*
 RUN npm ci --omit=dev
 
 # ---- api -------------------------------------------------------------------

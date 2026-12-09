@@ -2,6 +2,7 @@
   "name": "unrom",
   "private": true,
   "license": "AGPL-3.0-only",
+  "packageManager": "npm@11.19.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/pxmr/unrom.git"
@@ -47,6 +48,7 @@
     "catalog:report": "npm run catalog:report --workspace server"
   },
   "allowScripts": {
+    "better-sqlite3": false,
     "esbuild": true
   },
   "devDependencies": {
