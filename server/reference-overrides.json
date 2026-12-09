@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T11:13:10.448Z",
+  "generatedAt": "2026-12-09T16:23:52.800Z",
   "dead": [
     "https://doc.e.foundation/devices/DRG",
     "https://doc.e.foundation/devices/PL2",
@@ -8,7 +8,6 @@
     "https://doc.e.foundation/devices/evert",
     "https://doc.e.foundation/devices/ocean",
     "https://doc.e.foundation/devices/wade",
-    "https://evolution-x.org/device/zorn",
     "https://sourceforge.net/projects/derpfest/files/olivewood/"
   ],
   "deadHosts": []

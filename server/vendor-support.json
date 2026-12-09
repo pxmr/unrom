@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T11:13:15.416Z",
+  "fetchedAt": "2026-12-09T16:28:00.163Z",
   "source": "https://endoflife.date",
   "products": {
     "google": [
@@ -1495,6 +1495,16 @@
         "label": "Galaxy A14 5G",
         "eol": "2027-01-05",
         "link": "https://doc.samsungmobile.com/SM-A146B/INS/doc.html"
+      },
+      {
+        "label": "Galaxy M04",
+        "eol": "2026-12-08",
+        "link": "https://doc.samsungmobile.com/SM-M045F/INS/doc.html"
+      },
+      {
+        "label": "Galaxy A04e",
+        "eol": "2026-12-08",
+        "link": "https://doc.samsungmobile.com/SM-A042F/XXV/doc.html"
       },
       {
         "label": "Galaxy A04",

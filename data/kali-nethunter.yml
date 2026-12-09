@@ -780,6 +780,42 @@
             author     : SecurityAddicted
             source     : 'git clone https://github.com/SecurityAddicted/ElementalX-N9-Nethunter.git'
             features   : [CDROM, HID, Injection]
+- fogo:
+    model  : Motorola Moto G 5G (2024)
+    images :
+      - id     : fogo-los
+        name   : Moto G 5G (2024) (LineageOS 23.2)
+        android: sixteen
+        rootfs : full
+        docs   : "https://github.com/jackmove86/fogo-nethunter-kernel"
+        note   : >-
+                 Kernel must match LineageOS 23.2 kernel 5.4.302-moto-gc229ae0da608 (check uname -r).
+                 Internal BT: run "svc bluetooth disable" in NetHunter Terminal (menu > New session > Root shell) before bluebinder.
+                 Internal Wi-Fi monitor mode via qcacld con_mode=4 (no injection).
+    kernels:
+      - id          : fogo-los
+        description : Moto G 5G (2024) for LineageOS 23.2
+        kernelstring: NetHunter kernel for Moto G 5G (2024)
+        devicenames : fogo,fogo_g
+        arch        : arm64
+        ramdisk     : auto
+        resolution  : 720x1612
+        block       : /dev/block/bootdevice/by-name/boot
+        version     : 5.4.302
+        modules     : 1
+        slot_device : 1
+        versions    :
+          - android    : sixteen
+            linux      : 5.4.302
+            description: LineageOS 23.2 (Android 16)
+            author     : jackmove86
+            source     : 'git clone https://github.com/LineageOS/android_kernel_motorola_sm6375 -b lineage-23.2 && git checkout c229ae0da608 (config fragment + build script: https://github.com/jackmove86/fogo-nethunter-kernel)'
+            features   : [
+              BT_RFCOMM, Internal_BT, HID-4, QCACLD, BTUSB, ATH9K_HTC, ATH6KL,
+              CARL9170, RT2800USB, RT2500USB, RT73USB, MT7601U, MT76, RTL8187,
+              RTL8xxxU, RTL8192CU, ZD1211RW, SDR, RTL-SDR, AIRSPY, HACKRF,
+              CDC_ACM, FTDI, CP210X, CH341, PL2303, RNDIS, CDC_ECM, MACVLAN
+            ]
 - gemini4g:
     model  : Planet Computers Gemini PDA
     images :
