@@ -3302,9 +3302,9 @@
 - vayu:
     model  : Xiaomi Pocophone X3 Pro
     images :
-      - id     : vayu
-        name   : Xiaomi Pocophone X3 Pro (Eleven)
-        android: eleven
+      - id     : vayu-los
+        name   : Xiaomi Pocophone X3 Pro (LineageOS 22.2)
+        android: fifteen
     kernels:
       - id          : vayu
         description : Xiaomi Pocophone X3 Pro for stock Android
@@ -3315,6 +3315,16 @@
           - android    : eleven
             linux      : 4.14
             author     : cyberknight777
+      - id          : vayu-los
+        description : Xiaomi Pocophone X3 Pro for LineageOS 22.2
+        arch        : arm64
+        devicenames : vayu,bhima
+        block       : /dev/block/platform/soc/1d84000.ufshc/by-name/boot
+        versions    :
+          - android    : fifteen
+            linux      : 4.14
+            author     : yesimxev
+            source     : 'git clone https://github.com/yesimxev/android_kernel_xiaomi_sm8150_22.2 -b lineage-22.2'
 - victara:
     model  : Motorola Moto X2 (2014)
     kernels:
