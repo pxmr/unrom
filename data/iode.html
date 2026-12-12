@@ -107,7 +107,7 @@ body{background-color:var(--base-3);color:var(--contrast);}a{color:#cf9907;}a:ho
 </style>
 <link rel='stylesheet' id='wp-block-paragraph-css' href='https://iode.tech/wp-includes/blocks/paragraph/style.min.css?ver=7.2' media='all' />
 <script id="wpml-cookie-js-extra">
-var wpml_cookies = {"wp-wpml_current_language":{"value":"en","expires":"Sat, 12 Dec 2026 10:10:47 GMT","maxAge":86400,"path":"/"}};
+var wpml_cookies = {"wp-wpml_current_language":{"value":"en","expires":"Sun, 13 Dec 2026 13:09:47 GMT","maxAge":86400,"path":"/"}};
 //# sourceURL=wpml-cookie-js-extra
 </script>
 <script data-wp-strategy="defer" defer id="wpml-cookie-js" src="https://iode.tech/wp-content/plugins/sitepress-multilingual-cms/res/js/cookies/language-cookie.js?ver=540000"></script>
@@ -315,6 +315,521 @@ details[open] summary::marker {
         grid-template-columns: 1fr;
     }
 }
+
+/* Content image corners: keep rectangular uploads; add no-rounded-corners
+   to an image block to opt out. Explicit block styles keep their priority. */
+:root {
+  --iode-image-radius: 24px;
+}
+
+.entry-content :where(
+  .wp-block-image:not(.is-style-rounded) img,
+  .wp-block-media-text__media img,
+  .wp-block-post-featured-image img,
+  .blocks-gallery-item img,
+  img.gb-image
+):not(:where(
+  .no-rounded-corners,
+  .no-rounded-corners *,
+  .is-style-rounded *,
+  .wp-block-site-logo *,
+  .custom-logo,
+  .is-logo-image,
+  .avatar,
+  [src*="logo" i]
+)) {
+  border-radius: var(--iode-image-radius);
+}
+
+/* BEGIN iode landing hero: editable native blocks, initially scoped to preview page. */
+body.page-id-56769 {
+  --iode-hero-ink: #20345d;
+  --iode-hero-teal: #00869a;
+  --iode-hero-yellow: #ffce24;
+  background-color: #fbfdfd;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 1400' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%2397d4dd' stroke-opacity='.22'%3E%3Cpath stroke-width='32' d='M-120 145 C250 115 720 200 1560 130'/%3E%3Cpath stroke-width='40' d='M-120 405 C300 435 750 350 1560 390'/%3E%3Cpath stroke-width='30' d='M-120 690 C380 650 850 750 1560 680'/%3E%3Cpath stroke-width='42' d='M-120 965 C300 1000 960 905 1560 950'/%3E%3Cpath stroke-width='32' d='M-120 1260 C360 1220 930 1320 1560 1240'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, #daf1f2 0%, transparent 68%),
+    radial-gradient(ellipse at center, #e6f4f9 0%, transparent 67%),
+    radial-gradient(ellipse at center, #e0f3f1 0%, transparent 68%),
+    radial-gradient(ellipse at center, #e7f2f8 0%, transparent 68%);
+  background-size: 100% 100%, 1050px 900px, 1050px 1100px, 1050px 1100px, 1050px 1100px;
+  background-position: center top, right -300px top -170px, left -440px top 29%, right -440px top 60%, left -440px top 90%;
+  background-repeat: no-repeat;
+}
+
+.page-id-56769 #page {
+  max-width: none;
+  background: transparent;
+}
+
+.page-id-56769 .header-wrap {
+  position: relative;
+}
+
+.page-id-56769 .site-content {
+  padding: 0 0 120px;
+}
+
+.page-id-56769 .site-main,
+.page-id-56769 .inside-article,
+.page-id-56769 .entry-content {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.page-id-56769 .inside-article {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.page-id-56769 #post-56769 > .inside-article > .entry-header,
+.page-id-56769 #mobile-header,
+.page-id-56769 .mobile-header-navigation-placeholder {
+  display: none !important;
+}
+
+.page-id-56769 .entry-content > :not(.iode-hero) {
+  width: calc(100% - 48px);
+  max-width: 1280px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.page-id-56769 .iode-landing-header {
+  position: relative;
+  z-index: 20;
+  color: var(--iode-hero-ink);
+  background: transparent;
+}
+
+.page-id-56769 .iode-landing-header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1440px;
+  margin: auto;
+  padding: 26px 48px;
+}
+
+.page-id-56769 .iode-landing-logo {
+  flex: 0 0 138px;
+  width: 138px;
+  margin: 0;
+}
+
+.page-id-56769 .iode-landing-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.page-id-56769 .iode-landing-tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.8vw, 42px);
+  margin-left: auto;
+}
+
+.page-id-56769 .iode-landing-header .wp-block-navigation {
+  color: var(--iode-hero-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.page-id-56769 .iode-landing-navigation > .wp-block-navigation__responsive-container .wp-block-navigation__container {
+  gap: 28px;
+}
+
+.page-id-56769 .iode-landing-header .wp-block-navigation a:hover {
+  color: var(--iode-hero-teal);
+}
+
+.page-id-56769 .iode-landing-header .wp-block-navigation button:hover,
+.page-id-56769 .iode-landing-header .wp-block-navigation button:focus,
+.page-id-56769 .iode-landing-header .wp-block-navigation button:active,
+.page-id-56769 .iode-landing-header .wp-block-navigation button[aria-expanded="true"],
+.page-id-56769 .iode-landing-header .wp-block-navigation button:focus-visible {
+  color: var(--iode-hero-teal);
+  background: transparent;
+}
+
+.page-id-56769 .iode-landing-header .wp-block-navigation__submenu-container {
+  min-width: 210px;
+  padding: 12px;
+  border: 1px solid #d6e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 30px #20345d14;
+}
+
+.page-id-56769 .iode-landing-header .wp-block-navigation__submenu-container a {
+  padding: 8px;
+  font-size: 15px;
+}
+
+.page-id-56769 .iode-landing-language .wp-block-navigation__submenu-container {
+  right: 0;
+  left: auto;
+}
+
+.page-id-56769 .iode-landing-search {
+  display: inline-flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--iode-hero-ink);
+  background: transparent;
+}
+
+.page-id-56769 .iode-landing-search:hover,
+.page-id-56769 .iode-landing-search:focus-visible {
+  color: var(--iode-hero-teal);
+  background: transparent;
+}
+
+.page-id-56769 > .gb-container-eae04a8a {
+  position: relative;
+  margin-top: clamp(60px, 7vw, 100px);
+  background: #1f2641;
+}
+
+.page-id-56769 > .gb-container-eae04a8a::before {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 1px);
+  left: 0;
+  height: clamp(60px, 7vw, 100px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%231f2641' d='M0 55 C400 110 880 0 1440 38 V100 H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.page-id-56769 > .gb-container-eae04a8a .gb-container-39517758 {
+  background: transparent;
+}
+
+.page-id-56769 .entry-content > .wp-block-columns > .wp-block-column:nth-child(1) {
+  background-color: #e4f4f6 !important;
+}
+
+.page-id-56769 .entry-content > .wp-block-columns > .wp-block-column:nth-child(2) {
+  background-color: #dcecf6 !important;
+}
+
+.page-id-56769 .entry-content > .wp-block-columns > .wp-block-column:nth-child(3) {
+  color: #fff;
+  background-color: #253b63 !important;
+}
+
+.page-id-56769 .entry-content > .wp-block-columns > .wp-block-column:nth-child(3) h3 {
+  color: #fff;
+}
+
+.page-id-56769 .entry-content > .wp-block-columns > .wp-block-column a.gb-button {
+  color: #006176;
+}
+
+.page-id-56769 .entry-content > .wp-block-columns > .wp-block-column:nth-child(3) a.gb-button {
+  color: #a4edf2;
+}
+
+.page-id-56769 .entry-content > .wp-block-columns > .wp-block-column a.gb-button:hover {
+  text-decoration: underline;
+}
+
+.page-id-56769 .gb-container-3a9b89ab > .wp-block-columns > .wp-block-column:first-child {
+  background-color: #203b61 !important;
+}
+
+.page-id-56769 .gb-container-3a9b89ab > .wp-block-columns > .wp-block-column:nth-child(2) {
+  background-color: #e2f2f7 !important;
+}
+
+.page-id-56769 .iode-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 48px 46px;
+  color: var(--iode-hero-ink);
+  background: transparent;
+}
+
+.page-id-56769 .iode-hero-inner {
+  max-width: 1344px;
+  margin: auto;
+}
+
+.page-id-56769 .iode-hero-layout {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 36px;
+}
+
+.page-id-56769 .iode-hero-layout > .wp-block-column {
+  min-width: 0;
+  margin: 0;
+}
+
+.page-id-56769 .iode-hero-title {
+  margin: 0 0 26px;
+  color: var(--iode-hero-ink);
+  font-size: clamp(36px, 4vw, 62px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+}
+
+.page-id-56769 .iode-hero-title-accent {
+  color: var(--iode-hero-teal);
+}
+
+.page-id-56769 .iode-hero-intro {
+  max-width: 620px;
+  margin: 0 0 18px;
+  font-size: clamp(17px, 1.55vw, 21px);
+  line-height: 1.6;
+}
+
+.page-id-56769 .iode-hero-actions {
+  margin-top: 30px;
+}
+
+.page-id-56769 .iode-hero-primary .wp-block-button__link {
+  padding: 17px 28px;
+  border: 2px solid transparent;
+  border-radius: 40px;
+  color: #172a4b;
+  background: var(--iode-hero-yellow);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.page-id-56769 .iode-hero-primary .wp-block-button__link:hover {
+  background: #f4bf00;
+}
+
+.page-id-56769 .iode-hero-secondary {
+  margin: 20px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.page-id-56769 .iode-hero-secondary a {
+  color: var(--iode-hero-ink);
+  text-underline-offset: 5px;
+}
+
+.page-id-56769 .iode-hero a:focus-visible,
+.page-id-56769 .iode-landing-header :is(a, button, [role="button"]):focus-visible {
+  outline: 3px solid #00758a;
+  outline-offset: 5px;
+}
+
+.page-id-56769 .iode-hero-devices {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.1;
+}
+
+.page-id-56769 .iode-hero-devices .wp-block-image {
+  position: absolute;
+  margin: 0;
+}
+
+.page-id-56769 .iode-hero-devices img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.page-id-56769 .iode-hero-tablet {
+  right: 0;
+  bottom: 8%;
+  width: 87%;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 15px 13px #20345d26);
+}
+
+.page-id-56769 .iode-hero-phone {
+  z-index: 1;
+  left: 3%;
+  bottom: 1%;
+  width: 39%;
+  filter: drop-shadow(0 12px 9px #20345d26);
+}
+
+.page-id-56769 .iode-hero-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  min-height: 96px;
+  padding: 20px 32px;
+  border-radius: 60px;
+  color: #fff;
+  background: linear-gradient(105deg, #354f7b, #203e69 60%, #117b94);
+}
+
+.page-id-56769 .iode-hero-count {
+  margin: 0;
+  color: #5ae6f2;
+  font-size: clamp(32px, 3.8vw, 54px);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.page-id-56769 .iode-hero-count-error {
+  font-size: 18px;
+  white-space: normal;
+}
+
+.page-id-56769 .iode-hero-count-label {
+  margin: 0;
+  padding-left: 32px;
+  border-left: 1px solid #5ae6f2;
+  font-size: clamp(16px, 1.65vw, 23px);
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  .page-id-56769 .iode-landing-header-inner {
+    gap: 16px;
+    padding: 22px 24px;
+  }
+
+  .page-id-56769 .iode-landing-logo {
+    flex-basis: 110px;
+    width: 110px;
+  }
+
+  .page-id-56769 .iode-landing-tools {
+    gap: 16px;
+  }
+
+  .page-id-56769 .iode-landing-navigation > .wp-block-navigation__responsive-container .wp-block-navigation__container {
+    gap: 16px;
+  }
+
+  .page-id-56769 .iode-hero {
+    padding: 28px 24px 32px;
+  }
+}
+
+@media (min-width: 901px) {
+  .page-id-56769 .iode-landing-navigation .wp-block-navigation__submenu-container {
+    min-width: 260px;
+  }
+
+  .page-id-56769 .iode-landing-navigation .wp-block-navigation__submenu-container a {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-id-56769 .iode-landing-navigation .wp-block-navigation__responsive-container-open {
+    display: flex;
+  }
+
+  .page-id-56769 .iode-landing-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) {
+    display: none !important;
+  }
+
+  .page-id-56769 .iode-landing-navigation .is-menu-open {
+    padding: 32px;
+    color: var(--iode-hero-ink);
+    background: #f3faff;
+  }
+
+  .page-id-56769 .iode-landing-navigation .is-menu-open .wp-block-navigation__container {
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .page-id-56769 .iode-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .page-id-56769 .iode-hero-copy {
+    max-width: 640px;
+  }
+
+  .page-id-56769 .iode-hero-title {
+    font-size: clamp(34px, 6.4vw, 52px);
+  }
+
+  .page-id-56769 .iode-hero-devices {
+    max-width: 530px;
+    margin: auto;
+    aspect-ratio: 1.25;
+  }
+
+  .page-id-56769 .iode-hero-phone {
+    width: 34%;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-id-56769 .iode-landing-header-inner {
+    padding: 18px 20px;
+  }
+
+  .page-id-56769 .iode-landing-logo {
+    flex-basis: 92px;
+    width: 92px;
+  }
+
+  .page-id-56769 .iode-landing-tools {
+    gap: 12px;
+  }
+
+  .page-id-56769 .iode-landing-header .wp-block-navigation {
+    font-size: 13px;
+  }
+
+  .page-id-56769 .iode-hero {
+    padding: 26px 20px 28px;
+  }
+
+  .page-id-56769 .iode-hero-title {
+    font-size: clamp(31px, 8.3vw, 39px);
+    line-height: 1.2;
+  }
+
+  .page-id-56769 .iode-hero-primary .wp-block-button__link {
+    padding: 15px 22px;
+    font-size: 16px;
+  }
+
+  .page-id-56769 .iode-hero-stats {
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 18px;
+    border-radius: 26px;
+    text-align: center;
+  }
+
+  .page-id-56769 .iode-hero-count-label {
+    padding: 0;
+    border: 0;
+    font-size: 15px;
+  }
+}
+/* END iode landing hero */
 </style>
 </head>
 
@@ -452,7 +967,7 @@ details[open] summary::marker {
 
 
 
-<table data-tp-nonce="YurOP2CF" id="tablepress-1" class="tablepress tablepress-id-1">
+<table data-tp-nonce="YDEqthHq" id="tablepress-1" class="tablepress tablepress-id-1">
 <thead>
 <tr class="row-1">
 	<th class="column-1">Brand</th><th class="column-2">Model</th><th class="column-3">Variants</th><th class="column-4">iodéOS version</th><th class="column-5">iodéOS installer compatible?</th><th class="column-6">Bootloader locked?</th><th class="column-7">VoWIFI / VoLTE compatible?</th><th class="column-8">5G compatible?</th><th class="column-9">Firmware included?</th>
@@ -1063,7 +1578,7 @@ var cf7a_settings = {"prefix":"_cf7a_","disableReload":"0","version":"e6DO3HIdxv
 <script id="tablepress-datatables-js-after">
 var DT_TP = {};
 jQuery(($)=>{
-const DT_nonces={"tablepress-1":"YurOP2CF"};
+const DT_nonces={"tablepress-1":"YDEqthHq"};
 const DataTable=new Proxy(window.DataTable,{construct(target,args){const id=args[0].slice(1);if(Object.hasOwn(DT_nonces,id)){const table=document.querySelector(`#${id}[data-tp-nonce="${DT_nonces[id]}"]`);if(!table){return {};}Object.keys(table.dataset).forEach((key)=>{delete table.dataset[key];});args[0]=table;}return new target(...args);}});
 var DT_language={"en_US":{}};
 DT_TP['1'] = new DataTable('#tablepress-1',{language:DT_language['en_US'],order:[],orderClasses:false,pagingType:'simple_numbers',pageLength:100});
@@ -1257,5 +1772,5 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 Performance optimized by W3 Total Cache. Learn more: https://www.boldgrid.com/w3-total-cache/?utm_source=w3tc&utm_medium=footer_comment&utm_campaign=free_plugin
 
 
-Served from: iode.tech @ 2026-12-11 11:10:47 by W3 Total Cache
+Served from: iode.tech @ 2026-12-12 14:09:47 by W3 Total Cache
 -->
