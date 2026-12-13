@@ -16,9 +16,11 @@ test("snapshot paths are the published data and its reports", () => {
   assert.equal(isSnapshotPath("server/reference-overrides.json"), true);
   assert.equal(isSnapshotPath("server/source-health.json"), true);
   assert.equal(isSnapshotPath("server/vendor-support.json"), true);
+  assert.equal(isSnapshotPath("docs/coverage.md"), true);
 
   assert.equal(isSnapshotPath("data2/alphadroid.json"), false);
   assert.equal(isSnapshotPath("data"), false);
+  assert.equal(isSnapshotPath("docs/coverage.md.bak"), false);
   assert.equal(isSnapshotPath("server/src/build/audit.ts"), false);
   assert.equal(isSnapshotPath("server/reference-overrides.json.bak"), false);
 });

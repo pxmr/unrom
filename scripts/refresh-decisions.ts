@@ -8,6 +8,11 @@ export const SNAPSHOT_PATHS = [
   "server/reference-overrides.json",
   "server/source-health.json",
   "server/vendor-support.json",
+  // Generated from the snapshots by the refresh. Kept in this list so the
+  // snapshot-only conflict rule covers the whole refresh commit: a doc that
+  // re-renders from the newer snapshots is superseded with them, not a
+  // conflict for a human.
+  "docs/coverage.md",
 ] as const;
 
 export function isSnapshotPath(file: string): boolean {
