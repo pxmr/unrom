@@ -114,12 +114,19 @@ two-line edit:
 response whose shape is unchanged, a test change:
 
 - The trivial checks, plus `npm run check` and the affected e2e spec
-  (`npx playwright test e2e/<name>.spec.ts`).
+  (`npx playwright test e2e/<name>.spec.ts --project=chromium`).
 
 **Risky**: ingest, normalize, build, database schema, `contract/` shapes,
 deploy:
 
-- `npm run check`, `npm run test` and the full `npx playwright test`.
+- `npm run check`, `npm run test` and the full `npm run test:e2e`.
+
+The full suite runs in the Playwright image pinned to the installed client
+(`scripts/e2e.sh`, via podman or docker), so the engine matrix — Chromium,
+Firefox and WebKit — is the same locally and in CI. The host cannot launch
+WebKit on every platform (Fedora lacks its Ubuntu sonames), which is why the
+suite does not run natively. `npm run test:e2e:quick` is the host-only Chromium
+subset for the inner loop; it is not a substitute for the full run.
 
 Screenshots: take one; add a second viewport only when the change specifically
 affects both layouts. Reuse an existing script before writing a new one, and
