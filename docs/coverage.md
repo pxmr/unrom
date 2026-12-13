@@ -1,0 +1,306 @@
+# Coverage
+
+Generated from the built dataset by `npm run coverage:report`; do not edit
+by hand. `npm run check:coverage` fails when this file and the build
+disagree, and every refresh regenerates it. The method, the sources and the
+per-project notes live in [`../DATASET.md`](../DATASET.md).
+
+A count of zero means the dataset holds no statement from a project, not that
+the property is absent: see the neutrality rule in
+[`../AGENTS.md`](../AGENTS.md).
+
+## Totals
+
+| Fact                                                     | Count |
+| -------------------------------------------------------- | ----- |
+| Devices                                                  | 9,156 |
+| ROM projects                                             | 274   |
+| Device–ROM mappings                                      | 3,969 |
+| Mappings with a build date                               | 1,817 |
+| Mappings with documented relock                          | 397   |
+| Mappings with a verified-boot statement                  | 19    |
+| Mappings with evidence (a date, relock or verified boot) | 2,165 |
+| Mappings whose source states official or unofficial      | 150   |
+
+## Per ROM
+
+`With a build` is how many of the ROM's devices report a build date, out of
+`Devices`. `Last fetch` is when the pipeline last read the source behind the
+ROM, not when its newest build shipped.
+
+| ROM                         | Status       | Devices | With a build | Newest build | Last fetch |
+| --------------------------- | ------------ | ------- | ------------ | ------------ | ---------- |
+| LineageOS                   | active       | 676     | 388          | 2026-12-13   | 2026-12-13 |
+| LineageOS for microG        | active       | 482     | 482          | 2026-12-13   | 2026-12-13 |
+| crDroid                     | active       | 336     | 336          | 2026-12-13   | 2026-12-13 |
+| /e/OS                       | active       | 303     | 0            | none         | 2026-12-13 |
+| PixelExperience             | discontinued | 164     | 0            | none         | 2026-12-13 |
+| Evolution X                 | active       | 162     | 162          | 2026-12-11   | 2026-12-13 |
+| DerpFest                    | active       | 150     | 150          | 2026-12-10   | 2026-12-13 |
+| Kali NetHunter              | active       | 136     | 0            | none         | 2026-12-13 |
+| Project Infinity X          | active       | 115     | 0            | none         | 2026-12-13 |
+| PixelOS                     | active       | 98      | 98           | 2026-12-09   | 2026-12-13 |
+| AlphaDroid                  | active       | 92      | 90           | 2026-11-16   | 2026-12-13 |
+| dotOS                       | discontinued | 84      | 0            | none         | 2026-12-13 |
+| Project Matrixx             | discontinued | 83      | 0            | none         | 2026-12-13 |
+| Project Blaze               | discontinued | 74      | 0            | none         | 2026-12-13 |
+| RisingOS                    | active       | 72      | 0            | none         | 2026-12-13 |
+| AxionOS                     | active       | 69      | 0            | none         | 2026-12-13 |
+| Paranoid Android            | active       | 65      | 0            | none         | 2026-12-13 |
+| CorvusOS                    | discontinued | 63      | 0            | none         | 2026-12-13 |
+| iodéOS                      | active       | 62      | 0            | none         | 2026-12-13 |
+| AfterlifeOS                 | active       | 61      | 0            | none         | 2026-12-13 |
+| BlissROMs                   | active       | 61      | 0            | none         | 2026-12-13 |
+| Carbon ROM                  | active       | 55      | 55           | 2026-10-29   | 2026-12-13 |
+| Lunaris AOSP                | active       | 54      | 54           | 2026-12-12   | 2026-12-13 |
+| SlimRoms                    | discontinued | 54      | 0            | none         | 2026-12-13 |
+| DroidX-UI                   | active       | 51      | 0            | none         | 2026-12-13 |
+| The Kraken Project          | discontinued | 45      | 0            | none         | 2026-12-13 |
+| AOSiP                       | discontinued | 41      | 0            | none         | 2026-12-13 |
+| Nameless AOSP               | discontinued | 41      | 0            | none         | 2026-12-13 |
+| AospExtended                | discontinued | 37      | 0            | none         | 2026-12-13 |
+| SuperiorOS                  | unknown      | 37      | 37           | 2024-12-26   | 2026-12-13 |
+| PixysOS                     | active       | 36      | 0            | none         | 2026-12-13 |
+| Project Lighthouse          | discontinued | 34      | 0            | none         | 2026-12-13 |
+| MistOS                      | active       | 32      | 0            | none         | 2026-12-13 |
+| CalyxOS                     | active       | 30      | 30           | 2026-12-08   | 2026-12-13 |
+| Clover                      | active       | 28      | 0            | none         | 2026-12-13 |
+| SparkOS                     | active       | 28      | 0            | none         | 2026-12-13 |
+| AXP.OS                      | active       | 26      | 0            | none         | 2026-12-13 |
+| Freaky OS                   | discontinued | 25      | 0            | none         | 2026-12-13 |
+| ArrowOS                     | discontinued | 24      | 0            | none         | 2026-12-13 |
+| AwakenOS                    | active       | 24      | 0            | none         | 2026-12-13 |
+| GenesisOS                   | active       | 24      | 0            | none         | 2026-12-13 |
+| PixelExtended               | active       | 24      | 24           | 2023-10-05   | 2026-12-13 |
+| CherishOS                   | active       | 23      | 0            | none         | 2026-12-13 |
+| Havoc-OS                    | discontinued | 23      | 0            | none         | 2026-12-13 |
+| PixelStar                   | discontinued | 22      | 0            | none         | 2026-12-13 |
+| CipherOS                    | active       | 21      | 0            | none         | 2026-12-13 |
+| PalladiumOS                 | discontinued | 20      | 0            | none         | 2026-12-13 |
+| Project PixelAge            | active       | 20      | 20           | 2025-06-10   | 2026-12-13 |
+| GrapheneOS                  | active       | 19      | 19           | 2026-12-10   | 2026-12-13 |
+| VoltageOS                   | active       | 17      | 17           | 2026-12-13   | 2026-12-13 |
+| YAAP AOSP                   | active       | 15      | 0            | none         | 2026-12-13 |
+| Black Iron Project          | active       | 14      | 0            | none         | 2026-12-13 |
+| ReloadedOS                  | unknown      | 13      | 0            | none         | 2026-12-13 |
+| AICP                        | active       | 10      | 0            | none         | 2026-12-13 |
+| CandyRoms                   | discontinued | 7       | 7            | 2021-08-29   | 2026-12-13 |
+| 2by2 Project                | active       | 6       | 0            | none         | 2026-12-13 |
+| Kenvyra                     | discontinued | 6       | 0            | none         | 2026-12-13 |
+| SomethingOS                 | discontinued | 6       | 0            | none         | 2026-12-13 |
+| WaveOS                      | discontinued | 6       | 0            | none         | 2026-12-13 |
+| ZeusOS                      | discontinued | 6       | 0            | none         | 2026-12-13 |
+| CatalystOS                  | discontinued | 5       | 0            | none         | 2026-12-13 |
+| Tequila OS                  | discontinued | 5       | 0            | none         | 2026-12-13 |
+| WitAqua                     | active       | 5       | 5            | 2025-02-27   | 2026-12-13 |
+| EtherealOS                  | active       | 3       | 0            | none         | 2026-12-13 |
+| Project Sakura              | active       | 3       | 0            | none         | 2026-12-13 |
+| AIM ROM                     | discontinued | 2       | 0            | none         | 2026-12-13 |
+| Abhix MIUI                  | unknown      | 0       | 0            | none         | never      |
+| AetheriaOS                  | unknown      | 0       | 0            | none         | never      |
+| AetherOS                    | unknown      | 0       | 0            | none         | never      |
+| Alch3myOS                   | unknown      | 0       | 0            | none         | never      |
+| AlrightOS                   | discontinued | 0       | 0            | none         | never      |
+| Altair ROM                  | unknown      | 0       | 0            | none         | never      |
+| AmogOS Rom                  | unknown      | 0       | 0            | none         | never      |
+| AmyROM                      | unknown      | 0       | 0            | none         | never      |
+| AncientOS                   | unknown      | 0       | 0            | none         | never      |
+| Androidfuckery              | unknown      | 0       | 0            | none         | never      |
+| AOKP                        | discontinued | 0       | 0            | none         | never      |
+| AOSDP                       | discontinued | 0       | 0            | none         | never      |
+| Aquari OS                   | discontinued | 0       | 0            | none         | never      |
+| AquariumUI                  | unknown      | 0       | 0            | none         | never      |
+| ArfoxOS                     | unknown      | 0       | 0            | none         | never      |
+| ASCP                        | unknown      | 0       | 0            | none         | never      |
+| ASCP OSS                    | unknown      | 0       | 0            | none         | never      |
+| AstralOS Project            | unknown      | 0       | 0            | none         | never      |
+| Atomic OS                   | discontinued | 0       | 0            | none         | never      |
+| AuroraDroid                 | unknown      | 0       | 0            | none         | never      |
+| AviumUI                     | unknown      | 0       | 0            | none         | never      |
+| AyakaUI                     | unknown      | 0       | 0            | none         | never      |
+| BaikalOS                    | active       | 0       | 0            | none         | never      |
+| BananaDroid                 | discontinued | 0       | 0            | none         | never      |
+| BeastROMs                   | discontinued | 0       | 0            | none         | never      |
+| BenzeneOS                   | unknown      | 0       | 0            | none         | never      |
+| Benzo ROM                   | unknown      | 0       | 0            | none         | never      |
+| Bianca Project              | discontinued | 0       | 0            | none         | never      |
+| BodyOS                      | unknown      | 0       | 0            | none         | never      |
+| Bootleggers ROM             | discontinued | 0       | 0            | none         | never      |
+| BsdkOS                      | discontinued | 0       | 0            | none         | never      |
+| CaesiumOS                   | unknown      | 0       | 0            | none         | never      |
+| CAF Extended                | discontinued | 0       | 0            | none         | never      |
+| Cesium OS                   | discontinued | 0       | 0            | none         | never      |
+| chaoticOS                   | unknown      | 0       | 0            | none         | never      |
+| CharaROM                    | unknown      | 0       | 0            | none         | never      |
+| CharlieOS                   | unknown      | 0       | 0            | none         | never      |
+| Citrus CAF                  | discontinued | 0       | 0            | none         | never      |
+| ClownUI                     | unknown      | 0       | 0            | none         | never      |
+| ColtOS                      | unknown      | 0       | 0            | none         | never      |
+| ConquerOS                   | discontinued | 0       | 0            | none         | never      |
+| CortenaOS                   | unknown      | 0       | 0            | none         | never      |
+| Cosmic OS                   | discontinued | 0       | 0            | none         | never      |
+| CyanogenMod                 | discontinued | 0       | 0            | none         | never      |
+| Cygnus ROM                  | discontinued | 0       | 0            | none         | never      |
+| Cypher OS                   | discontinued | 0       | 0            | none         | never      |
+| DarwinAOSP                  | unknown      | 0       | 0            | none         | never      |
+| Descendant X                | discontinued | 0       | 0            | none         | never      |
+| Dirty Unicorns              | discontinued | 0       | 0            | none         | never      |
+| DivestOS                    | discontinued | 0       | 0            | none         | never      |
+| Edith-AOSP                  | unknown      | 0       | 0            | none         | never      |
+| EliteRoms                   | active       | 0       | 0            | none         | never      |
+| ElytraOS                    | unknown      | 0       | 0            | none         | never      |
+| Eternity OS                 | unknown      | 0       | 0            | none         | never      |
+| euclidOS                    | active       | 0       | 0            | none         | never      |
+| EunoiaOS                    | active       | 0       | 0            | none         | never      |
+| Evervolv                    | unknown      | 0       | 0            | none         | never      |
+| ExTHmUI                     | discontinued | 0       | 0            | none         | never      |
+| FeatherOS                   | unknown      | 0       | 0            | none         | never      |
+| FeatherROM                  | unknown      | 0       | 0            | none         | never      |
+| Ferrum OS                   | unknown      | 0       | 0            | none         | never      |
+| FireHound                   | discontinued | 0       | 0            | none         | never      |
+| Flamingo OS                 | discontinued | 0       | 0            | none         | never      |
+| Floko ROM                   | discontinued | 0       | 0            | none         | never      |
+| Fluent-AOSP                 | unknown      | 0       | 0            | none         | never      |
+| Fluid OS                    | discontinued | 0       | 0            | none         | never      |
+| Fork LineageOS              | discontinued | 0       | 0            | none         | never      |
+| fortuneOS                   | discontinued | 0       | 0            | none         | never      |
+| Frosty                      | unknown      | 0       | 0            | none         | never      |
+| Fundamental OS              | unknown      | 0       | 0            | none         | never      |
+| Fusion OS                   | discontinued | 0       | 0            | none         | never      |
+| GhostOS                     | discontinued | 0       | 0            | none         | never      |
+| Good4Nothing-AOSP           | unknown      | 0       | 0            | none         | never      |
+| Halcyon                     | active       | 0       | 0            | none         | never      |
+| Halcyon - Calla Lily        | unknown      | 0       | 0            | none         | never      |
+| Halogen OS                  | active       | 0       | 0            | none         | never      |
+| HaloUI                      | unknown      | 0       | 0            | none         | never      |
+| HentaiOS                    | unknown      | 0       | 0            | none         | never      |
+| HertzifyOS                  | unknown      | 0       | 0            | none         | never      |
+| HyconOS                     | discontinued | 0       | 0            | none         | never      |
+| Hyper Mint                  | unknown      | 0       | 0            | none         | never      |
+| HyperArt                    | unknown      | 0       | 0            | none         | never      |
+| HyperIN                     | unknown      | 0       | 0            | none         | never      |
+| HyperOS Reborn              | unknown      | 0       | 0            | none         | never      |
+| HyperVN                     | discontinued | 0       | 0            | none         | never      |
+| HyperVoltron                | unknown      | 0       | 0            | none         | never      |
+| IchthysOS                   | unknown      | 0       | 0            | none         | never      |
+| Ion OS                      | discontinued | 0       | 0            | none         | never      |
+| IronOS Project              | discontinued | 0       | 0            | none         | never      |
+| Jaguar ROM                  | unknown      | 0       | 0            | none         | never      |
+| Kang OS                     | discontinued | 0       | 0            | none         | never      |
+| KleeUI                      | unknown      | 0       | 0            | none         | never      |
+| Komodo OS                   | unknown      | 0       | 0            | none         | never      |
+| Krypton Open Source Project | discontinued | 0       | 0            | none         | never      |
+| LeafOS                      | unknown      | 0       | 0            | none         | never      |
+| LeaOS                       | active       | 0       | 0            | none         | never      |
+| LeaOS-OSS                   | active       | 0       | 0            | none         | never      |
+| LegionOS                    | unknown      | 0       | 0            | none         | never      |
+| LessAOSP                    | unknown      | 0       | 0            | none         | never      |
+| LightningFastRom            | discontinued | 0       | 0            | none         | never      |
+| LightningOS AOSP            | unknown      | 0       | 0            | none         | never      |
+| LineageOS x CLO             | unknown      | 0       | 0            | none         | never      |
+| LineageOS-Ext               | unknown      | 0       | 0            | none         | never      |
+| Liquid Remix                | discontinued | 0       | 0            | none         | never      |
+| LiquidSmooth                | discontinued | 0       | 0            | none         | never      |
+| LLuvia OS                   | discontinued | 0       | 0            | none         | never      |
+| LMODroid                    | active       | 0       | 0            | none         | never      |
+| LOS Modified                | unknown      | 0       | 0            | none         | never      |
+| LumineDroid                 | unknown      | 0       | 0            | none         | never      |
+| LunarUI                     | unknown      | 0       | 0            | none         | never      |
+| madOS                       | discontinued | 0       | 0            | none         | never      |
+| Magnus OS                   | discontinued | 0       | 0            | none         | never      |
+| Mallu OS                    | discontinued | 0       | 0            | none         | never      |
+| MicaOS                      | active       | 0       | 0            | none         | never      |
+| Miku UI                     | active       | 0       | 0            | none         | never      |
+| MinusOS                     | active       | 0       | 0            | none         | never      |
+| MIUI ONE OS                 | discontinued | 0       | 0            | none         | never      |
+| MIUI Pro                    | unknown      | 0       | 0            | none         | never      |
+| MIUI TR                     | unknown      | 0       | 0            | none         | never      |
+| MoKee ROM                   | discontinued | 0       | 0            | none         | never      |
+| MSM Xtended                 | discontinued | 0       | 0            | none         | never      |
+| nasgoros                    | unknown      | 0       | 0            | none         | never      |
+| NavaDroid                   | unknown      | 0       | 0            | none         | never      |
+| Neoteric-OS                 | unknown      | 0       | 0            | none         | never      |
+| NervAOSP                    | unknown      | 0       | 0            | none         | never      |
+| Nitrogen OS                 | discontinued | 0       | 0            | none         | never      |
+| Nucleus OS                  | unknown      | 0       | 0            | none         | never      |
+| Nusantara Project           | discontinued | 0       | 0            | none         | never      |
+| Octavi OS                   | unknown      | 0       | 0            | none         | never      |
+| OmniROM                     | discontinued | 0       | 0            | none         | never      |
+| OrionOS                     | discontinued | 0       | 0            | none         | never      |
+| PenguinOS                   | active       | 0       | 0            | none         | never      |
+| PhoenixAOSP                 | discontinued | 0       | 0            | none         | never      |
+| Pixel Blaster OS            | discontinued | 0       | 0            | none         | never      |
+| Pixel Dust                  | discontinued | 0       | 0            | none         | never      |
+| PixelBuilds                 | unknown      | 0       | 0            | none         | never      |
+| PixelLines                  | unknown      | 0       | 0            | none         | never      |
+| PixelOS-CLO                 | unknown      | 0       | 0            | none         | never      |
+| PixelOS-GM                  | unknown      | 0       | 0            | none         | never      |
+| PixelPlusUI                 | unknown      | 0       | 0            | none         | never      |
+| POSP                        | unknown      | 0       | 0            | none         | never      |
+| Project 404                 | active       | 0       | 0            | none         | never      |
+| Project Arcana              | discontinued | 0       | 0            | none         | never      |
+| Project CiRCLE              | unknown      | 0       | 0            | none         | never      |
+| Project Elixir              | active       | 0       | 0            | none         | never      |
+| Project Flare               | unknown      | 0       | 0            | none         | never      |
+| Project Kaleidoscope        | discontinued | 0       | 0            | none         | never      |
+| Project Kasumi              | discontinued | 0       | 0            | none         | never      |
+| Project Mushroom            | discontinued | 0       | 0            | none         | never      |
+| Project Nirwana             | unknown      | 0       | 0            | none         | never      |
+| Project Radiant             | discontinued | 0       | 0            | none         | never      |
+| Project Shinkai             | unknown      | 0       | 0            | none         | never      |
+| Project Streak              | discontinued | 0       | 0            | none         | never      |
+| Project Titanium            | discontinued | 0       | 0            | none         | never      |
+| Project Zephyrus            | discontinued | 0       | 0            | none         | never      |
+| Project-1CE                 | unknown      | 0       | 0            | none         | never      |
+| ProjectEverest              | unknown      | 0       | 0            | none         | never      |
+| ProjectLisa-AOSP            | unknown      | 0       | 0            | none         | never      |
+| Proton AOSP                 | discontinued | 0       | 0            | none         | never      |
+| Pulse-OS                    | unknown      | 0       | 0            | none         | never      |
+| Raven AOSP                  | unknown      | 0       | 0            | none         | never      |
+| RealizeUI                   | unknown      | 0       | 0            | none         | never      |
+| Replicant                   | unknown      | 0       | 0            | none         | never      |
+| Resurrection Remix OS       | discontinued | 0       | 0            | none         | never      |
+| ResurrectionRemix-Revived   | discontinued | 0       | 0            | none         | never      |
+| Revenge OS                  | discontinued | 0       | 0            | none         | never      |
+| RevOS                       | discontinued | 0       | 0            | none         | never      |
+| RiceDroid                   | discontinued | 0       | 0            | none         | never      |
+| RohieOS                     | discontinued | 0       | 0            | none         | never      |
+| RuriseOS                    | unknown      | 0       | 0            | none         | never      |
+| rwiceAOSP                   | unknown      | 0       | 0            | none         | never      |
+| Scorpion ROM                | discontinued | 0       | 0            | none         | never      |
+| SerasaOS                    | unknown      | 0       | 0            | none         | never      |
+| ShapeShift OS               | discontinued | 0       | 0            | none         | never      |
+| SigmaDroid                  | unknown      | 0       | 0            | none         | never      |
+| SkylineUI                   | discontinued | 0       | 0            | none         | never      |
+| SoniUI                      | discontinued | 0       | 0            | none         | never      |
+| SonyAOSP (SODP)             | unknown      | 0       | 0            | none         | never      |
+| Spice OS                    | discontinued | 0       | 0            | none         | never      |
+| Stag OS                     | discontinued | 0       | 0            | none         | never      |
+| StatiX OS                   | active       | 0       | 0            | none         | never      |
+| SunOS Project               | unknown      | 0       | 0            | none         | never      |
+| Syberia OS                  | discontinued | 0       | 0            | none         | never      |
+| TenXOS                      | discontinued | 0       | 0            | none         | never      |
+| The Diva Project            | unknown      | 0       | 0            | none         | never      |
+| The Parasite Project        | active       | 0       | 0            | none         | never      |
+| The Pixel Project           | discontinued | 0       | 0            | none         | never      |
+| The Styx Project            | discontinued | 0       | 0            | none         | never      |
+| The XPerience Project       | active       | 0       | 0            | none         | never      |
+| Tipsy OS                    | discontinued | 0       | 0            | none         | never      |
+| Toxyc OS                    | discontinued | 0       | 0            | none         | never      |
+| TugaPower                   | unknown      | 0       | 0            | none         | never      |
+| UltimateOS                  | discontinued | 0       | 0            | none         | never      |
+| UOTAN OS                    | unknown      | 0       | 0            | none         | never      |
+| UrukDroid                   | discontinued | 0       | 0            | none         | never      |
+| uwuAOSP                     | unknown      | 0       | 0            | none         | never      |
+| Validus OS                  | discontinued | 0       | 0            | none         | never      |
+| Viper OS                    | discontinued | 0       | 0            | none         | never      |
+| VoidUI                      | discontinued | 0       | 0            | none         | never      |
+| Watchdogs ROM               | unknown      | 0       | 0            | none         | never      |
+| Weeb Projekt                | discontinued | 0       | 0            | none         | never      |
+| Xdroid CAF                  | discontinued | 0       | 0            | none         | never      |
+| Xdroid OS                   | active       | 0       | 0            | none         | never      |
+| Xen AOSP                    | unknown      | 0       | 0            | none         | never      |
+| Xenon HD                    | discontinued | 0       | 0            | none         | never      |
+| xiaomi.eu                   | active       | 0       | 0            | none         | never      |
+| YAAPex                      | unknown      | 0       | 0            | none         | never      |
+| Yukina Supremacy            | unknown      | 0       | 0            | none         | never      |

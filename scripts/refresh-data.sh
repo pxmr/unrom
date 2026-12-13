@@ -73,6 +73,10 @@ if [ "${#snapshot_paths[@]}" -eq 0 ]; then
   exit 1
 fi
 
+# Generated alongside the snapshots and committed with them, so the coverage
+# doc never has to be updated by hand.
+publish_paths=("${snapshot_paths[@]}" docs/coverage.md)
+
 # One refresh at a time, even if the scheduler fires again before this finishes.
 if command -v flock >/dev/null 2>&1; then
   exec 9>"${TMPDIR:-/tmp}/unrom-refresh.lock"
@@ -186,6 +190,9 @@ done
 log "rebuilding the dataset"
 npm run build:data
 
+log "regenerating the coverage doc"
+npm run coverage:report
+
 log "validating"
 npm run verify
 
@@ -251,15 +258,15 @@ fi
 
 if [ "$do_commit" = 0 ]; then
   log "changed files"
-  git status --short -- "${snapshot_paths[@]}"
+  git status --short -- "${publish_paths[@]}"
   log "refresh complete; nothing committed (--no-commit)"
   write_report false false
   exit $?
 fi
 
 log "committing data changes"
-git add -- "${snapshot_paths[@]}"
-git commit -s -m "chore(data): refresh source snapshots" -- "${snapshot_paths[@]}"
+git add -- "${publish_paths[@]}"
+git commit -s -m "chore(data): refresh source snapshots" -- "${publish_paths[@]}"
 
 if [ "$do_push" = 1 ]; then
   log "pushing"

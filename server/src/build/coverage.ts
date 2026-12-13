@@ -1,0 +1,126 @@
+import { format, resolveConfig } from "prettier";
+
+import type { Mapping, RomDetail } from "@unrom/contract";
+
+// The coverage document is generated from the built dataset so the counts in it
+// cannot drift: a refresh regenerates it, and `check:coverage` fails when the
+// committed file no longer matches the build. Prose that describes method stays
+// hand-written in DATASET.md; numbers live here.
+
+export interface CoverageDataset {
+  devices: unknown[];
+  roms: RomDetail[];
+  mappings: Mapping[];
+}
+
+const pad = (value: string) => value;
+
+function table(headers: string[], rows: string[][]): string[] {
+  return [
+    `| ${headers.join(" | ")} |`,
+    `| ${headers.map(() => "---").join(" | ")} |`,
+    ...rows.map((row) => `| ${row.map(pad).join(" | ")} |`),
+  ];
+}
+
+function lastFetch(rom: RomDetail): string {
+  const successes = rom.sourceHealth
+    .map((entry) => entry.lastSuccessAt)
+    .filter((value): value is string => value !== null);
+  if (successes.length === 0) return "never";
+  const latest = successes.sort().at(-1) as string;
+  return latest.slice(0, 10);
+}
+
+export async function renderCoverage(
+  dataset: CoverageDataset,
+  filePath: string,
+): Promise<string> {
+  const { roms, mappings } = dataset;
+
+  const withDate = mappings.filter((mapping) => mapping.build !== null);
+  const relock = mappings.filter((mapping) => mapping.relock !== null);
+  const verifiedBoot = mappings.filter(
+    (mapping) => mapping.verifiedBoot !== null,
+  );
+  const evidence = mappings.filter(
+    (mapping) =>
+      mapping.build !== null ||
+      mapping.relock !== null ||
+      mapping.verifiedBoot !== null,
+  );
+  const statedKind = mappings.filter(
+    (mapping) => mapping.buildKind !== "unknown",
+  );
+
+  const totals = table(
+    ["Fact", "Count"],
+    [
+      ["Devices", dataset.devices.length.toLocaleString("en-US")],
+      ["ROM projects", roms.length.toLocaleString("en-US")],
+      ["Device–ROM mappings", mappings.length.toLocaleString("en-US")],
+      ["Mappings with a build date", withDate.length.toLocaleString("en-US")],
+      [
+        "Mappings with documented relock",
+        relock.length.toLocaleString("en-US"),
+      ],
+      [
+        "Mappings with a verified-boot statement",
+        verifiedBoot.length.toLocaleString("en-US"),
+      ],
+      [
+        "Mappings with evidence (a date, relock or verified boot)",
+        evidence.length.toLocaleString("en-US"),
+      ],
+      [
+        "Mappings whose source states official or unofficial",
+        statedKind.length.toLocaleString("en-US"),
+      ],
+    ],
+  );
+
+  const sorted = [...roms].sort(
+    (a, b) => b.deviceCount - a.deviceCount || a.name.localeCompare(b.name),
+  );
+
+  const perRom = table(
+    ["ROM", "Status", "Devices", "With a build", "Newest build", "Last fetch"],
+    sorted.map((rom) => [
+      rom.name,
+      rom.status,
+      rom.deviceCount.toLocaleString("en-US"),
+      (rom.build?.devicesWithBuild ?? 0).toLocaleString("en-US"),
+      rom.build?.newest ?? "none",
+      lastFetch(rom),
+    ]),
+  );
+
+  const markdown = [
+    "# Coverage",
+    "",
+    "Generated from the built dataset by `npm run coverage:report`; do not edit",
+    "by hand. `npm run check:coverage` fails when this file and the build",
+    "disagree, and every refresh regenerates it. The method, the sources and the",
+    "per-project notes live in [`../DATASET.md`](../DATASET.md).",
+    "",
+    "A count of zero means the dataset holds no statement from a project, not that",
+    "the property is absent: see the neutrality rule in",
+    "[`../AGENTS.md`](../AGENTS.md).",
+    "",
+    "## Totals",
+    "",
+    ...totals,
+    "",
+    "## Per ROM",
+    "",
+    "`With a build` is how many of the ROM's devices report a build date, out of",
+    "`Devices`. `Last fetch` is when the pipeline last read the source behind the",
+    "ROM, not when its newest build shipped.",
+    "",
+    ...perRom,
+    "",
+  ].join("\n");
+
+  const options = (await resolveConfig(filePath)) ?? {};
+  return format(markdown, { ...options, parser: "markdown" });
+}

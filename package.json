@@ -28,6 +28,8 @@
     "check:install-guides": "npm run check:install-guides --workspace server",
     "vendor:support": "npm run vendor:support --workspace server",
     "check:observed": "npm run check:observed --workspace server",
+    "coverage:report": "npm run coverage:report --workspace server",
+    "check:coverage": "npm run check:coverage --workspace server",
     "lint": "npm run lint --workspace web",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

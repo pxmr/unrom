@@ -74,9 +74,10 @@ were the whole.
 - [ ] Add the remaining device groups. Hardened, relock supported, recently
       updated and with ROMs have dedicated pages under `/device-groups`, and
       the menu links to them. Long support and legacy stay blocked by coverage —
-      652 of 9,104 devices have a vendor-stated date; official builds by coverage
-      — 149 of 3,926 mappings state a kind. Each group is a property of the
-      device–ROM pair, so a pair may appear in several.
+      vendor-stated dates cover part of the catalogue; official builds by
+      coverage — few mappings state a kind. Each group is a property of the
+      device–ROM pair, so a pair may appear in several. The current numbers are
+      in [`docs/coverage.md`](./docs/coverage.md), not here.
 - [ ] Record the Android version per device–ROM pair. `os_sdk_level` and the
       release string sit in the same OTA metadata as the build date, which is
       now recorded; the version is not, and it covers only 135 mappings today.
@@ -169,6 +170,13 @@ page. The fact is not ours to verify, it decays within weeks, and a stale answer
 is exactly the false claim the project refuses to publish.
 
 ## Coverage
+
+Current coverage — totals and per-project device counts, current builds and last
+fetch — is generated from the built dataset into
+[`docs/coverage.md`](./docs/coverage.md) by `npm run coverage:report`.
+`npm run check:coverage` fails when that file and the build disagree, and every
+refresh regenerates it. The counts in the notes below describe a source's
+roster when the integration was written, not today.
 
 Index of Android ROM projects from the coverage references in
 [ATTRIBUTION.md](./ATTRIBUTION.md).

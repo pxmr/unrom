@@ -24,7 +24,9 @@
     "start": "node --disable-warning=ExperimentalWarning src/api/server.ts",
     "dev": "node --disable-warning=ExperimentalWarning --watch src/api/server.ts",
     "check": "tsc --noEmit",
-    "catalog:report": "node --disable-warning=ExperimentalWarning src/build/catalog-report.ts"
+    "catalog:report": "node --disable-warning=ExperimentalWarning src/build/catalog-report.ts",
+    "coverage:report": "node --disable-warning=ExperimentalWarning src/build/coverage-report.ts",
+    "check:coverage": "node --disable-warning=ExperimentalWarning src/build/check-coverage.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.1",
