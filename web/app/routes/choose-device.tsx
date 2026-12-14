@@ -49,7 +49,12 @@ const PROPERTY_BITS = {
   mitigations: 1 << 3,
 } satisfies Record<PropertyFilter, number>;
 
-const ALL_PROPERTIES = (1 << PROPERTY_FILTERS.length) - 1;
+/**
+ * The view opens on relocking: every pair in the list is one whose project
+ * documents it, and the other properties narrow that list rather than define
+ * it. A visitor who wants only hardened projects adds patches and mitigations.
+ */
+const INITIAL_MASK = PROPERTY_BITS.relocking;
 
 /** Whether a mask documents every property the selection requires. */
 function matchesAll(mask: number, selectedMask: number): boolean {
@@ -431,7 +436,7 @@ function PairListView({
 }: {
   pairs: { hardened: DeviceOption[]; relock: DeviceOption[] };
 }) {
-  const [selectedMask, setSelectedMask] = useState(ALL_PROPERTIES);
+  const [selectedMask, setSelectedMask] = useState(INITIAL_MASK);
 
   // The data is immutable per load: group it and mask each option once.
   const masks = useMemo(() => {

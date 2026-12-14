@@ -49,18 +49,19 @@ async function allRanked(request: APIRequestContext) {
   return all;
 }
 
-test("choose a device opens with the best-supported combinations", async ({
+test("choose a device opens on the relocking pairs", async ({
   page,
   request,
 }) => {
-  // Every property is required by default, so the opening list is the options
-  // that document hardening, relocking, verified boot and mitigations.
+  // Relocking is the only property required by default, so the opening list is
+  // every pair whose project documents relocking after installation.
+  const relock = (await options(request, "relock=supported")).sort(byQuality);
+  expect(relock.length).toBeGreaterThan(0);
+  // The page lists hardened devices first, then relock-only ones, each by
+  // recency: the first card is the first hardened pair, or the first relock-only
+  // pair when nothing is hardened.
   const hardened = (await options(request, "hardened=true")).sort(byQuality);
-  const required = hardened.filter(
-    (option) => option.verifiedBoot?.status === "supported",
-  );
-  expect(required.length).toBeGreaterThan(0);
-  const top = required[0];
+  const top = hardened[0] ?? relock.find((option) => !option.hardened)!;
 
   await page.goto("/choose-device");
 
@@ -74,15 +75,13 @@ test("choose a device opens with the best-supported combinations", async ({
   ).toBeVisible();
 
   const key = (option: Option) => `${option.vendor}/${option.codename}`;
-  const deviceCount = new Set(required.map(key)).size;
+  const deviceCount = new Set(relock.map(key)).size;
 
   const list = page.getByRole("list", {
     name: "Devices with documented support",
   });
   await expect(list.locator("> li:visible")).toHaveCount(deviceCount);
-  await expect(list.locator("> li ul > li:visible")).toHaveCount(
-    required.length,
-  );
+  await expect(list.locator("> li ul > li:visible")).toHaveCount(relock.length);
 
   const first = list.locator("> li:visible").first();
   await expect(first).toContainText(top.name ?? "");
@@ -109,12 +108,9 @@ test("a device name that already carries its brand is not branded twice", async 
 }) => {
   await page.goto("/choose-device");
 
-  // The default requires every property, which hides relock-only pairs such as
-  // the Fairphone. Leave relocking as the only requirement to list them.
-  for (const name of ["Patches", "Mitigations", "Verified boot"]) {
-    await page.getByRole("button", { name, exact: true }).click();
-  }
-
+  // The default requires relocking only, which already lists relock-only pairs
+  // such as the Fairphone.
+  //
   // The source name is "The Fairphone (Gen. 6)"; the card must not prepend
   // the vendor and read "Fairphone The Fairphone (Gen. 6)".
   await expect(
@@ -141,43 +137,43 @@ test("property pills require every selected property", async ({
   const pill = (name: string) =>
     page.getByRole("button", { name, exact: true });
 
-  // All four properties start required: only the options documenting all of
-  // them (hardened and verified boot) are listed.
+  // Relocking is the only property required on open.
   await expect(pill("Relocking")).toHaveAttribute("aria-pressed", "true");
+  await expect(pill("Patches")).toHaveAttribute("aria-pressed", "false");
+  await expect(pill("Mitigations")).toHaveAttribute("aria-pressed", "false");
+  await expect(pill("Verified boot")).toHaveAttribute("aria-pressed", "false");
   await expect(
     page.getByRole("button", {
       name: /^(Relocking|Verified boot|Patches|Mitigations)$/,
     }),
   ).toHaveCount(4);
-  const allFour = withBoot(hardened);
-  await expect(list.locator("> li:visible")).toHaveCount(deviceCount(allFour));
-  await expect(list.locator("> li ul > li:visible")).toHaveCount(
-    allFour.length,
-  );
-  await expect(page.getByRole("status")).toHaveText(
-    `${deviceCount(allFour)} devices.`,
-  );
-
-  // Dropping the two hardening properties leaves relocking and verified boot
-  // required, so only the options documenting both remain. An OR reading would
-  // have listed every relock option instead.
-  await pill("Patches").click();
-  await pill("Mitigations").click();
-  const relockAndBoot = withBoot(relock);
-  await expect(pill("Patches")).toHaveAttribute("aria-pressed", "false");
-  await expect(pill("Mitigations")).toHaveAttribute("aria-pressed", "false");
-  await expect(list.locator("> li:visible")).toHaveCount(
-    deviceCount(relockAndBoot),
-  );
-  await expect(list.locator("> li ul > li:visible")).toHaveCount(
-    relockAndBoot.length,
-  );
-
-  // With verified boot dropped too, relocking alone is required, which every
-  // pair documents.
-  await pill("Verified boot").click();
   await expect(list.locator("> li:visible")).toHaveCount(deviceCount(relock));
   await expect(list.locator("> li ul > li:visible")).toHaveCount(relock.length);
+  await expect(page.getByRole("status")).toHaveText(
+    `${deviceCount(relock)} devices.`,
+  );
+
+  // Requiring the two hardening properties on top leaves the hardened options:
+  // a pair carries both bits only through its hardening claim, so an OR
+  // reading would have kept the relock-only pairs.
+  await pill("Patches").click();
+  await pill("Mitigations").click();
+  await expect(list.locator("> li:visible")).toHaveCount(deviceCount(hardened));
+  await expect(list.locator("> li ul > li:visible")).toHaveCount(
+    hardened.length,
+  );
+
+  // Verified boot is an independent fact: requiring it narrows the hardened
+  // options instead of being implied by them.
+  await pill("Verified boot").click();
+  const hardenedWithBoot = withBoot(hardened);
+  expect(hardenedWithBoot.length).toBeGreaterThan(0);
+  await expect(list.locator("> li:visible")).toHaveCount(
+    deviceCount(hardenedWithBoot),
+  );
+  await expect(list.locator("> li ul > li:visible")).toHaveCount(
+    hardenedWithBoot.length,
+  );
 
   // In-place state: no URL parameter, no reset control.
   await expect(page).toHaveURL(/\/choose-device$/);
