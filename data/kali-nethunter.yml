@@ -1805,7 +1805,7 @@
             description: LineageOS 23.2
             author     : yesimxev
             source     : 'git clone https://github.com/yesimxev/android_kernel_xiaomi_sm6125 -b lineage-23.2'
-            features   : [BT_RFCOMM, HID-4, CDROM, RTL88XXAU, QCACLD3.0-INJECTION, NFS, Internal_BT, RTL-BT]
+            features   : [BT_RFCOMM, HID-4, CDROM, RTL88XXAU, QCACLD INJECTION, NFS, Internal_BT, RTL-BT]
 - lv517:
     model  : LG K20 Plus
     kernels:
@@ -3325,6 +3325,7 @@
             linux      : 4.14
             author     : yesimxev
             source     : 'git clone https://github.com/yesimxev/android_kernel_xiaomi_sm8150_22.2 -b lineage-22.2'
+            features   : [BT_RFCOMM, HID-4, QCACLD INJECTION, NFS, Internal_BT, RTL-BT, RTW88]
 - victara:
     model  : Motorola Moto X2 (2014)
     kernels:

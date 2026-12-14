@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T13:34:23.070Z",
+  "fetchedAt": "2026-12-14T13:38:01.172Z",
   "source": "https://endoflife.date",
   "products": {
     "google": [
@@ -284,12 +284,12 @@
       },
       {
         "label": "Fairphone 3+",
-        "eol": "2026-09-30",
+        "eol": "2026-08-05",
         "link": "https://support.fairphone.com/hc/articles/360048139032-Fairphone-3-Release-Notes"
       },
       {
         "label": "Fairphone 3",
-        "eol": "2026-09-30",
+        "eol": "2026-08-05",
         "link": "https://support.fairphone.com/hc/articles/360048139032-Fairphone-3-Release-Notes"
       },
       {
@@ -1090,6 +1090,31 @@
         "label": "Galaxy F70 5G",
         "eol": "2031-10-18",
         "link": null
+      },
+      {
+        "label": "Galaxy M08",
+        "eol": "2032-09-30",
+        "link": "https://doc.samsungmobile.com/SM-M085F/INS/doc.html"
+      },
+      {
+        "label": "Galaxy F08",
+        "eol": "2032-09-30",
+        "link": "https://doc.samsungmobile.com/SM-E085F/INS/doc.html"
+      },
+      {
+        "label": "Galaxy A08",
+        "eol": "2032-09-30",
+        "link": "https://doc.samsungmobile.com/SM-A085F/INS/doc.html"
+      },
+      {
+        "label": "Galaxy A07s",
+        "eol": "2032-08-31",
+        "link": "https://doc.samsungmobile.com/SM-A077F/XSG/doc.html"
+      },
+      {
+        "label": "Galaxy A18",
+        "eol": "2032-10-31",
+        "link": "https://doc.samsungmobile.com/SM-A185F/EUX/doc.html"
       },
       {
         "label": "Galaxy S26 FE",
