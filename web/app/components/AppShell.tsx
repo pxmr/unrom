@@ -2,7 +2,6 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigation } from "react-router";
 import { BrowseMenuCards } from "@/components/MenuCards";
-import CommandPalette, { SearchProvider } from "@/components/CommandPalette";
 import SiteNav from "@/components/SiteNav";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
@@ -14,6 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { NAV_ICONS, NAV_ITEMS } from "@/lib/nav";
 import { REPO_URL as GITHUB_URL } from "@/lib/repo";
 import { useScrollFade } from "@/lib/use-scroll-fade";
 
@@ -39,7 +39,7 @@ function MobileMenu() {
       <DialogTrigger
         render={
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
             className="min-[961px]:hidden"
             aria-label="Open menu"
@@ -83,21 +83,27 @@ function MobileMenu() {
             listHasMore ? "fade-scroll" : ""
           } ${listHasAbove ? "fade-scroll-top" : ""}`}
         >
-          <Link
-            to="/devices"
-            onClick={close}
-            className="mx-2 flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            Find your device
-          </Link>
-
-          <Link
-            to="/choose-device"
-            onClick={close}
-            className="mx-2 flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            Most supported devices
-          </Link>
+          {/* The two product jobs, with the same glyphs as the header nav; the
+              sheet's Browse cards carry their own. */}
+          {NAV_ITEMS.filter((item) => item.kind !== "browse").map((item) => {
+            const Icon = NAV_ICONS[item.kind];
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={close}
+                className="mx-2 flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                {Icon && (
+                  <Icon
+                    className="size-4 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                )}
+                {item.label}
+              </Link>
+            );
+          })}
 
           <SheetSection label="Browse">
             <BrowseMenuCards onNavigate={close} />
@@ -157,160 +163,157 @@ export default function AppShell({ updatedAt, updatedAtIso, children }: Props) {
   const { pathname } = useLocation();
   return (
     <TooltipProvider>
-      <SearchProvider>
-        <div className="flex min-h-svh flex-col bg-background">
-          <header data-nosnippet className="sticky top-0 z-40 bg-background">
-            <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3.5 px-4 sm:px-6">
-              <Link
-                to="/"
-                prefetch="viewport"
-                className="flex items-baseline gap-[7px] rounded-full font-brand text-[1.25rem] leading-[1.6] font-extrabold tracking-[-0.035em] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-              >
-                <span className="font-brand">unrom</span>
-              </Link>
-
-              {/* Remount per route so an open panel closes on navigation; the
-                pointer can stay over the trigger while the page changes. */}
-              <SiteNav key={pathname} />
-
-              <div className="ml-auto flex items-center gap-2">
-                <CommandPalette />
-                <ModeToggle />
-                <MobileMenu />
-              </div>
-            </div>
-            <nav
-              aria-label="Sections"
-              className="nojs-nav mx-auto hidden w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 border-t border-border px-4 py-2 text-sm font-semibold"
+      <div className="flex min-h-svh flex-col bg-background">
+        <header data-nosnippet className="sticky top-0 z-40 bg-background">
+          <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3.5 px-4 sm:px-6">
+            <Link
+              to="/"
+              prefetch="viewport"
+              className="flex items-baseline gap-[7px] rounded-full font-brand text-[1.25rem] leading-[1.6] font-extrabold tracking-[-0.035em] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             >
-              <a href="/devices" className="text-foreground/70">
-                Devices
-              </a>
-              <a href="/roms" className="text-foreground/70">
-                Custom ROMs
-              </a>
-              <a href="/brands" className="text-foreground/70">
-                Brands
-              </a>
-              <a href="/data" className="text-foreground/70">
-                Data & API
-              </a>
-            </nav>
-            <NavigationProgress />
-          </header>
+              <span className="font-brand">unrom</span>
+            </Link>
 
-          <main
-            id="content"
-            tabIndex={-1}
-            aria-busy={navigation.state !== "idle"}
-            // The skip link focuses this wrapper. A browser outline around the
-            // whole page is not a useful focus cue, and a click followed by a
-            // keypress was drawing one; the scroll-margin keeps the content
-            // clear of the sticky header when the skip link is used.
-            className="flex-1 scroll-mt-16 py-6 outline-none"
-          >
-            <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-              {children}
+            {/* Remount per route so an open panel closes on navigation; the
+                pointer can stay over the trigger while the page changes. */}
+            <SiteNav key={pathname} />
+
+            <div className="ml-auto flex items-center gap-2">
+              <ModeToggle />
+              <MobileMenu />
             </div>
-          </main>
+          </div>
+          <nav
+            aria-label="Sections"
+            className="nojs-nav mx-auto hidden w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 border-t border-border px-4 py-2 text-sm font-semibold"
+          >
+            <a href="/devices" className="text-foreground/70">
+              Devices
+            </a>
+            <a href="/roms" className="text-foreground/70">
+              Custom ROMs
+            </a>
+            <a href="/brands" className="text-foreground/70">
+              Brands
+            </a>
+            <a href="/data" className="text-foreground/70">
+              Data & API
+            </a>
+          </nav>
+          <NavigationProgress />
+        </header>
 
-          <footer className="border-t border-border py-6 text-sm text-muted-foreground">
-            <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
-              <p>
-                Last updated{" "}
-                {updatedAtIso ? (
-                  <time dateTime={updatedAtIso}>{updatedAt ?? "unknown"}</time>
-                ) : (
-                  (updatedAt ?? "unknown")
-                )}
-              </p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                {/* The directory links stay in the server-rendered footer now
+        <main
+          id="content"
+          tabIndex={-1}
+          aria-busy={navigation.state !== "idle"}
+          // The skip link focuses this wrapper. A browser outline around the
+          // whole page is not a useful focus cue, and a click followed by a
+          // keypress was drawing one; the scroll-margin keeps the content
+          // clear of the sticky header when the skip link is used.
+          className="flex-1 scroll-mt-16 py-6 outline-none"
+        >
+          <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+            {children}
+          </div>
+        </main>
+
+        <footer className="border-t border-border py-6 text-sm text-muted-foreground">
+          <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+            <p>
+              Last updated{" "}
+              {updatedAtIso ? (
+                <time dateTime={updatedAtIso}>{updatedAt ?? "unknown"}</time>
+              ) : (
+                (updatedAt ?? "unknown")
+              )}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              {/* The directory links stay in the server-rendered footer now
                     that the entity sections live inside the Browse panel: the
                     URLs keep a site-wide internal link, not just a sitemap
                     entry. */}
-                <nav
-                  aria-label="Directory"
-                  data-nosnippet
-                  className="flex flex-wrap items-center gap-4"
+              <nav
+                aria-label="Directory"
+                data-nosnippet
+                className="flex flex-wrap items-center gap-4"
+              >
+                <Link
+                  to="/devices"
+                  prefetch="intent"
+                  className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
                 >
-                  <Link
-                    to="/devices"
-                    prefetch="intent"
-                    className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
-                  >
-                    Devices
-                  </Link>
-                  <Link
-                    to="/brands"
-                    prefetch="intent"
-                    className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
-                  >
-                    Brands
-                  </Link>
-                  <Link
-                    to="/roms"
-                    prefetch="intent"
-                    className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
-                  >
-                    Custom ROMs
-                  </Link>
-                  <Link
-                    to="/install"
-                    prefetch="intent"
-                    className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
-                  >
-                    Install
-                  </Link>
-                </nav>
-                <nav
-                  aria-label="Project"
-                  data-nosnippet
-                  className="flex flex-wrap items-center gap-4"
+                  Devices
+                </Link>
+                <Link
+                  to="/brands"
+                  prefetch="intent"
+                  className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
                 >
-                  <Link
-                    to="/data"
-                    prefetch="intent"
-                    className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
-                  >
-                    Data & API
-                  </Link>
-                  <Link
-                    to="/methodology"
-                    prefetch="intent"
-                    className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
-                  >
-                    Methodology
-                  </Link>
-                  <Link
-                    to="/legal"
-                    prefetch="intent"
-                    className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
-                  >
-                    Legal
-                  </Link>
-                  <a
-                    href={ODBL_URL}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
-                  >
-                    ODbL license
-                  </a>
-                  <a
-                    href={GITHUB_URL}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
-                  >
-                    GitHub
-                  </a>
-                </nav>
-              </div>
+                  Brands
+                </Link>
+                <Link
+                  to="/roms"
+                  prefetch="intent"
+                  className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
+                >
+                  Custom ROMs
+                </Link>
+                <Link
+                  to="/install"
+                  prefetch="intent"
+                  className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
+                >
+                  Install
+                </Link>
+              </nav>
+              <nav
+                aria-label="Project"
+                data-nosnippet
+                className="flex flex-wrap items-center gap-4"
+              >
+                <Link
+                  to="/data"
+                  prefetch="intent"
+                  className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
+                >
+                  Data & API
+                </Link>
+                <Link
+                  to="/methodology"
+                  prefetch="intent"
+                  className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
+                >
+                  Methodology
+                </Link>
+                <Link
+                  to="/legal"
+                  prefetch="intent"
+                  className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
+                >
+                  Legal
+                </Link>
+                <a
+                  href={ODBL_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
+                >
+                  ODbL license
+                </a>
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0 sm:py-1"
+                >
+                  GitHub
+                </a>
+              </nav>
             </div>
-          </footer>
-        </div>
-      </SearchProvider>
+          </div>
+        </footer>
+      </div>
     </TooltipProvider>
   );
 }

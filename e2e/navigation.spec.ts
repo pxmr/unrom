@@ -518,6 +518,20 @@ test("the mobile menu is a sheet with the directory shortcuts", async ({
   const sheet = page.getByRole("dialog", { name: "Menu" });
   await expect(sheet).toBeVisible();
   await expect(sheet.locator('a[href="/devices"]').first()).toBeVisible();
+  // The header keeps no search control on a phone, so this shortcut carries the
+  // magnifier that used to sit there.
+  await expect(
+    sheet
+      .getByRole("link", { name: "Find your device" })
+      .locator("svg")
+      .first(),
+  ).toBeVisible();
+  await expect(
+    sheet
+      .getByRole("link", { name: "Most supported devices" })
+      .locator("svg")
+      .first(),
+  ).toBeVisible();
   await expect(sheet.locator('a[href="/rom-compatibility"]')).toBeVisible();
   await expect(sheet.locator('a[href="/choose-device"]')).toBeVisible();
   await expect(sheet.locator('a[href="/brands"]')).toBeVisible();

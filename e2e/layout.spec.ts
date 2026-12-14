@@ -15,7 +15,7 @@ test.describe("phone below the copy", () => {
       .locator('img[src="/brand/lineageos.png"]:visible')
       .first();
     const field = await hero
-      .getByRole("link", { name: "Search devices, brands, and ROMs" })
+      .getByRole("link", { name: "Search devices" })
       .boundingBox();
     const phoneBox = await phone.boundingBox();
 
@@ -47,7 +47,7 @@ test("the smallest screens show the copy without the decorative phone", async ({
     await hero.locator('img[src="/brand/lineageos.png"]:visible').count(),
   ).toBe(0);
   await expect(
-    hero.getByRole("link", { name: "Search devices, brands, and ROMs" }),
+    hero.getByRole("link", { name: "Search devices" }),
   ).toBeVisible();
 });
 

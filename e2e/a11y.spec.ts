@@ -125,13 +125,13 @@ test("the mobile menu sheet has no accessibility violations", async ({
   expect(violations).toEqual([]);
 });
 
-test("the search dialog has no accessibility violations", async ({ page }) => {
-  await page.goto("/");
-  await page.waitForLoadState("networkidle");
-  await page
-    .getByRole("button", { name: "Search devices, brands, and ROMs" })
-    .click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+test("the device directory has no accessibility violations", async ({
+  page,
+}) => {
+  await page.goto("/devices?q=pixel");
+  await expect(
+    page.getByRole("combobox", { name: "Search devices" }),
+  ).toBeVisible();
 
   const { violations } = await analyze(page);
   expect(violations).toEqual([]);

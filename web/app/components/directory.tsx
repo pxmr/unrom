@@ -1,5 +1,5 @@
 import { Form, Link, useNavigate } from "react-router";
-import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -84,7 +84,6 @@ export function DirectorySearch({
   placeholder = "Name, codename or brand",
   ariaLabel = "Search devices",
   hidden = {},
-  inputRef,
   prominent = false,
 }: {
   action: string;
@@ -92,7 +91,6 @@ export function DirectorySearch({
   placeholder?: string;
   ariaLabel?: string;
   hidden?: Record<string, string | undefined>;
-  inputRef?: Ref<HTMLInputElement>;
   /** The page's main control: the home page's field shape, with suggestions. */
   prominent?: boolean;
 }) {
@@ -104,6 +102,9 @@ export function DirectorySearch({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const wrapRef = useRef<HTMLFormElement>(null);
+  // The field itself, so the "/" shortcut, the clear control and an arriving
+  // query can focus it without a page having to agree on a DOM hook.
+  const fieldRef = useRef<HTMLInputElement>(null);
   const listId = "device-search-options";
   const optionId = (index: number) => `device-search-option-${index}`;
 
@@ -162,6 +163,15 @@ export function DirectorySearch({
     return () => document.removeEventListener("pointerdown", onDown);
   }, [open]);
 
+  // Arriving with a query means the reader came to type. On a touch screen the
+  // keyboard would cover the results, so leave it be.
+  useEffect(() => {
+    if (!prominent || !q) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
+      return;
+    fieldRef.current?.focus({ preventScroll: true });
+  }, [prominent, q]);
+
   // "/" focuses the field, as on the search engines, unless the reader is
   // already typing somewhere.
   useEffect(() => {
@@ -184,7 +194,7 @@ export function DirectorySearch({
         return;
       }
       event.preventDefault();
-      document.querySelector<HTMLInputElement>("[data-page-search]")?.focus();
+      fieldRef.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -257,7 +267,7 @@ export function DirectorySearch({
         </InputGroupAddon>
         <InputGroupInput
           key={q}
-          ref={inputRef}
+          ref={fieldRef}
           name="q"
           type="search"
           autoComplete="off"
@@ -298,7 +308,6 @@ export function DirectorySearch({
           aria-activedescendant={
             prominent && open && active >= 0 ? optionId(active) : undefined
           }
-          data-page-search={prominent ? "" : undefined}
           className={prominent ? "h-full text-base md:text-base" : undefined}
         />
         {prominent && visible ? (
@@ -310,9 +319,7 @@ export function DirectorySearch({
               setValue("");
               setDirty(false);
               close();
-              document
-                .querySelector<HTMLInputElement>("[data-page-search]")
-                ?.focus();
+              fieldRef.current?.focus();
             }}
             className="size-9 shrink-0 rounded-full p-0 text-muted-foreground hover:text-foreground"
           >

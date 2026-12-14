@@ -172,3 +172,18 @@ test("brand pages show the vendor bootloader policy", async ({ page }) => {
     policy.getByText("Waiting periods and annual device quotas apply."),
   ).toBeVisible();
 });
+
+test("a group member page lists the shared build coverage", async ({
+  page,
+}) => {
+  await page.goto("/devices/xiaomi/sweetin");
+  await expect(page.getByText("sweet, sweetin", { exact: true })).toBeVisible();
+});
+
+test("a renamed codename redirects to the canonical device", async ({
+  page,
+}) => {
+  await page.goto("/devices/xiaomi/sirius");
+  await page.waitForURL("**/devices/xiaomi/xmsirius");
+  await expect(page.getByText("sirius", { exact: true })).toBeVisible();
+});

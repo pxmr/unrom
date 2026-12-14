@@ -56,18 +56,21 @@ test("a group page carries its property as one removable chip", async ({
   ).toHaveCount(0);
 });
 
-test("the directory keeps one search affordance", async ({ page }) => {
+test("the directory is the one search surface", async ({ page }) => {
   await page.goto("/devices");
 
+  // No second field, dialog or header shortcut beside the directory's own: the
+  // header carries navigation and the theme, not a competing search.
   await expect(
     page.getByRole("button", { name: "Search devices", exact: true }),
   ).toHaveCount(0);
-
-  await page.keyboard.press("Control+K");
+  await expect(
+    page.locator("header").getByRole("link", { name: "Search devices" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(
     page.getByRole("combobox", { name: "Search devices" }),
-  ).toBeFocused();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  ).toHaveCount(1);
 });
 
 test("the field can be submitted on a phone", async ({ page }) => {

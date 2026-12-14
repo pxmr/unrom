@@ -29,8 +29,12 @@ export function ModeToggle() {
   return (
     <Button
       type="button"
-      variant="outline"
+      variant="ghost"
       size="icon"
+      // The label and the glyph change; the control itself stays put. The
+      // shared button press nudges 1px, which reads as a wobble on an icon that
+      // is swapping in place.
+      className="active:translate-y-0!"
       aria-label={mounted ? `Switch to ${next} theme` : "Toggle theme"}
       data-nojs-hide
       onClick={() => setTheme(next)}

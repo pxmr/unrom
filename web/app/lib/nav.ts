@@ -1,3 +1,6 @@
+import { LayoutGrid, Search } from "lucide-react";
+import type { ComponentType, SVGProps } from "react";
+import { SupportedDeviceIcon } from "@/components/SupportedDeviceIcon";
 import {
   DIRECTORY_PAGE_SIZE,
   fetchQualityPairs,
@@ -19,6 +22,20 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/choose-device", label: "Most supported devices", kind: "choose" },
   { to: "/browse", label: "Browse", kind: "browse" },
 ];
+
+/**
+ * The glyph beside each top-level item, in the header and the mobile sheet
+ * alike. The search is the magnifier; the ranking is the phones whose projects
+ * document support for custom ROMs, so it gets a phone with a check; Browse is
+ * the shelf of indexes, so it takes the grid the "All devices" card wears.
+ */
+type NavIcon = ComponentType<SVGProps<SVGSVGElement>>;
+
+export const NAV_ICONS: Partial<Record<NavKind, NavIcon>> = {
+  find: Search,
+  choose: SupportedDeviceIcon,
+  browse: LayoutGrid,
+};
 
 /**
  * The ROMs pinned in the menu, in order: the featured chip first, then the

@@ -6,8 +6,8 @@ test("the home page opens both jobs", async ({ page }) => {
   await page.goto("/");
 
   await expect(
-    page.getByRole("button", { name: "Search devices, brands, and ROMs" }),
-  ).toBeVisible();
+    page.locator("header").getByRole("link", { name: "Find your device" }),
+  ).toHaveAttribute("href", "/devices");
   await expect(
     page
       .getByRole("navigation", { name: "Main" })

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router";
-import { NAV_ITEMS, NAV_PRELOADS, type NavKind } from "@/lib/nav";
+import { NAV_ICONS, NAV_ITEMS, NAV_PRELOADS, type NavKind } from "@/lib/nav";
 import { BrowseMenuCards } from "@/components/MenuCards";
 import { cn } from "@/lib/utils";
 
@@ -127,6 +127,7 @@ export default function SiteNav() {
         // Find and Choose are pages; Browse opens the secondary shortcut
         // panel.
         const opensPanel = item.kind === "browse";
+        const Icon = NAV_ICONS[item.kind];
         return (
           <div key={item.to} className="flex items-center">
             <NavLink
@@ -164,7 +165,7 @@ export default function SiteNav() {
               }}
               className={({ isActive }) =>
                 cn(
-                  "rounded-full px-[13px] py-[7px] text-sm font-[650] tracking-[-0.01em] leading-[1.6] transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "inline-flex items-center gap-1.5 rounded-full px-[13px] py-[7px] text-sm font-[650] tracking-[-0.01em] leading-[1.6] transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   isActive
                     ? "bg-accent text-accent-foreground"
                     : isOpen
@@ -173,6 +174,7 @@ export default function SiteNav() {
                 )
               }
             >
+              {Icon && <Icon className="size-4 shrink-0" aria-hidden="true" />}
               {item.label}
             </NavLink>
           </div>

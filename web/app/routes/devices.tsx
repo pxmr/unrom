@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Link, redirect, useLoaderData } from "react-router";
 import DeviceDirectoryList from "@/components/DeviceDirectoryList";
 import { DirectoryPager, DirectorySearch } from "@/components/directory";
@@ -128,16 +127,6 @@ export async function clientLoader({ request }: Route.ClientLoaderArgs) {
 
 export default function DevicesRoute() {
   const { q, page, pages, total, devices } = useLoaderData<typeof loader>();
-  const searchRef = useRef<HTMLInputElement>(null);
-
-  // Arriving with a query means the reader came to type. On a touch screen the
-  // keyboard would cover the results, so leave it be.
-  useEffect(() => {
-    if (!q) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
-      return;
-    searchRef.current?.focus({ preventScroll: true });
-  }, [q]);
 
   // With no query the field is the page: centre the pair so the space reads as
   // deliberate rather than as a page that failed to load. Results return the
@@ -152,12 +141,7 @@ export default function DevicesRoute() {
           </p>
         </div>
         <div className="w-full max-w-[680px]">
-          <DirectorySearch
-            inputRef={searchRef}
-            action="/devices"
-            q={q}
-            prominent
-          />
+          <DirectorySearch action="/devices" q={q} prominent />
         </div>
       </div>
     );
@@ -168,12 +152,7 @@ export default function DevicesRoute() {
       <h1 className={TITLE}>Find your device</h1>
 
       <div className="flex flex-col gap-4">
-        <DirectorySearch
-          inputRef={searchRef}
-          action="/devices"
-          q={q}
-          prominent
-        />
+        <DirectorySearch action="/devices" q={q} prominent />
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2 className="font-heading text-xl leading-tight font-extrabold tracking-[-0.025em]">
             Results for “{q}”
