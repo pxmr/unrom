@@ -56,7 +56,9 @@ app.use("/api", async (req, res) => {
       decodedPathname.startsWith("//") ||
       decodedPathname.includes("\\") ||
       decodedPathname.includes("\0") ||
-      decodedPathname.split("/").some((segment) => segment === "." || segment === "..")
+      decodedPathname
+        .split("/")
+        .some((segment) => segment === "." || segment === "..")
     ) {
       res.status(400).type("text/plain").send("Bad Request");
       return;
