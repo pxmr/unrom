@@ -1,4 +1,20 @@
 ---
+- a70q:
+    model  : Samsung Galaxy A70 (SM-A705FN)
+    kernels:
+      - id          : a70q-los
+        description : Samsung Galaxy A70 for LineageOS 20
+        kernelstring: NetHunter Kernel Thullalong v8.2 for Samsung Galaxy A70
+        arch        : arm64
+        boot_partition: /dev/block/bootdevice/by-name/boot
+        devicenames : a70q
+        slot_device : 0
+        versions    :
+          - android    : thirteen
+            linux      : '4.14.190'
+            description: LineageOS 20 (Android 13)
+            author     : Thullalong69
+            source     : 'git clone https://github.com/Thullalong69/android_kernel_samsung_a70q.git -b nethunter-v8.2 && cd android_kernel_samsung_a70q && git checkout --detach ae245ee0a9705e0c0733ed3abd0c54bab2d972b0'
 - a37:
     model  : OPPO A37 (2016)
     images :
