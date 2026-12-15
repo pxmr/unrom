@@ -17,8 +17,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
-    "@react-router/express": "^8.4.0",
-    "@react-router/node": "^8",
+    "@react-router/express": "^8.5.4",
+    "@react-router/node": "^8.5.4",
     "@tanstack/react-table": "^8.21.3",
     "@unrom/contract": "*",
     "class-variance-authority": "^0.7.1",
@@ -30,11 +30,11 @@
     "next-themes": "^0.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-router": "^8"
+    "react-router": "^8.5.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@react-router/dev": "^8",
+    "@react-router/dev": "^8.5.4",
     "@tailwindcss/vite": "^4.2.2",
     "@types/express": "^5.0.6",
     "@types/node": "^26",

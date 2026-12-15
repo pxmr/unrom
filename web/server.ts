@@ -33,6 +33,42 @@ app.use((_req, res, next) => {
 
 app.use("/api", async (req, res) => {
   try {
+    const originalUrl = req.originalUrl;
+    if (
+      !originalUrl.startsWith("/") ||
+      originalUrl.startsWith("//") ||
+      originalUrl.includes("\\") ||
+      originalUrl.includes("\0")
+    ) {
+      res.status(400).type("text/plain").send("Bad Request");
+      return;
+    }
+
+    const pathname = originalUrl.split("?")[0] ?? originalUrl;
+    let decodedPathname: string;
+    try {
+      decodedPathname = decodeURIComponent(pathname);
+    } catch {
+      res.status(400).type("text/plain").send("Bad Request");
+      return;
+    }
+    if (
+      decodedPathname.startsWith("//") ||
+      decodedPathname.includes("\\") ||
+      decodedPathname.includes("\0") ||
+      decodedPathname.split("/").some((segment) => segment === "." || segment === "..")
+    ) {
+      res.status(400).type("text/plain").send("Bad Request");
+      return;
+    }
+
+    const upstreamUrl = new URL(originalUrl, apiUrl);
+    const expectedOrigin = new URL(apiUrl).origin;
+    if (upstreamUrl.origin !== expectedOrigin) {
+      res.status(400).type("text/plain").send("Bad Request");
+      return;
+    }
+
     const headers = new Headers();
     for (const [name, value] of Object.entries(req.headers)) {
       if (
@@ -46,10 +82,11 @@ app.use("/api", async (req, res) => {
       headers.set(name, Array.isArray(value) ? value.join(", ") : value);
     }
 
-    const upstream = await fetch(new URL(req.originalUrl, apiUrl), {
+    const upstream = await fetch(upstreamUrl, {
       method: req.method,
       headers,
       redirect: "manual",
+      signal: AbortSignal.timeout(30_000),
     });
 
     res.status(upstream.status);
@@ -86,7 +123,10 @@ app.use((req, res, next) => {
     split === -1 ? req.originalUrl : req.originalUrl.slice(0, split);
   const search = split === -1 ? "" : req.originalUrl.slice(split);
   if (pathname.length > 1 && pathname.endsWith("/")) {
-    res.redirect(308, `${pathname.replace(/\/+$/, "")}${search}`);
+    // Collapse leading slashes too, otherwise `//example.com/` becomes a
+    // protocol-relative external redirect.
+    const canonical = `/${pathname.replace(/^\/+|\/+$/g, "")}`;
+    res.redirect(308, `${canonical}${search}`);
     return;
   }
   next();
