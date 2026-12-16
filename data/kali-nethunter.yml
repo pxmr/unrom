@@ -708,7 +708,6 @@
             description: EMUI
             author     : vvvbbbcz
             source     : 'git clone https://gitlab.com/vvvbbbcz/android_kernel_huawei_hi3650.git -b upstream'
-            features   : [HID, Injection, RTL88XXAU]
       - id          : eva-los
         description : Huawei P9 for LineageOS
         devicenames : eva
@@ -720,7 +719,6 @@
             description: LineageOS 16.0
             author     : vvvbbbcz
             source     : 'git clone https://gitlab.com/vvvbbbcz/android_kernel_huawei_hi3650.git -b upstream'
-            features   : [HID, Injection, RTL88XXAU]
       - id          : eva-ultra
         description : Huawei P9 for EMUI8/LineageOS16
         devicenames : eva
@@ -732,7 +730,6 @@
             description: EMUI8/LineageOS16
             author     : apk0mix5900
             source     : 'git clone https://github.com/apk0mix5900/android_kernel_huawei_hi3650'
-            features   : [BT_RFCOMM, INTERNAL_BT, RTL_BT, HID-4, BadUSB, Injection, Nexmon, Nexmon-Kernel-Injector, RTL8187, RTL8192CU, RTL8xxxU, RTL8812AU, RTL8814AU, RTL88XXAU, ATH9K_HTC, CARL9170, ATH6KL_USB, RT2500USB, RT73USB, RT2800USB, MT7601U, ZD1211RW, HACKRF, RTL-SDR, AIRSPY, NFS, RNDIS, CDC_ECM, USB_SERIAL, CH341, CP210X, CAN, CDROM]
 - flo:
     model  : Google Nexus 7 (2013)
     kernels:
@@ -1537,6 +1534,74 @@
             author     : mr00k3
             features   : [HID-4, CDROM, RTL88XXAU, RTL8818EUS, Internal_BT, RTL-BT, Injection]
             source     : 'git clone https://github.com/mr00k3/jasmine_sprout_nethunter -b nethunter-los-22.1'
+      - id          : jasmine-sprout-los-newcam-qpnp
+        description : Xiaomi Mi A2 for LineageOS (Newcam)
+        kernelstring: NetHunter Kernel For Xiaomi Mi A2
+        devicenames : jasmine_sprout,jasmine,wayne
+        arch        : arm64
+        ramdisk     : auto
+        resolution  : 1080x2160
+        block       : /dev/block/bootdevice/by-name/boot
+        version     : 4.19
+        modules     : 0
+        slot_device : 1
+        versions    :
+          - android    : thirteen
+            linux      : 4.19
+            description: LineageOS 13 (Newcam)
+            author     : c0m1-dev
+            source     : 'git clone https://github.com/c0m1-dev/Nethunter_Kernel_Jasmine-Sprout-Wayne.git -b main'
+      - id          : jasmine-sprout-los-oldcam-qpnp
+        description : Xiaomi Mi A2 for LineageOS (Oldcam)
+        kernelstring: NetHunter Kernel For Xiaomi Mi A2
+        devicenames : jasmine_sprout,jasmine,wayne
+        arch        : arm64
+        ramdisk     : auto
+        resolution  : 1080x2160
+        block       : /dev/block/bootdevice/by-name/boot
+        version     : 4.19
+        modules     : 0
+        slot_device : 1
+        versions    :
+          - android    : thirteen
+            linux      : 4.19
+            description: LineageOS 13 (Oldcam)
+            author     : c0m1-dev
+            source     : 'git clone https://github.com/c0m1-dev/Nethunter_Kernel_Jasmine-Sprout-Wayne.git -b main'
+      - id          : jasmine-sprout-los-osscam-qpnp
+        description : Xiaomi Mi A2 for LineageOS (Osscam)
+        kernelstring: NetHunter Kernel For Xiaomi Mi A2
+        devicenames : jasmine_sprout,jasmine,wayne
+        arch        : arm64
+        ramdisk     : auto
+        resolution  : 1080x2160
+        block       : /dev/block/bootdevice/by-name/boot
+        version     : 4.19
+        modules     : 0
+        slot_device : 1
+        versions    :
+          - android    : thirteen
+            linux      : 4.19
+            description: LineageOS 13 (Osscam)
+            author     : c0m1-dev
+            source     : 'git clone https://github.com/c0m1-dev/Nethunter_Kernel_Jasmine-Sprout-Wayne.git -b main'
+      - id          : jasmine-sprout-los-oss-qti-dyn
+        description : Xiaomi Mi A2 for LineageOS (OSS QTI Dynamic)
+        kernelstring: NetHunter Kernel For Xiaomi Mi A2
+        devicenames : jasmine_sprout,jasmine,wayne
+        arch        : arm64
+        ramdisk     : auto
+        resolution  : 1080x2160
+        block       : /dev/block/bootdevice/by-name/boot
+        version     : 4.19
+        modules     : 0
+        slot_device : 1
+        versions    :
+          - android    : thirteen
+            linux      : 4.19
+            description: LineageOS 13 (OSS QTI Dynamic)
+            author     : c0m1-dev
+            source     : 'git clone https://github.com/c0m1-dev/Nethunter_Kernel_Jasmine-Sprout-Wayne.git -b main'
 - jflte:
     model  : Samsung Galaxy S4
     kernels:
