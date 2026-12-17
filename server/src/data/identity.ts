@@ -55,6 +55,7 @@ const VENDOR_BY_BRAND: Record<string, string> = {
   gm: "gm",
   google: "google",
   hardkernel: "hardkernel",
+  honor: "huawei",
   htc: "htc",
   huawei: "huawei",
   infinix: "infinix",
