@@ -1,4 +1,18 @@
 ---
+- a04e:
+    model  : Samsung Galaxy A04e (SM-A042F)
+    kernels:
+      - id          : a04e-oui
+        description : Samsung Galaxy A04e for One UI
+        kernelstring: NetHunter Kernel Samsung Galaxy A04e
+        arch        : arm64
+        devicenames : a04e,SM-A042F,a04exx
+        versions    :
+          - android    : fourteen
+            linux      : "4.19"
+            description: One UI 6 Android 14
+            author     : Shourya01
+            source     : 'git clone https://github.com/shouryamusic51-gif/android_kernel_samsung_a042f_nethunter-.git'
 - a70q:
     model  : Samsung Galaxy A70 (SM-A705FN)
     kernels:
@@ -421,6 +435,30 @@
             author     : Alynx
             source     : 'git clone https://github.com/V3rB0se/redbull'
             features   : [HID, Injection]
+- bramble-los:
+    model: Google Pixel 4a 5G
+    images:
+      - id: bramble-los
+        name: Google Pixel 4a 5G (LineageOS 23.2)
+        android: sixteen
+        rootfs: full
+        docs: 'https://github.com/Hotelk52339/nethunter_kernel_google_redbull'
+        note: 'Kernel must match LineageOS 23.2 kernel 4.19.325-cip136-st20-g2af5306961ae (check uname -r). The patched wlan.ko is installed with the Magisk module from the source repository.'
+    kernels:
+      - id: bramble-los
+        description: Google Pixel 4a 5G for LineageOS 23.2 (Android 16)
+        kernelstring: Hotelk52339 NetHunter Pixel4A 5G Bramble for LineageOS 23.2
+        devicenames: bramble
+        arch: arm64
+        ramdisk: auto
+        resolution: 1080x2340
+        versions:
+          - android: sixteen
+            linux: 4.19
+            description: LineageOS 23.2 (Android 16)
+            author: Hotelk52339
+            source: 'git clone https://github.com/Hotelk52339/nethunter_kernel_google_redbull -b nethunter-lineage-23.2'
+            features: [HID-4, Internal_BT, QCACLD-3.0 Injection]
 - bluejay-los:
     model: Google Pixel 6a
     images:
@@ -1987,6 +2025,32 @@
             author     : fasheng
             source     : 'git clone https://github.com/fasheng/nethunter_kernel_msm8953_markw -b Nosgoth'
             features   : [HID, Injection]
+- metroid:
+    model  : Nothing Phone (3)
+    images :
+      - id     : metroid
+        name   : Nothing Phone (3) (Nothing OS, Android 15 baseline)
+        android: fifteen
+        rootfs : full
+        docs   : "https://github.com/flesh91/nethunter-nothing-phone-3-metroid"
+        note   : "SM8735 / WCN7750, GKI android15-6.6 (KMI gen 8). Injection via external USB adapters; built-in WCN7750 injection via the companion NetHunter module. Pinned to Nothing OS C5.0 (ab15756704)."
+    kernels:
+      - id          : metroid
+        description : Nothing Phone (3) NetHunter kernel (GKI)
+        kernelstring: NetHunter kernel for Nothing Phone 3
+        arch        : arm64
+        modules     : 1
+        slot_device : 1
+        block       : /dev/block/bootdevice/by-name/boot
+        devicenames : Metroid
+        resolution  : 1260x2800
+        versions    :
+          - android    : fifteen
+            linux      : 6.6.127
+            description: Nothing OS (Android 15 baseline); GKI ACK android15-6.6, KMI gen 8
+            author     : flesh91
+            source     : 'git clone https://github.com/flesh91/nethunter-nothing-phone-3-metroid'
+            features   : [Injection, Internal_BT, ATH9K_HTC, RTL8812AU, RTL8814AU, RTL8188EUS, NFS, CAN]
 - milanf:
     model  : Motorola Moto G Stylus 5G (2022)
     images :
@@ -2141,6 +2205,32 @@
             linux      : 4.19
             description: OxygenOS 16
             author     : kimocoder
+- oneplus-nord-n30:
+    model  : OnePlus Nord N30 5G
+    images :
+      - id     : oneplus-nord-n30-crdroid12
+        name   : OnePlus Nord N30 5G (crDroid 12)
+        android: sixteen
+    kernels:
+      - id          : oneplus-nord-n30-crdroid12
+        description : OnePlus Nord N30 5G for crDroid 12 (Android 16)
+        kernelstring: NetHunter kernel for OnePlus Nord N30 5G
+        arch        : arm64
+        devicenames : OP5958L1,larry,CPH2513,CPH2515,OnePlusN30,oneplusn30
+        block       : /dev/block/bootdevice/by-name/boot
+        version     : 5.4.302
+        modules     : 0
+        slot_device : 1
+        ramdisk     : auto
+        resolution  : 1080x2400
+        versions    :
+          - android    : sixteen
+            linux      : 5.4.302
+            description: crDroid 12 (Android 16)
+            author     : Osheezy
+            source     : 'git clone https://github.com/Osheezy5280/Nethunter-kernel-Nord-n30-cph2513.git -b main'
+            features   : [HID, Injection, mac80211, Internal Monitor, QCACLD Injection, ATH9K_HTC, CARL9170, RT2800USB, RT2500USB, RT73USB, RTL8187, RTL8XXXU, RTL8192CU, MT7601U, ZD1211RW, RTL-SDR, AIRSPY, HACKRF, MSI2500, Internal_BT, BT_RFCOMM, BTUSB, NFS, RNDIS]
+
 - oneplus1:
     model  : OnePlus One
     images :
@@ -3644,3 +3734,27 @@
             author     : notatallnic189
             source     : 'git clone https://github.com/notatallnic189/whyred-nethunter-kernel -b main'
             features   : [HID, Injection, RTL8812AU]
+- lldal10:
+    model  : Honor 9 Lite (LLD-AL10)
+    images :
+      - id     : lldal10-emui8
+        name   : Honor 9 Lite (EMUI 8.0 / Oreo)
+        android: oreo
+        rootfs : full
+        docs   : https://github.com/mr-anjaneyam/nethunter-kernel-honor-9-lite/blob/main/docs/NetHunter_Kernel_Port_Technical_Report.md
+        note   : Hi6250 / Kirin 659 kernel with AWDT watchdog stability fix, 8188eus monitor mode, and HID
+    kernels:
+      - id          : lldal10-emui8
+        description : EMUI 8.0 Stock Kernel 4.4.23+ with NetHunter Arsenal
+        kernelstring: NetHunter Kernel for Honor 9 Lite
+        arch        : arm64
+        block       : /dev/block/bootdevice/by-name/boot
+        devicenames : lldal10,LLD-AL10
+        modules     : 1
+        slot_device : 0
+        versions    :
+          - android    : oreo
+            linux      : 4.4
+            author     : mr-anjaneyam
+            source     : 'git clone https://github.com/mr-anjaneyam/nethunter-kernel-honor-9-lite'
+            features   : [HID, Injection, RTL8188EUS, AR9271, RT2800, BT_RFCOMM, CDROM, AWDT_FIX]
