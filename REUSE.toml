@@ -41,17 +41,4 @@ precedence = "override"
 SPDX-FileCopyrightText = "Their respective owners"
 SPDX-License-Identifier = "LicenseRef-ThirdParty-Trademarks"
 
-# Captured third-party API responses used for internal SEO analysis.
-[[annotations]]
-path = "seo-audit/data/**"
-precedence = "override"
-SPDX-FileCopyrightText = "Exa, Parallel, Tavily, Tinyfish"
-SPDX-License-Identifier = "LicenseRef-ThirdParty-API-Output"
 
-# navprobe: an independent library, permissively licensed so any project can
-# embed it. Unrelated to the AGPL terms of the site and pipeline.
-[[annotations]]
-path = "navprobe/**"
-precedence = "override"
-SPDX-FileCopyrightText = "2026 The navprobe Authors"
-SPDX-License-Identifier = "MIT"

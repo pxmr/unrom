@@ -1,7 +1,0 @@
-Third-party API output
-======================
-
-Files under seo-audit/data/ are captured responses from third-party search and
-SEO services (Exa, Parallel, Tavily, Tinyfish). They are retained for internal
-analysis and are not distributed under the project's AGPL or ODbL grants. Their
-use remains subject to the respective providers' terms.
