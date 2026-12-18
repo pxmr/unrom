@@ -2033,7 +2033,7 @@
         android: fifteen
         rootfs : full
         docs   : "https://github.com/flesh91/nethunter-nothing-phone-3-metroid"
-        note   : "SM8735 / WCN7750, GKI android15-6.6 (KMI gen 8). Injection via external USB adapters; built-in WCN7750 injection via the companion NetHunter module. Pinned to Nothing OS C5.0 (ab15756704)."
+        note   : "SM8735 / WCN7750, GKI android15-6.6 (KMI gen 8). Injection via external USB adapters; built-in WCN7750 injection via the companion NetHunter module. Pinned to Nothing OS C5.0-261127 (GKI build ab16146939)."
     kernels:
       - id          : metroid
         description : Nothing Phone (3) NetHunter kernel (GKI)
@@ -3758,3 +3758,22 @@
             author     : mr-anjaneyam
             source     : 'git clone https://github.com/mr-anjaneyam/nethunter-kernel-honor-9-lite'
             features   : [HID, Injection, RTL8188EUS, AR9271, RT2800, BT_RFCOMM, CDROM, AWDT_FIX]
+- a13:
+    model  : Samsung Galaxy A13 (SM-A135M)
+    kernels:
+      - id          : a13
+        description : Samsung Galaxy A13 (Exynos 850) for stock One UI, internal-radio monitor
+        kernelstring: NetHunter kernel for Samsung Galaxy A13
+        arch        : arm64
+        block       : /dev/block/by-name/boot
+        boot_partition: /dev/block/by-name/boot
+        slot_device : 0
+        modules     : 0
+        devicenames : a13,a13nsxx,a13ub,SM-A135M
+        versions    :
+          - android    : fourteen
+            linux      : '4.19.325'
+            description: Android 14 (One UI, stock Samsung) - internal SCSC/slsi monitor + injection
+            author     : alpistesec
+            source     : 'git clone https://gitlab.com/alpistesec/nethunter-kernel-a13.git -b nethunter-monitor-a135m && cd nethunter-kernel-a13 && git checkout --detach 80b7c7323'
+            features   : [Injection]
