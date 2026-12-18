@@ -1,0 +1,1898 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>unrom · card studies</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --page: #f7f5f0;
+        --ink: #171815;
+        --muted: #6b6b62;
+        --card: #ffffff;
+        --border: #e8e4d9;
+        --panel: #dce9d6;
+        --panel-ink: #18251b;
+        --accent-wash: #e4f0e7;
+        --radius: 24px;
+        --font:
+          ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      body.dark {
+        --page: #121310;
+        --ink: #f1efe6;
+        --muted: #a4a59a;
+        --card: #1b1c18;
+        --border: #2d2e26;
+        --panel: #22301f;
+        --panel-ink: #eaf2e5;
+        --accent-wash: #26392c;
+      }
+
+      html {
+        background: var(--page);
+      }
+
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font-family: var(--font);
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background 160ms ease,
+          color 160ms ease;
+      }
+
+      .sheet {
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: 44px 28px 90px;
+      }
+
+      /* ---------- sheet chrome ---------- */
+
+      .intro {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+        flex-wrap: wrap;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      h1 {
+        margin: 10px 0 12px;
+        font-size: clamp(34px, 5vw, 58px);
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+        max-width: 15ch;
+      }
+
+      .lede {
+        margin: 0;
+        max-width: 62ch;
+        color: var(--muted);
+        line-height: 1.55;
+        font-size: 15px;
+      }
+
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        font: inherit;
+        font-size: 13px;
+        font-weight: 650;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 9px 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        border-color: color-mix(in oklab, var(--ink) 32%, var(--border));
+      }
+
+      .constraints {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 18px;
+      }
+
+      .constraints span {
+        font-size: 11.5px;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 5px 10px;
+        background: color-mix(in oklab, var(--card) 55%, transparent);
+      }
+
+      .doc-section {
+        margin-top: 54px;
+      }
+
+      .doc-head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .doc-head h2 {
+        margin: 0;
+        font-size: 21px;
+        letter-spacing: -0.025em;
+      }
+
+      .doc-head p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .doc-head .count {
+        margin-left: auto;
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 22px;
+      }
+
+      .grid.brands {
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      }
+
+      .grid.wide {
+        grid-template-columns: repeat(auto-fill, minmax(430px, 1fr));
+      }
+
+      /* The stage is a neutral cutting mat so the card edge is visible. */
+      .stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        background-color: color-mix(in oklab, var(--card) 45%, var(--page));
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          color-mix(in oklab, var(--ink) 9%, transparent) 1px,
+          transparent 0
+        );
+        background-size: 11px 11px;
+      }
+
+      .stage.rom {
+        min-height: 248px;
+      }
+      .stage.brand {
+        min-height: 168px;
+      }
+      .stage.pair {
+        min-height: 318px;
+      }
+      .stage.download {
+        min-height: 218px;
+      }
+      .stage.banner {
+        min-height: 286px;
+      }
+
+      .banner-study {
+        grid-column: 1 / -1;
+      }
+
+      figure.study {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      figcaption {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 7px 8px;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      figcaption b {
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+
+      figcaption p {
+        grid-column: 1 / -1;
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .tag {
+        font-size: 10.5px;
+        font-weight: 750;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border-radius: 999px;
+        padding: 4px 8px;
+        white-space: nowrap;
+      }
+
+      .tag.best {
+        color: #24543a;
+        background: #e4f0e7;
+      }
+
+      body.dark .tag.best {
+        color: #a9d8ba;
+        background: #26392c;
+      }
+
+      .tag.quiet,
+      .tag.bold {
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
+
+      /* ---------- shared card base ---------- */
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 344px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        isolation: isolate;
+        background: var(--tint, var(--card));
+        color: var(--ink);
+        transition: border-color 150ms ease;
+      }
+
+      .card:hover {
+        border-color: color-mix(in oklab, var(--ink) 24%, var(--border));
+      }
+
+      .card-body {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 10px;
+        height: 100%;
+        padding: 17px;
+      }
+
+      .card h3 {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      .card p {
+        margin: 3px 0 0;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .chip {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        flex: none;
+        border-radius: 999px;
+        background: var(--card);
+        box-shadow: inset 0 0 0 1px var(--border);
+        color: var(--ink);
+      }
+
+      .mark {
+        width: 20px;
+        height: 20px;
+        display: block;
+        fill: currentColor;
+      }
+
+      .mark.wide {
+        width: 27px;
+        height: 12px;
+      }
+
+      .mono-mark {
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #10120f;
+        background: var(--accent);
+      }
+
+      .watermark {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+        fill: var(--accent);
+        opacity: 0.14;
+      }
+
+      /* ---------- ROM tints ---------- */
+
+      .rom {
+        --tint: oklch(0.955 calc(var(--chroma) * 0.75) var(--hue));
+        --accent-ink: color-mix(in oklab, var(--accent) 62%, var(--ink));
+      }
+
+      body.dark .rom {
+        --tint: oklch(0.265 calc(var(--chroma) * 0.5) var(--hue));
+        --accent-ink: var(--accent);
+      }
+
+      .graphene {
+        --hue: 256;
+        --chroma: 0.012;
+        --accent: #aab6c2;
+      }
+      .calyx {
+        --hue: 152;
+        --chroma: 0.04;
+        --accent: #0ead69;
+      }
+      .lineage {
+        --hue: 187;
+        --chroma: 0.034;
+        --accent: #45c4b8;
+      }
+      .iode {
+        --hue: 205;
+        --chroma: 0.055;
+        --accent: #52c5db;
+      }
+      .eos {
+        --hue: 60;
+        --chroma: 0.045;
+        --accent: #ff7a00;
+      }
+      .crdroid {
+        --hue: 274;
+        --chroma: 0.03;
+        --accent: #5777ba;
+      }
+
+      /* ---------- ROM studies ---------- */
+
+      .v-signal {
+        min-height: 204px;
+        background:
+          radial-gradient(
+            120% 90% at 100% 0%,
+            color-mix(in oklab, var(--accent) 34%, transparent),
+            transparent 58%
+          ),
+          repeating-linear-gradient(
+            115deg,
+            transparent 0 10px,
+            color-mix(in oklab, var(--accent) 15%, transparent) 10px 11px
+          ),
+          var(--tint);
+      }
+
+      .v-signal .watermark {
+        top: -26px;
+        right: -24px;
+        width: 160px;
+        height: 160px;
+        transform: rotate(-10deg);
+      }
+
+      .v-matrix {
+        min-height: 204px;
+        background:
+          radial-gradient(
+              circle at 1px 1px,
+              color-mix(in oklab, var(--accent) 34%, transparent) 1.1px,
+              transparent 1.3px
+            )
+            0 0 / 11px 11px,
+          var(--tint);
+      }
+
+      .v-matrix::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(100deg, var(--tint) 30%, transparent 70%);
+      }
+
+      .v-matrix .art-num {
+        position: absolute;
+        z-index: 1;
+        top: 8px;
+        right: 14px;
+        font-size: 78px;
+        font-weight: 800;
+        letter-spacing: -0.07em;
+        line-height: 1;
+        color: color-mix(in oklab, var(--accent) 60%, var(--ink));
+        opacity: 0.4;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .v-topo {
+        min-height: 204px;
+        background:
+          repeating-radial-gradient(
+            circle at 118% 12%,
+            transparent 0 17px,
+            color-mix(in oklab, var(--accent) 16%, transparent) 17px 18px 35px
+          ),
+          var(--tint);
+      }
+
+      .wm-text {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+        font-weight: 800;
+        letter-spacing: -0.08em;
+        line-height: 1;
+        color: var(--accent);
+        opacity: 0.16;
+      }
+
+      .v-topo .wm-text {
+        left: 14px;
+        bottom: 4px;
+        font-size: 66px;
+      }
+
+      .v-split .wm-text {
+        right: 10px;
+        bottom: -6px;
+        font-size: 80px;
+      }
+
+      .v-blueprint .wm-text {
+        right: 16px;
+        bottom: 0;
+        font-size: 66px;
+      }
+
+      .v-split {
+        min-height: 204px;
+        background: var(--card);
+      }
+
+      .v-split .banner {
+        position: relative;
+        height: 104px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            100% 130% at 85% 0%,
+            color-mix(in oklab, var(--accent) 46%, transparent),
+            transparent 65%
+          ),
+          repeating-linear-gradient(
+            -35deg,
+            transparent 0 12px,
+            color-mix(in oklab, var(--accent) 17%, transparent) 12px 13px
+          ),
+          var(--tint);
+      }
+
+      .v-split .banner .watermark {
+        right: -6px;
+        bottom: -22px;
+        width: 118px;
+        height: 118px;
+      }
+
+      .v-split .chip {
+        position: absolute;
+        z-index: 2;
+        left: 16px;
+        bottom: -20px;
+        width: 42px;
+        height: 42px;
+      }
+
+      .v-split .card-body {
+        justify-content: flex-end;
+        padding-top: 26px;
+      }
+
+      .v-ribbon {
+        min-height: 204px;
+        background: var(--tint);
+      }
+
+      .v-ribbon .ribbon {
+        position: absolute;
+        z-index: 0;
+        top: 34px;
+        right: -54px;
+        width: 230px;
+        height: 44px;
+        transform: rotate(-28deg);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          color-mix(in oklab, var(--accent) 38%, transparent) 18% 82%,
+          transparent
+        );
+      }
+
+      .v-ribbon .big-count {
+        position: absolute;
+        z-index: 1;
+        top: 22px;
+        right: 18px;
+        text-align: right;
+      }
+
+      .v-ribbon .big-count strong {
+        display: block;
+        font-size: 46px;
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+        color: var(--accent-ink);
+      }
+
+      .v-ribbon .big-count span {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .v-blueprint {
+        min-height: 204px;
+        background:
+          linear-gradient(
+              color-mix(in oklab, var(--accent) 14%, transparent) 1px,
+              transparent 1px
+            )
+            0 0 / 17px 17px,
+          linear-gradient(
+              90deg,
+              color-mix(in oklab, var(--accent) 14%, transparent) 1px,
+              transparent 1px
+            )
+            0 0 / 17px 17px,
+          var(--tint);
+      }
+
+      .v-blueprint .coords {
+        position: absolute;
+        z-index: 1;
+        top: 14px;
+        right: 16px;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: color-mix(in oklab, var(--accent) 55%, var(--muted));
+      }
+
+      .v-blueprint .watermark {
+        right: 18px;
+        bottom: 16px;
+        width: 74px;
+        height: 74px;
+        opacity: 0.26;
+      }
+
+      .v-halo {
+        min-height: 204px;
+        background:
+          radial-gradient(
+            58% 80% at 88% 8%,
+            color-mix(in oklab, var(--accent) 44%, transparent),
+            transparent 72%
+          ),
+          radial-gradient(
+            52% 70% at 4% 96%,
+            color-mix(in oklab, var(--accent) 26%, transparent),
+            transparent 72%
+          ),
+          var(--tint);
+      }
+
+      .v-halo .watermark {
+        right: 12px;
+        bottom: 10px;
+        width: 104px;
+        height: 104px;
+        opacity: 0.2;
+      }
+
+      .v-editorial {
+        min-height: 204px;
+        background: var(--card);
+        border-left: 5px solid var(--accent);
+      }
+
+      .v-editorial .index {
+        position: absolute;
+        z-index: 1;
+        top: 10px;
+        right: 14px;
+        font-family: var(--mono);
+        font-size: 40px;
+        font-weight: 500;
+        letter-spacing: -0.06em;
+        color: color-mix(in oklab, var(--ink) 16%, transparent);
+      }
+
+      /* ---------- brand studies ---------- */
+
+      .brand {
+        --tint: oklch(0.955 0.024 var(--hue));
+        min-height: 104px;
+        padding: 14px;
+      }
+
+      body.dark .brand {
+        --tint: oklch(0.265 0.022 var(--hue));
+      }
+
+      .brand .brand-row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        height: 100%;
+      }
+
+      .brand .brand-name {
+        font-size: 14.5px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .brand .brand-meta {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .brand .brand-icon {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        flex: none;
+        border-radius: 999px;
+        background: oklch(0.47 0.11 var(--hue));
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .b0 {
+        background:
+          linear-gradient(
+            180deg,
+            transparent 0 34px,
+            color-mix(in oklab, var(--accent) 16%, transparent) 34px 35px,
+            transparent 35px
+          ),
+          repeating-linear-gradient(
+              115deg,
+              transparent 0 9px,
+              color-mix(in oklab, var(--accent) 12%, transparent) 9px 10px
+            )
+            0 0 / auto 64px no-repeat,
+          var(--tint);
+      }
+
+      .b1 .letter {
+        position: absolute;
+        z-index: 0;
+        right: -6px;
+        top: -22px;
+        font-size: 96px;
+        font-weight: 800;
+        letter-spacing: -0.08em;
+        line-height: 1;
+        color: color-mix(in oklab, var(--accent) 50%, transparent);
+        opacity: 0.38;
+      }
+
+      .b2 {
+        background:
+          repeating-linear-gradient(
+            -30deg,
+            transparent 0 13px,
+            color-mix(in oklab, var(--accent) 16%, transparent) 13px 14px
+          ),
+          var(--tint);
+      }
+
+      .b3 {
+        background:
+          linear-gradient(
+            90deg,
+            color-mix(in oklab, var(--accent) 46%, transparent),
+            transparent 42%
+          ),
+          var(--tint);
+      }
+
+      .b3::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 5px;
+        background: var(--accent);
+        opacity: 0.7;
+      }
+
+      .b4 {
+        background: var(--tint);
+        border: 1px solid var(--border);
+      }
+
+      /* ---------- pair / ranking studies ---------- */
+
+      .pair {
+        min-height: 262px;
+        background: var(--card);
+        padding: 0;
+      }
+
+      .pair .pair-body {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        height: 100%;
+        padding: 16px;
+      }
+
+      .pair .pair-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .pair .pair-head h3 {
+        font-size: 16px;
+      }
+
+      .pair .tier {
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 4px 7px;
+        border-radius: 999px;
+        color: #24543a;
+        background: #e4f0e7;
+        white-space: nowrap;
+      }
+
+      body.dark .pair .tier {
+        color: #a9d8ba;
+        background: #26392c;
+      }
+
+      .pair .rows {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .pair .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-top: 9px;
+        border-top: 1px solid var(--border);
+      }
+
+      .pair .row .dot {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        flex: none;
+        border-radius: 999px;
+        background: var(--tint);
+        box-shadow: inset 0 0 0 1px var(--border);
+        font-size: 9px;
+        font-weight: 800;
+      }
+
+      .pair .row .rom {
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .pair .row .when {
+        margin-left: auto;
+        font-size: 11.5px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .p0 {
+        border-left: 5px solid #2f6b4a;
+      }
+
+      .p0::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: repeating-radial-gradient(
+          circle at 110% 118%,
+          transparent 0 15px,
+          color-mix(in oklab, #2f6b4a 12%, transparent) 15px 16px 31px
+        );
+        pointer-events: none;
+      }
+
+      body.dark .p0::after {
+        background: repeating-radial-gradient(
+          circle at 110% 118%,
+          transparent 0 15px,
+          color-mix(in oklab, #7fc49a 14%, transparent) 15px 16px 31px
+        );
+      }
+
+      .p1 .band {
+        position: relative;
+        height: 74px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            100% 140% at 90% 0%,
+            color-mix(in oklab, #2f6b4a 34%, transparent),
+            transparent 70%
+          ),
+          repeating-linear-gradient(
+            -30deg,
+            transparent 0 12px,
+            color-mix(in oklab, #2f6b4a 12%, transparent) 12px 13px
+          ),
+          var(--accent-wash);
+      }
+
+      body.dark .p1 .band {
+        background:
+          radial-gradient(
+            100% 140% at 90% 0%,
+            color-mix(in oklab, #7fc49a 30%, transparent),
+            transparent 70%
+          ),
+          repeating-linear-gradient(
+            -30deg,
+            transparent 0 12px,
+            color-mix(in oklab, #7fc49a 12%, transparent) 12px 13px
+          ),
+          var(--panel);
+      }
+
+      .p1 .band .phone {
+        position: absolute;
+        right: 24px;
+        top: 10px;
+        width: 38px;
+        height: 78px;
+        border: 3px solid color-mix(in oklab, var(--ink) 30%, transparent);
+        border-radius: 10px;
+        opacity: 0.5;
+      }
+
+      .p1 .band .phone::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 5px;
+        background: color-mix(in oklab, var(--ink) 14%, transparent);
+      }
+
+      .p2 .rank {
+        position: absolute;
+        z-index: 0;
+        right: 8px;
+        bottom: -22px;
+        font-size: 124px;
+        font-weight: 800;
+        letter-spacing: -0.08em;
+        line-height: 1;
+        color: color-mix(in oklab, #2f6b4a 13%, transparent);
+      }
+
+      body.dark .p2 .rank {
+        color: color-mix(in oklab, #7fc49a 12%, transparent);
+      }
+
+      .p3 .banner {
+        position: relative;
+        height: 92px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            100% 130% at 80% 0%,
+            color-mix(in oklab, #2f6b4a 32%, transparent),
+            transparent 65%
+          ),
+          repeating-linear-gradient(
+            115deg,
+            transparent 0 9px,
+            color-mix(in oklab, #2f6b4a 13%, transparent) 9px 10px
+          ),
+          var(--accent-wash);
+      }
+
+      body.dark .p3 .banner {
+        background:
+          radial-gradient(
+            100% 130% at 80% 0%,
+            color-mix(in oklab, #7fc49a 28%, transparent),
+            transparent 65%
+          ),
+          repeating-linear-gradient(
+            115deg,
+            transparent 0 9px,
+            color-mix(in oklab, #7fc49a 13%, transparent) 9px 10px
+          ),
+          var(--panel);
+      }
+
+      .p3 .banner .arc {
+        position: absolute;
+        right: 20px;
+        top: 8px;
+        width: 74px;
+        height: 74px;
+        border: 8px solid color-mix(in oklab, var(--ink) 22%, transparent);
+        border-radius: 999px;
+        border-bottom-color: transparent;
+        transform: rotate(45deg);
+      }
+
+      /* ---------- download studies ---------- */
+
+      .download {
+        min-height: 168px;
+        background: var(--card);
+        padding: 16px;
+      }
+
+      .download .dl-body {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        height: 100%;
+      }
+
+      .download h3 {
+        font-size: 16px;
+      }
+
+      .download .size {
+        font-size: 11.5px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .download .btn {
+        margin-top: auto;
+        align-self: flex-start;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--page);
+        background: var(--ink);
+        border-radius: 999px;
+        padding: 8px 13px;
+      }
+
+      body.dark .download .btn {
+        color: #121310;
+        background: var(--ink);
+      }
+
+      .d0 .stack {
+        position: absolute;
+        z-index: 1;
+        right: 18px;
+        bottom: 18px;
+        width: 76px;
+        height: 88px;
+      }
+
+      .d0 .stack i {
+        position: absolute;
+        inset: 0;
+        border-radius: 9px;
+        border: 1.5px solid color-mix(in oklab, var(--ink) 22%, transparent);
+        background: color-mix(in oklab, var(--accent-wash) 55%, var(--card));
+      }
+
+      .d0 .stack i:nth-child(1) {
+        transform: translate(10px, -10px) rotate(6deg);
+        opacity: 0.45;
+      }
+
+      .d0 .stack i:nth-child(2) {
+        transform: translate(5px, -5px) rotate(3deg);
+        opacity: 0.7;
+      }
+
+      .d1 {
+        background:
+          linear-gradient(
+              color-mix(in oklab, var(--ink) 7%, transparent) 1px,
+              transparent 1px
+            )
+            0 0 / 16px 16px,
+          linear-gradient(
+              90deg,
+              color-mix(in oklab, var(--ink) 7%, transparent) 1px,
+              transparent 1px
+            )
+            0 0 / 16px 16px,
+          var(--card);
+      }
+
+      .d1 .code {
+        position: absolute;
+        right: 14px;
+        top: 12px;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        text-align: right;
+        line-height: 1.7;
+      }
+
+      .d2 {
+        background:
+          radial-gradient(
+            120% 120% at 100% 0%,
+            color-mix(in oklab, #5777ba 22%, transparent),
+            transparent 62%
+          ),
+          var(--card);
+      }
+
+      .d2 .badge {
+        position: absolute;
+        z-index: 1;
+        right: 16px;
+        top: 16px;
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #5777ba;
+        border: 1px solid color-mix(in oklab, #5777ba 44%, transparent);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+
+      /* ---------- wide banner study ---------- */
+
+      .wide-banner {
+        position: relative;
+        width: 100%;
+        min-height: 238px;
+        border-radius: 30px;
+        overflow: hidden;
+        isolation: isolate;
+        background:
+          radial-gradient(
+            90% 140% at 88% 0%,
+            color-mix(in oklab, #45c4b8 34%, transparent),
+            transparent 62%
+          ),
+          repeating-linear-gradient(
+            115deg,
+            transparent 0 11px,
+            color-mix(in oklab, #45c4b8 12%, transparent) 11px 12px
+          ),
+          var(--panel);
+        color: var(--panel-ink);
+        padding: 28px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .wide-banner .watermark {
+        right: 40px;
+        top: 18px;
+        width: 210px;
+        height: 210px;
+        opacity: 0.14;
+      }
+
+      .wide-banner h3 {
+        position: relative;
+        z-index: 2;
+        margin: 0;
+        font-size: clamp(30px, 4vw, 46px);
+        letter-spacing: -0.045em;
+      }
+
+      .wide-banner p {
+        position: relative;
+        z-index: 2;
+        margin: 6px 0 0;
+        font-size: 13.5px;
+        opacity: 0.68;
+      }
+
+      .wide-banner .meta {
+        position: relative;
+        z-index: 2;
+        margin-top: 18px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .wide-banner .meta span {
+        font-size: 12px;
+        border: 1px solid currentColor;
+        opacity: 0.55;
+        border-radius: 999px;
+        padding: 5px 10px;
+      }
+
+      .foot {
+        margin-top: 64px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 620px) {
+        .sheet {
+          padding: 28px 16px 60px;
+        }
+        .grid,
+        .grid.brands,
+        .grid.wide {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="graphene" viewBox="0 0 2644 2644">
+        <path
+          fill="currentColor"
+          d="m771.67 798 381-217c-7-21-12-43-12-67 0-92 67-168 155-184v-330h64v330c88 16 155 92 155 184 0 24-5 46-13 67l382 217c14-16 31-30 50-42 80-46 180-26 237 42l286-165 32 56-286 165c31 84-2 180-82 226-18 10-36 17-55 21v442c19 4 37 11 55 21 80 46 113 142 82 226l286 165-32 56-286-165c-57 68-157 88-237 42-19-12-36-26-50-42-127 72-254 145-382 217 8 21 13 43 13 67 0 92-67 168-155 184v330h-64v-330c-88-16-155-92-155-184 0-24 5-46 12-67l-381-217c-14 16-31 30-50 42-80 46-180 26-237-42l-286 165-32-56 286-165c-31-84 2-180 82-226 18-10 36-17 55-21v-442c-19-4-37-11-55-21-80-46-113-142-82-226l-286-165 32-56 286 165c57-68 157-88 237-42 19 12 36 26 50 42zm1080 992c-18-50-15-108 14-157 30-52 81-84 136-92v-438c-55-8-106-40-136-92-29-49-32-107-14-157l-382-218c-35 40-85 65-142 65s-107-25-142-65l-382 218c18 50 15 108-14 157-30 52-81 84-136 92v438c55 8 106 40 136 92 29 49 32 107 14 157l382 218c35-40 85-65 142-65s107 25 142 65z"
+        />
+      </symbol>
+      <symbol id="lineage" viewBox="-3 -1.2 45.9 18.6">
+        <path
+          fill="currentColor"
+          d="M36 8.2c-1.1 0-2.2.5-3 1.3l-.2-.1C31.2 8.8 29.6 8.3 28 8c0-4.4-3.6-8-8-8s-8 3.6-8 8h-.2c-1.6.3-3.1.8-4.6 1.4L7 9.5C5.5 7.8 3 7.7 1.3 9.2c-1.6 1.5-1.8 4-.3 5.6s4 1.8 5.6.3c1.1-1 1.5-2.5 1.2-3.9 1.4-.5 2.8-1 4.3-1.3 1 4.3 5.3 7 9.6 5.9 2.9-.7 5.2-3 5.9-5.9 1.5.3 2.9.7 4.3 1.3-.5 2.1.8 4.3 2.9 4.8 2.1.5 4.3-.8 4.8-2.9S39 8.8 36.9 8.3c-.3-.1-.6-.1-.9-.1zM4 14.2c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm16 0c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6zm16 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM23 8.2c0 1.7-1.3 3-3 3s-3-1.3-3-3 1.3-3 3-3 3 1.3 3 3z"
+        />
+      </symbol>
+    </svg>
+
+    <div class="sheet">
+      <header class="intro">
+        <div>
+          <p class="eyebrow">unrom · design studies</p>
+          <h1>Cards as banners, not boxes.</h1>
+          <p class="lede">
+            Twenty-one CSS-only directions for the surfaces that carry an
+            identity. Hue comes from the card's own vendor or ROM tokens;
+            glyphs, marks and patterns are existing or generated in CSS. No new
+            images.
+          </p>
+          <div class="constraints">
+            <span>CSS only</span>
+            <span>existing hue tokens</span>
+            <span>decorative layers are aria-hidden</span>
+            <span>no motion</span>
+            <span>light + dark</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="theme" type="button">Dark theme</button>
+        </div>
+      </header>
+
+      <!-- ROM cards -->
+      <section class="doc-section">
+        <header class="doc-head">
+          <h2>ROM cards</h2>
+          <p>Home · <code>.rom-card</code> · 124 px today</p>
+          <span class="count">8 studies</span>
+        </header>
+        <div class="grid">
+          <figure class="study">
+            <div class="stage rom">
+              <article class="card rom graphene v-signal">
+                <svg class="watermark" aria-hidden="true">
+                  <use href="#graphene" />
+                </svg>
+                <div class="card-body">
+                  <span class="chip">
+                    <svg class="mark" aria-hidden="true">
+                      <use href="#graphene" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>GrapheneOS</h3>
+                    <p>19 devices · active</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag best">Recommended</span>
+              <b>Signal field</b>
+              <p>
+                Lines and a glow in the project hue; the mark is a cropped
+                watermark. Text stays on the plain lower tint.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage rom">
+              <article class="card rom lineage v-matrix">
+                <span class="art-num" aria-hidden="true">668</span>
+                <div class="card-body">
+                  <span class="chip">
+                    <svg class="mark wide" aria-hidden="true">
+                      <use href="#lineage" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>LineageOS</h3>
+                    <p>668 devices · active</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag bold">Data motif</span>
+              <b>Dot matrix</b>
+              <p>
+                Dot density and a large count make the card's own number the
+                illustration.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage rom">
+              <article class="card rom calyx v-topo">
+                <span class="wm-text" aria-hidden="true">C</span>
+                <div class="card-body">
+                  <span class="chip">
+                    <span class="mono-mark" style="--accent: #0ead69">C</span>
+                  </span>
+                  <div>
+                    <h3>CalyxOS</h3>
+                    <p>30 devices · active</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag quiet">Quiet</span>
+              <b>Contour rings</b>
+              <p>
+                Topographic rings anchored off-card; the mark sits small and
+                solid at the edge.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage rom">
+              <article class="card rom iode v-split">
+                <div class="banner" aria-hidden="true">
+                  <span class="wm-text">io</span>
+                  <span class="chip">
+                    <span class="mono-mark" style="--accent: #52c5db">io</span>
+                  </span>
+                </div>
+                <div class="card-body">
+                  <div>
+                    <h3>iodéOS</h3>
+                    <p>62 devices · active</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag best">Recommended</span>
+              <b>Split banner</b>
+              <p>
+                A real banner band owns the top half; the chip straddles the
+                rule. The bottom is a solid surface for text.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage rom">
+              <article class="card rom eos v-ribbon">
+                <span class="ribbon" aria-hidden="true"></span>
+                <span class="big-count" aria-hidden="true">
+                  <strong>303</strong>
+                  <span>devices</span>
+                </span>
+                <div class="card-body">
+                  <span class="chip">
+                    <span class="mono-mark" style="--accent: #ff7a00">e</span>
+                  </span>
+                  <div>
+                    <h3>/e/OS</h3>
+                    <p>303 devices · active</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag bold">Bold</span>
+              <b>Diagonal ribbon</b>
+              <p>
+                A rotated accent band crosses the tile; the count reads as a
+                poster figure.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage rom">
+              <article class="card rom crdroid v-blueprint">
+                <span class="coords" aria-hidden="true">X 274 · Y 21</span>
+                <span class="wm-text" aria-hidden="true">cr</span>
+                <div class="card-body">
+                  <span class="chip">
+                    <span class="mono-mark" style="--accent: #5777ba">cr</span>
+                  </span>
+                  <div>
+                    <h3>crDroid</h3>
+                    <p>333 devices · active</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag quiet">Quiet</span>
+              <b>Blueprint</b>
+              <p>
+                A measured grid and mono coordinates; reads like a technical
+                sheet rather than decoration.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage rom">
+              <article class="card rom lineage v-halo">
+                <svg class="watermark" aria-hidden="true">
+                  <use href="#lineage" />
+                </svg>
+                <div class="card-body">
+                  <span class="chip">
+                    <svg class="mark wide" aria-hidden="true">
+                      <use href="#lineage" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>LineageOS</h3>
+                    <p>668 devices · active</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag bold">Bold</span>
+              <b>Duotone halo</b>
+              <p>
+                Two soft radial fields, one warm and one cool, give the flat
+                tint a lit surface.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage rom">
+              <article class="card rom graphene v-editorial">
+                <span class="index" aria-hidden="true">01</span>
+                <div class="card-body">
+                  <span class="chip">
+                    <svg class="mark" aria-hidden="true">
+                      <use href="#graphene" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>GrapheneOS</h3>
+                    <p>19 devices · active</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag quiet">Control</span>
+              <b>Editorial rule</b>
+              <p>
+                No pattern: a thick identity rule and an index numeral. The
+                restrained end of the range.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Brand cards -->
+      <section class="doc-section">
+        <header class="doc-head">
+          <h2>Brand cards</h2>
+          <p>Home · <code>.brand-card</code> · 64 px today</p>
+          <span class="count">5 studies</span>
+        </header>
+        <div class="grid brands">
+          <figure class="study">
+            <div class="stage brand">
+              <article
+                class="card brand b0"
+                style="--hue: 55; --accent: #ff6900"
+              >
+                <div class="brand-row">
+                  <span class="brand-icon">X</span>
+                  <span>
+                    <span class="brand-name">Xiaomi</span>
+                    <p class="brand-meta">452 devices</p>
+                  </span>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag best">Recommended</span>
+              <b>Signal strip</b>
+              <p>A thin banner rule at the top, hue wash below.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage brand">
+              <article
+                class="card brand b1"
+                style="--hue: 258; --accent: #4285f4"
+              >
+                <span class="letter" aria-hidden="true">G</span>
+                <div class="brand-row">
+                  <span class="brand-icon">G</span>
+                  <span>
+                    <span class="brand-name">Google</span>
+                    <p class="brand-meta">118 devices</p>
+                  </span>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag bold">Bold</span>
+              <b>Corner monogram</b>
+              <p>An oversized letter watermark crops at the corner.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage brand">
+              <article
+                class="card brand b2"
+                style="--hue: 25; --accent: #f5010c"
+              >
+                <div class="brand-row">
+                  <span class="brand-icon">1+</span>
+                  <span>
+                    <span class="brand-name">OnePlus</span>
+                    <p class="brand-meta">174 devices</p>
+                  </span>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag quiet">Quiet</span>
+              <b>Diagonal hatch</b>
+              <p>Hue-tinted hatching, no watermark; stays compact.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage brand">
+              <article
+                class="card brand b3"
+                style="--hue: 264; --accent: #1428a0"
+              >
+                <div class="brand-row">
+                  <span class="brand-icon">S</span>
+                  <span>
+                    <span class="brand-name">Samsung</span>
+                    <p class="brand-meta">1,999 devices</p>
+                  </span>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag quiet">Quiet</span>
+              <b>Gradient edge</b>
+              <p>A strong edge bleeds into the tint; reads as a spine.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage brand">
+              <article
+                class="card brand b4"
+                style="--hue: 12; --accent: #cf0a2c"
+              >
+                <div class="brand-row">
+                  <span class="brand-icon">H</span>
+                  <span>
+                    <span class="brand-name">Huawei</span>
+                    <p class="brand-meta">345 devices</p>
+                  </span>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag quiet">Control</span>
+              <b>Current</b>
+              <p>The existing flat tint, for comparison.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Pair cards -->
+      <section class="doc-section">
+        <header class="doc-head">
+          <h2>Ranking cards</h2>
+          <p>Most supported · <code>DeviceGroupCard</code></p>
+          <span class="count">4 studies</span>
+        </header>
+        <div class="grid wide">
+          <figure class="study">
+            <div class="stage pair">
+              <article class="card pair p0">
+                <div class="pair-body">
+                  <div class="pair-head">
+                    <h3>Google Pixel 10 Pro</h3>
+                    <span class="tier">Hardened</span>
+                  </div>
+                  <div class="rows">
+                    <div class="row">
+                      <span class="dot">G</span>
+                      <span class="rom">GrapheneOS</span>
+                      <span class="when">30 Nov 2026</span>
+                    </div>
+                    <div class="row">
+                      <span class="dot">C</span>
+                      <span class="rom">CalyxOS</span>
+                      <span class="when">27 Nov 2026</span>
+                    </div>
+                    <div class="row">
+                      <span class="dot">L</span>
+                      <span class="rom">LineageOS</span>
+                      <span class="when">28 Nov 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag best">Recommended</span>
+              <b>Tier rail + contours</b>
+              <p>
+                The tier becomes a physical rail; contour rings fill the lower
+                corner without touching the rows.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage pair">
+              <article class="card pair p1">
+                <div class="band" aria-hidden="true">
+                  <span class="phone"></span>
+                </div>
+                <div class="pair-body">
+                  <div class="pair-head">
+                    <h3>Google Pixel 10a</h3>
+                    <span class="tier">Hardened</span>
+                  </div>
+                  <div class="rows">
+                    <div class="row">
+                      <span class="dot">G</span>
+                      <span class="rom">GrapheneOS</span>
+                      <span class="when">30 Nov 2026</span>
+                    </div>
+                    <div class="row">
+                      <span class="dot">C</span>
+                      <span class="rom">CalyxOS</span>
+                      <span class="when">27 Nov 2026</span>
+                    </div>
+                    <div class="row">
+                      <span class="dot">L</span>
+                      <span class="rom">LineageOS</span>
+                      <span class="when">28 Nov 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag bold">Bold</span>
+              <b>Header band</b>
+              <p>
+                A device outline and hue wash sit in a compact masthead; rows
+                stay unchanged below.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage pair">
+              <article class="card pair p2">
+                <span class="rank" aria-hidden="true">01</span>
+                <div class="pair-body">
+                  <div class="pair-head">
+                    <h3>Google Pixel 7 Pro</h3>
+                    <span class="tier">Hardened</span>
+                  </div>
+                  <div class="rows">
+                    <div class="row">
+                      <span class="dot">G</span>
+                      <span class="rom">GrapheneOS</span>
+                      <span class="when">30 Nov 2026</span>
+                    </div>
+                    <div class="row">
+                      <span class="dot">L</span>
+                      <span class="rom">LineageOS</span>
+                      <span class="when">28 Nov 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag quiet">Quiet</span>
+              <b>Rank numeral</b>
+              <p>
+                The ranking position is the graphic; no pattern, just scale and
+                weight.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage pair">
+              <article class="card pair p3">
+                <div class="banner" aria-hidden="true">
+                  <span class="arc"></span>
+                </div>
+                <div class="pair-body">
+                  <div class="pair-head">
+                    <h3>Google Pixel 6a</h3>
+                    <span class="tier">Hardened</span>
+                  </div>
+                  <div class="rows">
+                    <div class="row">
+                      <span class="dot">G</span>
+                      <span class="rom">GrapheneOS</span>
+                      <span class="when">30 Nov 2026</span>
+                    </div>
+                    <div class="row">
+                      <span class="dot">C</span>
+                      <span class="rom">CalyxOS</span>
+                      <span class="when">28 Nov 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag bold">Bold</span>
+              <b>Bootloader arch</b>
+              <p>
+                A relock arc in the banner points at the property the card is
+                ranking on.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Downloads -->
+      <section class="doc-section">
+        <header class="doc-head">
+          <h2>Download cards</h2>
+          <p>Data &amp; API · <code>DownloadCard</code></p>
+          <span class="count">3 studies</span>
+        </header>
+        <div class="grid">
+          <figure class="study">
+            <div class="stage download">
+              <article class="card download d0">
+                <span class="stack" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <div class="dl-body">
+                  <h3>JSON</h3>
+                  <p>One file with devices, ROMs, and matches.</p>
+                  <span class="size">6.0 MB</span>
+                  <span class="btn">Download JSON</span>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag best">Recommended</span>
+              <b>File stack</b>
+              <p>Three offset sheets read as a document without an icon set.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage download">
+              <article class="card download d1">
+                <span class="code" aria-hidden="true">
+                  format: json<br />rows: 3939<br />v: 1.9
+                </span>
+                <div class="dl-body">
+                  <h3>SQLite</h3>
+                  <p>A single database for local queries.</p>
+                  <span class="size">1.9 MB</span>
+                  <span class="btn">Download SQLite</span>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag quiet">Quiet</span>
+              <b>Blueprint grid</b>
+              <p>A measured grid and metadata; the format is the label.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="study">
+            <div class="stage download">
+              <article class="card download d2">
+                <span class="badge" aria-hidden="true">.json</span>
+                <div class="dl-body">
+                  <h3>JSON</h3>
+                  <p>Flat mappings and every shared shape.</p>
+                  <span class="size">6.0 MB</span>
+                  <span class="btn">Download JSON</span>
+                </div>
+              </article>
+            </div>
+            <figcaption>
+              <span class="tag bold">Bold</span>
+              <b>Format field</b>
+              <p>A colour wash and a mono extension badge; no illustration.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Wide banner -->
+      <section class="doc-section">
+        <header class="doc-head">
+          <h2>At banner scale</h2>
+          <p>The same language on a ROM page header</p>
+          <span class="count">1 study</span>
+        </header>
+        <div class="grid">
+          <figure class="study banner-study">
+            <div class="stage banner">
+              <div class="wide-banner">
+                <svg class="watermark" aria-hidden="true">
+                  <use href="#lineage" />
+                </svg>
+                <h3>LineageOS</h3>
+                <p>
+                  Supports 668 devices across 61 vendors · newest build 5 Dec
+                  2026
+                </p>
+                <div class="meta">
+                  <span>Active</span>
+                  <span>Relocking documented</span>
+                  <span>Source health</span>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <span class="tag best">Recommended</span>
+              <b>Project banner</b>
+              <p>
+                Signal lines, a cropped mark and the project's hue carry the
+                page from card to banner without changing language.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>unrom · card studies · CSS-only, no image assets added</span>
+        <span>21 directions · hue from the existing tokens</span>
+      </footer>
+    </div>
+
+    <script>
+      const button = document.getElementById("theme");
+      button.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        button.textContent = document.body.classList.contains("dark")
+          ? "Light theme"
+          : "Dark theme";
+      });
+    </script>
+  </body>
+</html>
