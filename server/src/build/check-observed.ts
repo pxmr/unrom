@@ -1,30 +1,27 @@
 import { parseAllSources } from "../validate.ts";
+import { OBSERVED_HEALTH_PATH } from "../paths.ts";
+import { hostOf, probe } from "./probe.ts";
 import {
-  classify,
-  hostOf,
-  mapByHost,
-  probe,
-  URL_CONCURRENCY_PER_HOST,
-  type State,
-} from "./probe.ts";
-import { sampleWindow, windowsFor } from "./sample.ts";
+  pruneLedger,
+  probeObserved,
+  readObservedLedger,
+  selectObservedUrls,
+  writeObservedLedger,
+  type ProbeObservedResult,
+} from "./observed.ts";
 
 // Observed reference gate. A URL the source published is evidence that the
 // project names this device, but the page can disappear after the snapshot was
-// taken and nothing would notice: the derived gate only probes one URL per host.
-// This check re-probes a rotating window, so every citation is visited without
-// hammering thousands of upstream pages in one run.
+// taken. A persistent ledger schedules the oldest due URLs up to a per-run
+// budget, spreads hosts across runs and puts a host that blocks or times out
+// into cooldown instead of hammering every citation on it.
 //
-// `OBSERVED_SAMPLE` sets the window (default 100). Rotation is the UTC day
-// number, so the window advances once a day and repeating a run the same day
-// repeats the same window. `OBSERVED_ROTATION` overrides it for a backfill.
-//
-// Same rule as the derived gate: 404/410 is dead, everything else is unknown.
-// Dead citations fail the run; unknown ones do not, because a bot wall is not
-// evidence that a page is gone.
+// `OBSERVED_SAMPLE` sets the per-run budget (default 100).
+// Same rule as the derived gate: 404/410 is dead, everything else is not proof
+// that a page is gone. Dead citations fail the run; blocked and unreachable
+// ones stay published and are retried later.
 
 const DEFAULT_SAMPLE = 100;
-const DAY_MS = 86_400_000;
 
 const configured = process.env.OBSERVED_SAMPLE;
 const size = configured === undefined ? DEFAULT_SAMPLE : Number(configured);
@@ -37,18 +34,7 @@ if (size === 0) {
   process.exit(0);
 }
 
-const rotationOverride = process.env.OBSERVED_ROTATION;
-const rotation =
-  rotationOverride === undefined
-    ? Math.floor(Date.now() / DAY_MS)
-    : Number(rotationOverride);
-if (!Number.isInteger(rotation) || rotation < 0) {
-  console.error(
-    `OBSERVED_ROTATION must be a whole number, got ${rotationOverride}`,
-  );
-  process.exit(2);
-}
-
+const now = new Date();
 const records = await parseAllSources();
 
 // One entry per URL; the first record that names it carries the label. Record
@@ -68,32 +54,48 @@ if (urls.length === 0) {
   process.exit(0);
 }
 
-const windows = windowsFor(urls.length, size);
-const sample = sampleWindow(urls, size, rotation);
-const window = `${(((rotation % windows) + windows) % windows) + 1} of ${windows}`;
+const ledger = await readObservedLedger(OBSERVED_HEALTH_PATH);
+const selection = selectObservedUrls(urls, ledger, now, size);
+const blockedHostCount = selection.blockedHosts.length;
 
 console.log(
-  `Probing ${sample.length} of ${urls.length} observed reference(s) (window ${window}, rotates daily)…`,
+  `Probing ${selection.selected.length} of ${urls.length} observed reference(s)` +
+    ` (${selection.due} due${
+      blockedHostCount ? `, ${blockedHostCount} blocked host(s) deferred` : ""
+    })…`,
 );
 
-const results = new Map<string, State>();
-await mapByHost(sample, hostOf, URL_CONCURRENCY_PER_HOST, async (url) => {
-  results.set(url, classify(await probe(url)));
-});
+const result: ProbeObservedResult = selection.selected.length
+  ? await probeObserved(ledger, selection.selected, { now, probe })
+  : { ledger, outcomes: [], skipped: [] };
 
-const dead = [...results]
-  .filter(([, state]) => state === "dead")
-  .map(([url]) => url)
-  .sort();
-const unknown = [...results].filter(([, state]) => state === "unknown").length;
+const updated = pruneLedger(result.ledger, urls);
+updated.generatedAt = now.toISOString();
+await writeObservedLedger(OBSERVED_HEALTH_PATH, updated);
+
+const ofState = (state: string) =>
+  result.outcomes.filter((outcome) => outcome.state === state);
+const dead = ofState("dead").sort((a, b) => a.url.localeCompare(b.url));
+const ok = ofState("ok").length;
+const blocked = ofState("blocked").length + result.skipped.length;
+const unreachable = ofState("unreachable").length;
+
+for (const entry of updated.hosts) {
+  const citations = urls.filter((url) => hostOf(url) === entry.host).length;
+  const status = entry.httpStatus === null ? "" : ` HTTP ${entry.httpStatus}`;
+  console.log(
+    `  ${entry.host}: ${entry.state}${status} across ${citations} observed citation(s); next check after ${entry.nextCheckAt}`,
+  );
+}
 
 if (dead.length) {
   console.log(
-    `✗ ${results.size - dead.length - unknown} ok, ${dead.length} dead, ${unknown} unknown`,
+    `✗ ${ok} ok, ${dead.length} dead, ${blocked} blocked, ${unreachable} unreachable` +
+      ` across ${result.outcomes.length} probed observed reference(s) → ${OBSERVED_HEALTH_PATH}`,
   );
-  for (const url of dead) {
-    const label = observed.get(url)!;
-    console.log(`  ${url} (${label.romName} / ${label.codename})`);
+  for (const outcome of dead) {
+    const label = observed.get(outcome.url)!;
+    console.log(`  ${outcome.url} (${label.romName} / ${label.codename})`);
   }
   console.log(
     "\nA dead citation is a false claim: fix the source or drop the reference.",
@@ -102,5 +104,6 @@ if (dead.length) {
 }
 
 console.log(
-  `✓ ${results.size - unknown} ok, ${unknown} unknown across ${results.size} observed reference(s)`,
+  `✓ ${ok} ok, 0 dead, ${blocked} blocked, ${unreachable} unreachable` +
+    ` across ${result.outcomes.length} probed observed reference(s) → ${OBSERVED_HEALTH_PATH}`,
 );

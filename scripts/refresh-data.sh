@@ -155,7 +155,7 @@ if [ "$references_status" -ne 0 ]; then
   log "reference check failed; keeping the previous overrides"
 fi
 
-log "checking a window of observed reference URLs"
+log "checking observed reference URLs"
 set +e
 npm run check:observed --workspace server 2>&1 | tee "$observed_log"
 observed_status=${PIPESTATUS[0]}
@@ -177,7 +177,7 @@ if [ "$vendor_fetch_status" -ne 0 ]; then
 fi
 
 # Keep the committed reports Prettier-clean for `npm run verify`.
-for report in server/reference-overrides.json server/source-health.json server/vendor-support.json; do
+for report in server/observed-health.json server/reference-overrides.json server/source-health.json server/vendor-support.json; do
   if [ -f "$report" ]; then
     npx --no-install prettier --write "$report" >/dev/null
   fi

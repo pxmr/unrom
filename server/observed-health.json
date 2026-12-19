@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-12-19T11:04:22.359Z",
+  "entries": [
+    {
+      "url": "https://cipheros.org.in/devices/beryllium",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://crdroid.net/hima/7",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://crdroid.net/m52xq/12",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://crdroid.net/tulip/6",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://doc.e.foundation/devices/dodge/",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://doc.e.foundation/devices/h850/",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://doc.e.foundation/devices/socrates/",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://doc.e.foundation/devices/style3lm/",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://doc.e.foundation/devices/voyager/",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://get.carbonrom.org/device-kebab.html",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://github.com/Lunaris-AOSP/OTA/blob/16.2/builds/fogos.json",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    },
+    {
+      "url": "https://github.com/WitAqua/WitAquaOTA/blob/main/data/devices.json",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+    }
+  ],
+  "hosts": []
+}

@@ -5,6 +5,7 @@
 /** Paths a refresh is allowed to publish. */
 export const SNAPSHOT_PATHS = [
   "data/",
+  "server/observed-health.json",
   "server/reference-overrides.json",
   "server/source-health.json",
   "server/vendor-support.json",

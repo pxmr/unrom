@@ -737,7 +737,12 @@ an unverifiable citation is worse than none. 403/429/5xx/timeouts are unknown
 and never demote. Results are committed
 in `server/reference-overrides.json`; the build consumes them offline. A URL the
 source published (`observed`) is evidence on its own and is not re-probed
-per URL.
+per URL. The separate observed-citation check keeps a small verification ledger
+in `server/observed-health.json`: due citations are probed oldest-first up to a
+per-run budget, with explicit `ok`, `dead`, `blocked` and `unreachable` states.
+A host that blocks automated checks or keeps timing out gets a cooldown instead
+of having every citation on it probed in one run; blocked and unreachable
+citations are retried later and are never treated as dead.
 
 A domain that stops resolving never answers 404, so its citations would stay
 forever with every probe reading as unknown. That case is curated, not

@@ -12,9 +12,11 @@ export const URL_CONCURRENCY_PER_HOST = 2;
 export interface Probe {
   status: number | null;
   error: string | null;
+  retryAfter?: string | null;
 }
 
 export type State = "ok" | "dead" | "unknown";
+export type ObservedState = "ok" | "dead" | "blocked" | "unreachable";
 
 export async function probe(url: string): Promise<Probe> {
   try {
@@ -25,12 +27,14 @@ export async function probe(url: string): Promise<Probe> {
         "user-agent": "unrom-reference-check/1.0 (+https://unrom.com)",
       },
     });
+    const retryAfter = response.headers.get("retry-after");
     await response.body?.cancel();
-    return { status: response.status, error: null };
+    return { status: response.status, error: null, retryAfter };
   } catch (error) {
     return {
       status: null,
       error: error instanceof Error ? error.message : String(error),
+      retryAfter: null,
     };
   }
 }
@@ -41,6 +45,22 @@ export function classify(probe: Probe): State {
     return "ok";
   }
   return "unknown";
+}
+
+// Observed citations distinguish a host that refuses automated checks from a
+// transient server/network failure. Both stay published (neither proves the
+// page is gone), but they get different retry policies and reporting.
+const BLOCKED_STATUSES = new Set([401, 403, 429, 451]);
+
+export function classifyObserved(probe: Probe): ObservedState {
+  if (probe.status === 404 || probe.status === 410) return "dead";
+  if (probe.status !== null && probe.status >= 200 && probe.status < 400) {
+    return "ok";
+  }
+  if (probe.status !== null && BLOCKED_STATUSES.has(probe.status)) {
+    return "blocked";
+  }
+  return "unreachable";
 }
 
 export function hostOf(url: string): string {

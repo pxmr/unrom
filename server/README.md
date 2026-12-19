@@ -56,13 +56,15 @@ or timed-out requests stay unverified and are left in place. Results are written
 to `server/reference-overrides.json`. A dead host is reported because every
 citation from it needs review.
 
-`check:observed` re-probes a window of the URLs the sources published themselves.
-It checks `OBSERVED_SAMPLE` URLs per run (100 by default) and rotates the window
-by UTC day, so every observed citation is revisited within a few weeks without
-probing thousands of upstream pages at once. A 404/410 fails the run and names
-the ROM and codename; blocked or timed-out requests stay unverified. It writes
-nothing, because dropping a project's own citation would remove evidence rather
-than correct it.
+`check:observed` re-probes the URLs the sources published themselves. It keeps
+per-URL verification state in `server/observed-health.json` and probes
+`OBSERVED_SAMPLE` due URLs per run (100 by default), oldest first, with a hash
+tiebreaker that spreads hosts across runs instead of probing a contiguous
+slice. One host refusing automated checks does not stall the rest: after
+repeated 401/403/429/451 responses or unreachable results, that host enters a
+retry cooldown and the run moves on. A 404/410 fails the run and names the ROM
+and codename; blocked and unreachable citations stay published and are retried
+later.
 
 `check:sources` reads `server/source-health.json` and fails when a source's last
 attempt failed, when it has never returned data, or when its last success is

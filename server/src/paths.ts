@@ -36,6 +36,9 @@ export const REFERENCE_BLOCKLIST_PATH = join(
   SERVER_ROOT,
   "reference-blocklist.json",
 );
+// Per-URL verification state for source-published citations. Committed so a
+// budgeted probe queue, host cooldowns and retries survive refresh runs.
+export const OBSERVED_HEALTH_PATH = join(SERVER_ROOT, "observed-health.json");
 export const REGISTRY_REPORT_PATH = join(DIST_DIR, "registry-report.json");
 export const AUDIT_REPORT_PATH = join(DIST_DIR, "audit-report.json");
 export const CATALOG_REPORT_PATH = join(DIST_DIR, "catalog-report.json");
