@@ -16,6 +16,7 @@ import {
   DB_PATH,
   DIST_DIR,
   NDJSON_PATH,
+  OBSERVED_HEALTH_PATH,
   REFERENCE_BLOCKLIST_PATH,
   REFERENCE_OVERRIDES_PATH,
   REGISTRY_REPORT_PATH,
@@ -24,6 +25,7 @@ import {
 } from "../paths.ts";
 import { readBlockedHosts } from "../data/reference-blocklist.ts";
 import { readDeadReferences } from "../data/reference-overrides.ts";
+import { readObservedLedger } from "./observed.ts";
 import type { VendorSupportSnapshot } from "../data/vendor-support.ts";
 import { readSourceHealth } from "../ingest/health.ts";
 import { sources } from "../sources/registry.ts";
@@ -72,6 +74,12 @@ try {
   if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
 }
 
+const deadReferences = new Set(readDeadReferences(REFERENCE_OVERRIDES_PATH));
+const observedLedger = await readObservedLedger(OBSERVED_HEALTH_PATH);
+for (const entry of observedLedger.entries) {
+  if (entry.state === "dead") deadReferences.add(entry.url);
+}
+
 const result = buildDatabase(
   records,
   DB_PATH,
@@ -80,7 +88,7 @@ const result = buildDatabase(
     codename: entry.codename,
     names: entry.names,
   })),
-  readDeadReferences(REFERENCE_OVERRIDES_PATH),
+  deadReferences,
   generatedAt,
   readBlockedHosts(REFERENCE_BLOCKLIST_PATH),
   await readSourceHealth(),

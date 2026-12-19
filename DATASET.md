@@ -742,7 +742,9 @@ in `server/observed-health.json`: due citations are probed oldest-first up to a
 per-run budget, with explicit `ok`, `dead`, `blocked` and `unreachable` states.
 A host that blocks automated checks or keeps timing out gets a cooldown instead
 of having every citation on it probed in one run; blocked and unreachable
-citations are retried later and are never treated as dead.
+citations are retried later and are never treated as dead. A confirmed dead
+observed citation fails the refresh and is dropped from the built dataset (the
+raw snapshot is kept).
 
 A domain that stops resolving never answers 404, so its citations would stay
 forever with every probe reading as unknown. That case is curated, not

@@ -175,7 +175,15 @@ test("a claim with neither a citation nor a build is not published", () => {
           referenceKind: "derived",
           buildDate: "2022-01-26",
         }),
-        // Observed citations are evidence and are never dropped.
+        // An observed citation confirmed dead is dropped too.
+        buildRecord({
+          romId: "r4",
+          romName: "R4",
+          codename: "omega",
+          referenceUrl: "https://example.com/omega",
+          referenceKind: "observed",
+        }),
+        // An observed citation still alive stays evidence.
         buildRecord({
           romId: "r3",
           romName: "R3",
@@ -189,7 +197,7 @@ test("a claim with neither a citation nor a build is not published", () => {
       new Set([
         "https://example.com/deadpool",
         "https://example.com/olivewood",
-        "https://example.com/alpha",
+        "https://example.com/omega",
       ]),
     );
 
@@ -203,6 +211,7 @@ test("a claim with neither a citation nor a build is not published", () => {
         { url: string | null; kind: string; date: string | null } | undefined;
 
     assert.equal(row("r1"), undefined);
+    assert.equal(row("r4"), undefined);
     assert.deepEqual(row("r2"), {
       url: null,
       kind: "derived",

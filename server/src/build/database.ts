@@ -921,15 +921,16 @@ export function buildDatabase(
         }
       }
     }
-    // A derived URL is a guess until the reference check confirms the page.
-    // A dead one is dropped rather than published: an unverifiable citation is
-    // worse than none. A host that no longer resolves never answers 404, so it
-    // is curated in `reference-blocklist.json` and treated the same way.
+    // A citation confirmed dead is dropped rather than published: an
+    // unverifiable citation is worse than none. Derived URLs are also dropped
+    // on a host that no longer resolves (curated in `reference-blocklist.json`,
+    // because it never answers 404); an observed citation from that host stays
+    // evidence until the page itself answers 404/410.
     const citationDropped = Boolean(
       record.referenceUrl &&
-      record.referenceKind === "derived" &&
       (deadReferences.has(record.referenceUrl) ||
-        isBlockedHost(hostOf(record.referenceUrl), blockedHosts)),
+        (record.referenceKind === "derived" &&
+          isBlockedHost(hostOf(record.referenceUrl), blockedHosts))),
     );
     const referenceUrl = citationDropped ? null : record.referenceUrl;
     if (

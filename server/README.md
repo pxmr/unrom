@@ -38,7 +38,7 @@ npm run ingest                       # fetch every source (from repo root)
 npm run ingest -- arrowos havocos    # fetch specific sources only
 npm run build:data                   # normalize + build SQLite + export JSON
 npm run check:references             # record dead derived references
-npm run check:observed               # probe a rotating window of observed URLs
+npm run check:observed               # probe due observed URLs from the ledger
 npm run check:sources                # fail on a source that stopped refreshing
 npm run test                         # source coverage + dataset invariants
 ```
@@ -62,8 +62,9 @@ per-URL verification state in `server/observed-health.json` and probes
 tiebreaker that spreads hosts across runs instead of probing a contiguous
 slice. One host refusing automated checks does not stall the rest: after
 repeated 401/403/429/451 responses or unreachable results, that host enters a
-retry cooldown and the run moves on. A 404/410 fails the run and names the ROM
-and codename; blocked and unreachable citations stay published and are retried
+retry cooldown and the run moves on. A 404/410 fails the run, names the ROM and
+codename, and is dropped from the built dataset while the raw snapshot stays
+intact; blocked and unreachable citations stay published and are retried
 later.
 
 `check:sources` reads `server/source-health.json` and fails when a source's last
