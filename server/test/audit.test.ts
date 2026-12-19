@@ -31,6 +31,7 @@ function record(
     securityPatch: null,
     buildKind: "unknown",
     relock: null,
+    lifecycle: null,
     ...overrides,
   };
 }

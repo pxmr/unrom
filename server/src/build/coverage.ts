@@ -52,6 +52,13 @@ export async function renderCoverage(
   const statedKind = mappings.filter(
     (mapping) => mapping.buildKind !== "unknown",
   );
+  const legacy = mappings.filter(
+    (mapping) => mapping.lifecycle?.status === "unsupported",
+  );
+  const legacyByRom = new Map<string, number>();
+  for (const mapping of legacy) {
+    legacyByRom.set(mapping.romId, (legacyByRom.get(mapping.romId) ?? 0) + 1);
+  }
 
   const totals = table(
     ["Fact", "Count"],
@@ -76,6 +83,10 @@ export async function renderCoverage(
         "Mappings whose source states official or unofficial",
         statedKind.length.toLocaleString("en-US"),
       ],
+      [
+        "Mappings the source marks legacy/unsupported",
+        legacy.length.toLocaleString("en-US"),
+      ],
     ],
   );
 
@@ -84,11 +95,20 @@ export async function renderCoverage(
   );
 
   const perRom = table(
-    ["ROM", "Status", "Devices", "With a build", "Newest build", "Last fetch"],
+    [
+      "ROM",
+      "Status",
+      "Devices",
+      "Legacy",
+      "With a build",
+      "Newest build",
+      "Last fetch",
+    ],
     sorted.map((rom) => [
       rom.name,
       rom.status,
       rom.deviceCount.toLocaleString("en-US"),
+      (legacyByRom.get(rom.id) ?? 0).toLocaleString("en-US"),
       (rom.build?.devicesWithBuild ?? 0).toLocaleString("en-US"),
       rom.build?.newest ?? "none",
       lastFetch(rom),
@@ -113,9 +133,12 @@ export async function renderCoverage(
     "",
     "## Per ROM",
     "",
-    "`With a build` is how many of the ROM's devices report a build date, out of",
-    "`Devices`. `Last fetch` is when the pipeline last read the source behind the",
-    "ROM, not when its newest build shipped.",
+    "`Devices` counts the pairs the source currently lists as supported;",
+    "`Legacy` counts pairs the source lists but marks legacy/unsupported, which",
+    "still appear in mappings and device pages. `With a build` is how many of the",
+    "ROM's current devices report a build date, out of `Devices`. `Last fetch` is",
+    "when the pipeline last read the source behind the ROM, not when its newest",
+    "build shipped.",
     "",
     ...perRom,
     "",

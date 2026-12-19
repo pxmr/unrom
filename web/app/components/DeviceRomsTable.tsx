@@ -172,7 +172,13 @@ export default function DeviceRomsTable({
         id: "support",
         meta: { title: "Support" },
         accessorFn: (row) =>
-          row.hardened ? 3 : row.relock?.status === "supported" ? 2 : 1,
+          row.lifecycle?.status === "unsupported"
+            ? 0
+            : row.hardened
+              ? 3
+              : row.relock?.status === "supported"
+                ? 2
+                : 1,
         header: ({ column }) => (
           <DataTableColumnHeader column={column} title="Support" />
         ),
@@ -371,6 +377,18 @@ function SupportCell({ rom }: { rom: RomSupport }) {
       : "";
   return (
     <span className="flex flex-wrap items-center gap-1.5">
+      {rom.lifecycle && (
+        <a
+          href={rom.lifecycle.sourceUrl}
+          target="_blank"
+          rel="noopener"
+          title={rom.lifecycle.summary}
+          aria-label={`Lifecycle source for ${rom.name}`}
+          className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          {rom.lifecycle.summary}
+        </a>
+      )}
       {rom.buildKind === "unofficial" && (
         <span
           title="The source lists this as an unofficial build"
@@ -444,6 +462,7 @@ function SupportCell({ rom }: { rom: RomSupport }) {
         </span>
       )}
       {!rom.hardened &&
+        !rom.lifecycle &&
         !relock &&
         rom.buildKind !== "unofficial" &&
         rom.verifiedBoot?.status !== "supported" && (

@@ -204,6 +204,14 @@ function OptionRow({ option }: { option: DeviceOption }) {
         ) : (
           <span>no build published</span>
         )}
+        {option.lifecycle && (
+          <Chip
+            label={option.lifecycle.summary}
+            href={option.lifecycle.sourceUrl}
+            ariaLabel={`Lifecycle source for ${option.romName}`}
+            title={option.lifecycle.summary}
+          />
+        )}
         {option.buildKind === "unofficial" && (
           <Chip
             label="unofficial"

@@ -81,6 +81,11 @@ export const romDevices = sqliteTable(
     verifiedBootSourceUrl: text("verified_boot_source_url"),
     verifiedBootVerifiedAt: text("verified_boot_verified_at"),
     verifiedBootScope: text("verified_boot_scope"),
+    // The project's lifecycle statement for this pair, in its own words
+    // (e.g. /e/OS's "legacy — unsupported"); null when the source says nothing.
+    lifecycleStatus: text("lifecycle_status"),
+    lifecycleSummary: text("lifecycle_summary"),
+    lifecycleSourceUrl: text("lifecycle_source_url"),
   },
   (table) => [
     primaryKey({ columns: [table.romId, table.vendor, table.codename] }),

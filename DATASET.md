@@ -748,6 +748,13 @@ The build drops derived citations on that host and its subdomains exactly as it
 drops a dead URL. The file is edited by hand, so a refresh never rewrites it;
 delete the entry when the domain resolves again and the citations return.
 
+The `/e/OS` live roster can mark a still-listed device with a
+"legacy — unsupported" note. That is recorded as a device–ROM lifecycle
+statement, in the source's own words and with the roster as its citation; the
+pair stays in mappings and on device pages, but it does not count as current
+support. A row without the note carries no lifecycle claim, and frozen `/e/OS`
+snapshots are not annotated by inference.
+
 These rules are enforced globally by the adapter gate (`isCitation` in
 `server/src/sources/adapter.ts`): a raw reference is kept only when it passes
 the gate _and_ is unique to one device.

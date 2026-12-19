@@ -44,6 +44,17 @@ export const normalizedRomDeviceSchema = z.object({
     })
     .nullable()
     .default(null),
+  // A lifecycle statement the source makes about this device on this ROM,
+  // in its own words (e.g. /e/OS's "legacy — unsupported" note). Pair-scoped:
+  // another ROM may still support the device. Null when the source says nothing.
+  lifecycle: z
+    .object({
+      status: z.enum(["supported", "unsupported", "unknown"]),
+      summary: z.string().min(1),
+      sourceUrl: z.string().min(1),
+    })
+    .nullable()
+    .default(null),
 });
 
 export type NormalizedRomDevice = z.infer<typeof normalizedRomDeviceSchema>;

@@ -88,6 +88,22 @@ export const buildInfoSchema = strict({
 export type BuildInfo = z.infer<typeof buildInfoSchema>;
 
 /**
+ * Whether the project still lists this device as supported, in its own words.
+ * A pair-level fact: another ROM may still support the same device. Null when
+ * the source makes no lifecycle statement.
+ */
+export const lifecycleInfoSchema = strict({
+  status: z.enum(["supported", "unsupported", "unknown"]),
+  summary: z
+    .string()
+    .describe(
+      "The source's wording, so the claim is not collapsed to a boolean.",
+    ),
+  sourceUrl: uri,
+});
+export type LifecycleInfo = z.infer<typeof lifecycleInfoSchema>;
+
+/**
  * Whether the bootloader can be locked again after this ROM is installed, in
  * the project's own words. `scope` says whether the statement is about this
  * device (`device`) or about every device the ROM supports (`rom`).
@@ -164,6 +180,11 @@ export const romSupportSchema = strict({
       "Null when the source publishes no build metadata for this device.",
     ),
   buildKind: buildKindSchema,
+  lifecycle: lifecycleInfoSchema
+    .nullable()
+    .describe(
+      "Null when the source makes no lifecycle statement about this pairing.",
+    ),
   relock: relockInfoSchema
     .nullable()
     .describe("Null when no project statement covers this ROM on this device."),
@@ -282,6 +303,11 @@ export const deviceOptionSchema = strict({
     .nullable()
     .describe("Null when the source publishes no build metadata."),
   buildKind: buildKindSchema,
+  lifecycle: lifecycleInfoSchema
+    .nullable()
+    .describe(
+      "Null when the source makes no lifecycle statement about this pairing.",
+    ),
   relock: relockInfoSchema
     .nullable()
     .describe("Null when no project statement covers this ROM on this device."),
@@ -601,6 +627,11 @@ export const mappingSchema = strict({
       "Null when the source publishes no build metadata for this device.",
     ),
   buildKind: buildKindSchema,
+  lifecycle: lifecycleInfoSchema
+    .nullable()
+    .describe(
+      "Null when the source makes no lifecycle statement about this pairing.",
+    ),
   relock: relockInfoSchema
     .nullable()
     .describe("Null when no project statement covers this ROM on this device."),
@@ -626,6 +657,7 @@ export const componentSchemas = {
   Meta: component(metaSchema),
   RomChip: component(romChipSchema),
   RomSupport: component(romSupportSchema),
+  LifecycleInfo: component(lifecycleInfoSchema),
   HardeningStatement: component(hardeningStatementSchema),
   HardeningInfo: component(hardeningInfoSchema),
   BuildKind: component(buildKindSchema),

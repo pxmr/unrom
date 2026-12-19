@@ -714,6 +714,12 @@ const PairOption = memo(function PairOption({
           {/* Each row states its own documented facts, the same way the device
               table does; the card's tier is not a substitute for them. */}
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+            {option.lifecycle && (
+              <OptionFact
+                label={option.lifecycle.summary}
+                title={option.lifecycle.summary}
+              />
+            )}
             {option.buildKind === "unofficial" && (
               <OptionFact
                 label="unofficial"

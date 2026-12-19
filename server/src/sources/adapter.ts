@@ -67,6 +67,12 @@ export interface RecordInput {
     sourceUrl: string;
     verifiedAt: string;
   } | null;
+  /** A device-scoped lifecycle statement published by this source. */
+  lifecycle?: {
+    status: "supported" | "unsupported" | "unknown";
+    summary: string;
+    sourceUrl: string;
+  } | null;
 }
 
 /** Build a validated record, filling the optional fields with defaults. */

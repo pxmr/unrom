@@ -48,7 +48,12 @@ export const ALLOWED_EMPTY_FILES = new Set<string>();
 // publishing a fact is removed here in the same change that accepts the loss.
 export const EXPECTED_FIELDS: Record<
   string,
-  { buildDate?: boolean; securityPatch?: boolean; buildKind?: boolean }
+  {
+    buildDate?: boolean;
+    securityPatch?: boolean;
+    buildKind?: boolean;
+    lifecycle?: boolean;
+  }
 > = {
   "alphadroid.json": { buildDate: true, securityPatch: true },
   "calyxos.html": { buildDate: true },
@@ -56,6 +61,7 @@ export const EXPECTED_FIELDS: Record<
   "carbon.html": { buildDate: true },
   "crdroid.json": { buildDate: true, securityPatch: true },
   "derpfest.json": { buildDate: true, buildKind: true },
+  "eos.json": { lifecycle: true },
   "evolutionx.json": { buildDate: true },
   "grapheneos.json": { buildDate: true, securityPatch: true },
   "lineageos.json": { buildDate: true, securityPatch: true },

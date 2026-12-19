@@ -170,6 +170,11 @@ interface Edge {
   verifiedBootSourceUrl: string | null;
   verifiedBootVerifiedAt: string | null;
   verifiedBootScope: "rom" | "device" | null;
+  // "supported" | "unsupported" | "unknown" | null. From the source's own
+  // per-device lifecycle statement (e.g. /e/OS's legacy note).
+  lifecycleStatus: string | null;
+  lifecycleSummary: string | null;
+  lifecycleSourceUrl: string | null;
 }
 
 interface Alias {
@@ -238,7 +243,7 @@ function contentHash(
     ),
   )) {
     hash.update(
-      `e\0${edge.romId}\0${edge.vendor}\0${edge.codename}\0${edge.referenceUrl ?? ""}\0${edge.referenceKind}\0${edge.reportedCodename ?? ""}\0${edge.buildDate ?? ""}\0${edge.securityPatch ?? ""}\0${edge.buildKind}\0${edge.relockStatus ?? ""}\0${edge.relockSummary ?? ""}\0${edge.relockSourceUrl ?? ""}\0${edge.relockVerifiedAt ?? ""}\0${edge.relockScope ?? ""}\0${edge.verifiedBootStatus ?? ""}\0${edge.verifiedBootSummary ?? ""}\0${edge.verifiedBootSourceUrl ?? ""}\0${edge.verifiedBootVerifiedAt ?? ""}\0${edge.verifiedBootScope ?? ""}\n`,
+      `e\0${edge.romId}\0${edge.vendor}\0${edge.codename}\0${edge.referenceUrl ?? ""}\0${edge.referenceKind}\0${edge.reportedCodename ?? ""}\0${edge.buildDate ?? ""}\0${edge.securityPatch ?? ""}\0${edge.buildKind}\0${edge.relockStatus ?? ""}\0${edge.relockSummary ?? ""}\0${edge.relockSourceUrl ?? ""}\0${edge.relockVerifiedAt ?? ""}\0${edge.relockScope ?? ""}\0${edge.verifiedBootStatus ?? ""}\0${edge.verifiedBootSummary ?? ""}\0${edge.verifiedBootSourceUrl ?? ""}\0${edge.verifiedBootVerifiedAt ?? ""}\0${edge.verifiedBootScope ?? ""}\0${edge.lifecycleStatus ?? ""}\0${edge.lifecycleSummary ?? ""}\0${edge.lifecycleSourceUrl ?? ""}\n`,
     );
   }
   for (const alias of [...aliasRows].sort((a, b) =>
@@ -865,7 +870,20 @@ export function buildDatabase(
       verifiedBootSourceUrl: verifiedBoot?.sourceUrl ?? null,
       verifiedBootVerifiedAt: verifiedBoot?.verifiedAt ?? null,
       verifiedBootScope: verifiedBoot?.scope ?? null,
+      lifecycleStatus: record.lifecycle?.status ?? null,
+      lifecycleSummary: record.lifecycle?.summary ?? null,
+      lifecycleSourceUrl: record.lifecycle?.sourceUrl ?? null,
     };
+    // An explicit lifecycle statement attaches to the pair even when another
+    // roster for the same ROM created the edge first. Absence does not erase it.
+    if (
+      record.lifecycle &&
+      (edge.lifecycleStatus === null || edge.lifecycleStatus === "unknown")
+    ) {
+      edge.lifecycleStatus = record.lifecycle.status;
+      edge.lifecycleSummary = record.lifecycle.summary;
+      edge.lifecycleSourceUrl = record.lifecycle.sourceUrl;
+    }
     // A later roster for the same ROM can carry the device-scoped relock
     // statement the edge was created without (e.g. iodéOS's tree and its
     // supported-devices table, or an /e/OS branch file and the device page).
@@ -917,7 +935,8 @@ export function buildDatabase(
     if (
       !citationDropped ||
       record.buildDate !== null ||
-      record.relock !== null
+      record.relock !== null ||
+      record.lifecycle !== null
     ) {
       checkable.add(key);
     }
@@ -1012,7 +1031,10 @@ export function buildDatabase(
     if (roms) roms.add(romId);
     else romsByDevice.set(key, new Set([romId]));
   };
-  for (const edge of edges) addRom(edge.vendor, edge.codename, edge.romId);
+  for (const edge of edges) {
+    if (edge.lifecycleStatus === "unsupported") continue;
+    addRom(edge.vendor, edge.codename, edge.romId);
+  }
   for (const members of groupMembers.values()) {
     const union = new Set<string>();
     for (const member of members) {
@@ -1149,11 +1171,13 @@ export function buildDatabase(
       where exists (
         select 1 from rom_devices rd
         where rd.vendor = devices.vendor and rd.codename = devices.codename
+          and coalesce(rd.lifecycle_status, '') != 'unsupported'
       ) or exists (
         select 1 from device_variants dv
         join rom_devices rd on rd.vendor = dv.vendor and rd.codename = dv.codename
         where dv.vendor = devices.vendor
           and dv.variant_codename = devices.codename
+          and coalesce(rd.lifecycle_status, '') != 'unsupported'
       )
     `);
     for (const [key, value] of metaRows) {

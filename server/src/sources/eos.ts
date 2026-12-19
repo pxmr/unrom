@@ -4,6 +4,7 @@ import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "eos";
 const ROM_NAME = "/e/OS";
+const DEVICES_URL = "https://doc.e.foundation/devices";
 
 /**
  * /e/OS publishes one GitLab CI file per branch. Each build job lists its
@@ -85,6 +86,22 @@ export function parseEosHtml(raw: string): NormalizedRomDevice[] {
     const hrefAttr = nameCell?.[1].match(/href=["']?([^"'\s>]+)/i)?.[1];
     const href = hrefAttr ? absoluteDeviceUrl(hrefAttr) : null;
 
+    // The live roster marks retired-but-still-listed devices with a note chip
+    // that links to the legacy explanation. Keep the source's own label; a
+    // different note chip is not guessed into a lifecycle status.
+    const note = body.match(
+      /<span[^>]*class=["']?chip chip--note[^>]*>\s*<a[^>]*href=["']?[^"'\s>]+[^>]*>([\s\S]*?)<\/a>\s*<\/span>/,
+    );
+    const noteLabel = note ? decode(note[1]).replace(/\s+/g, " ").trim() : null;
+    const lifecycle =
+      noteLabel && /legacy\s*[—-]\s*unsupported/i.test(noteLabel)
+        ? {
+            status: "unsupported" as const,
+            summary: noteLabel,
+            sourceUrl: DEVICES_URL,
+          }
+        : null;
+
     seen.add(codename);
     records.push(
       buildRecord({
@@ -95,6 +112,7 @@ export function parseEosHtml(raw: string): NormalizedRomDevice[] {
         brand: brandCell ? decode(brandCell[1]) : null,
         referenceUrl: href ?? `https://doc.e.foundation/devices/${codename}`,
         referenceKind: href ? "observed" : "derived",
+        lifecycle,
       }),
     );
   }

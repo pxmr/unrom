@@ -53,6 +53,29 @@ test("an indexable pair page states its facts and sources", async ({
   ).toHaveAttribute("href", "/roms/grapheneos");
 });
 
+test("a project lifecycle statement labels a legacy pairing", async ({
+  page,
+}) => {
+  await page.goto("/devices/xiaomi/vayu");
+  const row = page.getByRole("row").filter({ hasText: "/e/OS" }).first();
+  await expect(row.getByText("legacy — unsupported")).toBeVisible();
+  await expect(
+    row.getByRole("link", { name: "Lifecycle source for /e/OS" }),
+  ).toHaveAttribute("href", "https://doc.e.foundation/devices");
+
+  await page.goto("/devices/xiaomi/vayu/eos");
+  const support = page
+    .locator("section")
+    .filter({ hasText: "Project support" });
+  await expect(
+    support.getByText("Not supported", { exact: true }),
+  ).toBeVisible();
+  await expect(support.getByText("legacy — unsupported")).toBeVisible();
+  await expect(
+    support.getByRole("link", { name: "Project statement" }),
+  ).toHaveAttribute("href", "https://doc.e.foundation/devices");
+});
+
 test("a reference-only pair is noindex and canonical to the device", async ({
   page,
 }) => {

@@ -51,12 +51,14 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
 // payload does not depend on it.
 export const shouldRevalidate = keepLoaderDataOnSearchChange;
 
-/** Every listed ROM belongs to a project that stopped shipping builds. */
-function allRomsDiscontinued(device: DeviceDetail): boolean {
-  return (
-    device.roms.length > 0 &&
-    device.roms.every((rom) => rom.status === "discontinued")
-  );
+/** Rows a project still lists as supported, excluding legacy/unsupported pairs. */
+function currentRoms(roms: DeviceDetail["roms"]): DeviceDetail["roms"] {
+  return roms.filter((rom) => rom.lifecycle?.status !== "unsupported");
+}
+
+/** Every current ROM belongs to a project that stopped shipping builds. */
+function allRomsDiscontinued(roms: DeviceDetail["roms"]): boolean {
+  return roms.length > 0 && roms.every((rom) => rom.status === "discontinued");
 }
 
 export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
@@ -65,19 +67,22 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
 
   const updatedAt = updatedAtFromMatches(matches);
   const name = brandedDeviceName(device);
-  const discontinued = allRomsDiscontinued(device);
-  const count = device.roms.length;
+  const current = currentRoms(device.roms);
+  const discontinued = allRomsDiscontinued(current);
+  const count = current.length;
   const description =
-    count === 0
+    device.roms.length === 0
       ? `The ${name} (${device.codename}). unrom tracks this device but holds no custom ROM build data for it yet.`
-      : discontinued
-        ? `Every custom ROM listed for the ${name} (${device.codename}) is marked discontinued upstream.`
-        : `The ${name} (${device.codename}) is supported by ${count} custom ${
-            count === 1 ? "ROM" : "ROMs"
-          }, including ${summarizeNames(
-            device.roms.map((rom) => rom.name),
-            3,
-          )}.`;
+      : count === 0
+        ? `The ${name} (${device.codename}) is listed only as legacy or unsupported by the recorded ROM projects.`
+        : discontinued
+          ? `Every custom ROM listed for the ${name} (${device.codename}) is marked discontinued upstream.`
+          : `The ${name} (${device.codename}) is supported by ${count} custom ${
+              count === 1 ? "ROM" : "ROMs"
+            }, including ${summarizeNames(
+              current.map((rom) => rom.name),
+              3,
+            )}.`;
 
   return [
     ...pageMeta({
@@ -123,16 +128,19 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
 export default function DeviceRoute() {
   const { device, bootloaderPolicy, recentCutoff } =
     useLoaderData<typeof loader>();
-  const discontinued = allRomsDiscontinued(device);
-  const count = device.roms.length;
+  const current = currentRoms(device.roms);
+  const discontinued = allRomsDiscontinued(current);
+  const count = current.length;
   const description =
-    count === 0
+    device.roms.length === 0
       ? "No custom ROM data yet."
-      : discontinued
-        ? count === 1
-          ? "The only custom ROM listed is marked discontinued upstream."
-          : `Supported by ${count} custom ROMs, all marked discontinued upstream.`
-        : `Supported by ${count} custom ${count === 1 ? "ROM" : "ROMs"}.`;
+      : count === 0
+        ? "Listed only as legacy or unsupported by the recorded ROM projects."
+        : discontinued
+          ? count === 1
+            ? "The only custom ROM listed is marked discontinued upstream."
+            : `Supported by ${count} custom ROMs, all marked discontinued upstream.`
+          : `Supported by ${count} custom ${count === 1 ? "ROM" : "ROMs"}.`;
 
   return (
     <div className="flex flex-col gap-8">
@@ -249,6 +257,9 @@ function SupportSummary({ roms }: { roms: DeviceDetail["roms"] }) {
   const verifiedBoot = roms.filter(
     (rom) => rom.verifiedBoot?.status === "supported",
   ).length;
+  const legacy = roms.filter(
+    (rom) => rom.lifecycle?.status === "unsupported",
+  ).length;
   return (
     <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-muted-foreground">
       <span>
@@ -271,6 +282,17 @@ function SupportSummary({ roms }: { roms: DeviceDetail["roms"] }) {
         </strong>{" "}
         verified boot
       </span>
+      {legacy > 0 && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>
+            <strong className="font-semibold text-foreground tabular-nums">
+              {legacy}
+            </strong>{" "}
+            legacy
+          </span>
+        </>
+      )}
     </p>
   );
 }

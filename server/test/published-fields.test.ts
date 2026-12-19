@@ -6,12 +6,13 @@ import { test } from "node:test";
 import { DATA_DIR } from "../src/paths.ts";
 import { EXPECTED_FIELDS, sources } from "../src/sources/registry.ts";
 
-type Fact = "buildDate" | "securityPatch" | "buildKind";
+type Fact = "buildDate" | "securityPatch" | "buildKind" | "lifecycle";
 
 const LABEL: Record<Fact, string> = {
   buildDate: "build date",
   securityPatch: "security patch level",
   buildKind: "official/unofficial statement",
+  lifecycle: "device lifecycle statement",
 };
 
 /** `buildKind` is a tri-state, so its presence is a known value, not truthiness. */
@@ -20,6 +21,7 @@ function hasFact(
     buildDate: string | null;
     securityPatch: string | null;
     buildKind: "official" | "unofficial" | "unknown";
+    lifecycle: object | null;
   },
   fact: Fact,
 ): boolean {

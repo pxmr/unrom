@@ -11,6 +11,7 @@ import type {
   BuildInfo,
   BuildKind,
   DeviceDetail,
+  LifecycleInfo,
   DeviceOption,
   DeviceVariant,
   LetterSummary,
@@ -109,6 +110,23 @@ const verifiedBootInfo = (edge: Edge): VerifiedBootInfo | null => {
     sourceUrl: verifiedBootSourceUrl,
     verifiedAt: verifiedBootVerifiedAt,
     scope,
+  };
+};
+
+/** The lifecycle statement stored with an edge, in its own words. */
+const lifecycleInfo = (edge: Edge): LifecycleInfo | null => {
+  const { lifecycleStatus, lifecycleSummary, lifecycleSourceUrl } = edge;
+  if (
+    lifecycleStatus === null ||
+    lifecycleSummary === null ||
+    lifecycleSourceUrl === null
+  ) {
+    return null;
+  }
+  return {
+    status: lifecycleStatus as LifecycleInfo["status"],
+    summary: lifecycleSummary,
+    sourceUrl: lifecycleSourceUrl,
   };
 };
 
@@ -277,6 +295,7 @@ export function createApi(dbPath: string) {
       inheritedFrom,
       build: buildInfo(edge),
       buildKind: asBuildKind(edge.buildKind),
+      lifecycle: lifecycleInfo(edge),
       relock: relockInfo(edge),
       verifiedBoot: verifiedBootInfo(edge),
       hardened:
@@ -419,6 +438,7 @@ export function createApi(dbPath: string) {
   function coveredDeviceKeys(): Set<string> {
     const direct = new Set<string>();
     for (const edge of db.select().from(romDevices).all()) {
+      if (edge.lifecycleStatus === "unsupported") continue;
       direct.add(deviceKey(edge.vendor, edge.codename));
     }
     const coverage = deviceCoverage();
@@ -544,6 +564,7 @@ export function createApi(dbPath: string) {
       const deviceEdges = edgesByDevice.get(key) ?? [];
       deviceEdges.push(edge);
       edgesByDevice.set(key, deviceEdges);
+      if (edge.lifecycleStatus === "unsupported") continue;
       let chips = chipsByDevice.get(key);
       if (!chips) {
         chips = [];
@@ -605,7 +626,9 @@ export function createApi(dbPath: string) {
     // Only the active property filters explain themselves; a plain list says
     // nothing about why a device is in it.
     const matchesFor = (key: string): DeviceMatch[] => {
-      const edges = edgesByDevice.get(key) ?? [];
+      const edges = (edgesByDevice.get(key) ?? []).filter(
+        (edge) => edge.lifecycleStatus !== "unsupported",
+      );
       const matches: DeviceMatch[] = [];
       const nameOf = (romId: string) => names.get(romId) ?? romId;
 
@@ -834,6 +857,11 @@ export function createApi(dbPath: string) {
     romCountByDevice: Map<string, number>,
     variantsByMain: Map<string, string[]>,
   ): RomDetail {
+    // A pair the project explicitly marks unsupported is still a published
+    // mapping, but it is not part of the ROM's current supported-device list.
+    const currentEdges = edges.filter(
+      (edge) => edge.lifecycleStatus !== "unsupported",
+    );
     const devices: RomDetail["devices"] = [];
     const seen = new Set<string>();
     const add = (vendor: string, codename: string) => {
@@ -850,7 +878,7 @@ export function createApi(dbPath: string) {
     };
 
     // A build covers its target and every variant that target covers.
-    for (const edge of edges) {
+    for (const edge of currentEdges) {
       add(edge.vendor, edge.codename);
       for (const variant of variantsByMain.get(
         deviceKey(edge.vendor, edge.codename),
@@ -867,7 +895,7 @@ export function createApi(dbPath: string) {
     // Only the device a build targets reports the build's own metadata; a
     // variant inherits the build (and its date) through coverage. Count the
     // devices, so the number lines up with `deviceCount`.
-    const dated = edges.filter((edge) => edge.buildDate !== null);
+    const dated = currentEdges.filter((edge) => edge.buildDate !== null);
     const newest = dated.reduce<string | null>(
       (best, edge) => (!best || edge.buildDate! > best ? edge.buildDate : best),
       null,
@@ -918,9 +946,11 @@ export function createApi(dbPath: string) {
 
     for (const edge of edges) {
       const key = deviceKey(edge.vendor, edge.codename);
-      const roms = romsByDevice.get(key);
-      if (roms) roms.add(edge.romId);
-      else romsByDevice.set(key, new Set([edge.romId]));
+      if (edge.lifecycleStatus !== "unsupported") {
+        const roms = romsByDevice.get(key);
+        if (roms) roms.add(edge.romId);
+        else romsByDevice.set(key, new Set([edge.romId]));
+      }
       const list = edgesByRom.get(edge.romId);
       if (list) list.push(edge);
       else edgesByRom.set(edge.romId, [edge]);
@@ -956,9 +986,14 @@ export function createApi(dbPath: string) {
     // covering target, not merely that it exists in the device catalogue.
     const supported = new Set(
       db
-        .select({ vendor: romDevices.vendor, codename: romDevices.codename })
+        .select({
+          vendor: romDevices.vendor,
+          codename: romDevices.codename,
+          lifecycleStatus: romDevices.lifecycleStatus,
+        })
         .from(romDevices)
         .all()
+        .filter((row) => row.lifecycleStatus !== "unsupported")
         .map((row) => deviceKey(row.vendor, row.codename)),
     );
     for (const [variant, mains] of deviceCoverage().mainsByVariant) {
@@ -1023,6 +1058,7 @@ export function createApi(dbPath: string) {
       else devicesByRom.set(romId, new Set([key]));
     };
     for (const edge of db.select().from(romDevices).all()) {
+      if (edge.lifecycleStatus === "unsupported") continue;
       const vendor = edge.vendor;
       const codename = edge.codename;
       add(edge.romId, deviceKey(vendor, codename));
@@ -1134,6 +1170,7 @@ export function createApi(dbPath: string) {
         name: devices.name,
         names: devices.names,
         codename: devices.codename,
+        lifecycleStatus: romDevices.lifecycleStatus,
       })
       .from(romDevices)
       .innerJoin(
@@ -1144,6 +1181,7 @@ export function createApi(dbPath: string) {
         ),
       )
       .all()) {
+      if (row.lifecycleStatus === "unsupported") continue;
       const current = haystackByRom.get(row.romId) ?? "";
       haystackByRom.set(
         row.romId,
@@ -1254,6 +1292,7 @@ export function createApi(dbPath: string) {
           reportedCodename: edge.reportedCodename,
           build: buildInfo(edge),
           buildKind: asBuildKind(edge.buildKind),
+          lifecycle: lifecycleInfo(edge),
           relock: relockInfo(edge),
           verifiedBoot: verifiedBootInfo(edge),
         };
@@ -1579,6 +1618,9 @@ export function createApi(dbPath: string) {
       db
         .select({ count: sql<number>`count(distinct ${romDevices.romId})` })
         .from(romDevices)
+        .where(
+          sql`coalesce(${romDevices.lifecycleStatus}, '') != 'unsupported'`,
+        )
         .get()?.count ?? 0,
     );
     // Only covered devices can lead the list, so load that slice instead of
@@ -1677,6 +1719,7 @@ export function createApi(dbPath: string) {
           romStatus: rom.status as RomStatus,
           build: buildInfo(edge),
           buildKind: asBuildKind(edge.buildKind),
+          lifecycle: lifecycleInfo(edge),
           relock,
           verifiedBoot: verifiedBootInfo(edge),
           inheritedFrom: from,

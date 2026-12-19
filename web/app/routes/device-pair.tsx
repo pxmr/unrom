@@ -47,7 +47,11 @@ function installLink(rom: RomSupport): { url: string; label: string } | null {
 }
 
 function pairFacts(rom: RomSupport, deviceName: string): string {
+  if (rom.lifecycle?.status === "unsupported") {
+    return `${rom.name} lists ${deviceName} as ${rom.lifecycle.summary}. Source linked.`;
+  }
   const facts: string[] = [];
+  if (rom.lifecycle) facts.push(rom.lifecycle.summary);
   if (rom.build?.date) facts.push(`newest build ${formatDate(rom.build.date)}`);
   if (rom.build?.securityPatch) {
     facts.push(`security patch ${formatMonth(rom.build.securityPatch)}`);
@@ -122,9 +126,11 @@ export default function DevicePairRoute() {
           ) : undefined
         }
         description={
-          isIndexablePair(rom)
-            ? `${rom.name} publishes a build for ${name} (${device.codename}).`
-            : `${rom.name} is listed as supporting ${name} (${device.codename}), but no build date or support statement is published.`
+          rom.lifecycle?.status === "unsupported"
+            ? `${rom.name} lists ${name} (${device.codename}) as ${rom.lifecycle.summary}.`
+            : isIndexablePair(rom)
+              ? `${rom.name} publishes a build for ${name} (${device.codename}).`
+              : `${rom.name} is listed as supporting ${name} (${device.codename}), but no build date or support statement is published.`
         }
       />
 
@@ -143,6 +149,34 @@ export default function DevicePairRoute() {
             </div>
           ) : (
             <p>No build date published for this pairing.</p>
+          )}
+        </Fact>
+
+        <Fact title="Project support">
+          {rom.lifecycle ? (
+            <div className="flex flex-col gap-2">
+              <p className="font-medium text-foreground">
+                {rom.lifecycle.status === "supported"
+                  ? "Supported"
+                  : rom.lifecycle.status === "unsupported"
+                    ? "Not supported"
+                    : "Unknown"}
+              </p>
+              <blockquote className="border-l-2 border-border pl-3">
+                {rom.lifecycle.summary}
+              </blockquote>
+              <a
+                href={rom.lifecycle.sourceUrl}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex w-fit items-center gap-1 underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                Project statement
+                <ExternalLink className="size-3" aria-hidden="true" />
+              </a>
+            </div>
+          ) : (
+            <p>No project lifecycle statement covers this pairing.</p>
           )}
         </Fact>
 

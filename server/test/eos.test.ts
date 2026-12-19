@@ -49,6 +49,28 @@ test("/e/OS parses the official devices table", () => {
   assert.equal(records[2]?.referenceKind, "derived");
 });
 
+test("/e/OS keeps the live roster's legacy lifecycle note", () => {
+  const records = parseEosHtml(`
+<tr data-device-type=phone>
+  <td class=brand data-label=Brand>10.or</td>
+  <td class=has-tooltip data-label=Name><a href=G/>G</a><div class=name-meta><span class=chip>G</span>
+  <span class="chip chip--note"><a href=https://doc.e.foundation/what-s-e#what--does-a-discontinued-or-legacy-device-mean>legacy — unsupported</a></span></div></td>
+</tr>
+<tr data-device-type=phone>
+  <td class=brand data-label=Brand>Google</td>
+  <td data-label=Name><a href=cheetah/>Pixel 7 Pro</a><span class=chip>cheetah</span></td>
+</tr>
+`);
+
+  assert.deepEqual(records[0]?.lifecycle, {
+    status: "unsupported",
+    summary: "legacy — unsupported",
+    sourceUrl: "https://doc.e.foundation/devices",
+  });
+  // Silence is not a support claim.
+  assert.equal(records[1]?.lifecycle, null);
+});
+
 test("/e/OS attaches each device page's relock statement", () => {
   const page = `
 <tr data-device-type=phone>
@@ -90,4 +112,5 @@ test("/e/OS attaches each device page's relock statement", () => {
     line("cheetah")?.relock?.sourceUrl,
     "https://doc.e.foundation/devices/cheetah",
   );
+  assert.equal(line("cheetah")?.lifecycle, null);
 });
