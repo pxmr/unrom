@@ -10,6 +10,12 @@ export const DEVICE_NAMES: Record<string, string[]> = {
 
   "advan\u00006781": ["ADVAN X1"],
 
+  "amazon\0onix": ["Fire HD 8 (2020)", "Fire HD 8 Plus (2020)"],
+  "amazon\0raspite": [
+    "Fire HD 8 (2022)",
+    "Fire HD 8 Plus (2022)",
+    "Fire HD 8 (2024)",
+  ],
   "amazon\0sunstone": ["Fire Max 11"],
 
   "ark\0peach": ["ARK Benefit A3"],
@@ -1059,6 +1065,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "yu\0lettuce": ["YU Yuphoria"],
   "yu\0tomato": ["YU Yureka"],
 
+  "zinwa\0P26": ["Zinwa P26"],
   "zinwa\0Q25": ["Zinwa Q25 Pro"],
 
   "zte\0ailsa_ii": ["ZTE Axon 7"],
