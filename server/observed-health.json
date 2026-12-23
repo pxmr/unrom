@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T14:39:34.164Z",
+  "generatedAt": "2026-12-23T17:00:44.930Z",
   "entries": [
     {
       "url": "https://cipheros.org.in/devices/beryllium",
@@ -729,6 +729,15 @@
       "checkedAt": "2026-12-19T11:21:15.232Z",
       "attempts": 1,
       "nextCheckAt": "2026-12-26T11:21:15.232Z"
+    },
+    {
+      "url": "https://crdroid.net/cupid/13",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-23T17:00:44.930Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-30T17:00:44.930Z"
     },
     {
       "url": "https://crdroid.net/cypfq/10",
@@ -2000,13 +2009,13 @@
       "nextCheckAt": "2026-12-26T11:21:15.232Z"
     },
     {
-      "url": "https://crdroid.net/payton/7",
+      "url": "https://crdroid.net/payton/13",
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-23T17:00:44.930Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2026-12-30T17:00:44.930Z"
     },
     {
       "url": "https://crdroid.net/pdx237/13",
@@ -2603,13 +2612,13 @@
       "nextCheckAt": "2026-12-26T11:21:15.232Z"
     },
     {
-      "url": "https://crdroid.net/surya/12",
+      "url": "https://crdroid.net/surya/13",
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-23T17:00:44.930Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2026-12-30T17:00:44.930Z"
     },
     {
       "url": "https://crdroid.net/sweet_k6a/10",
@@ -5618,6 +5627,15 @@
       "nextCheckAt": "2026-12-20T11:21:15.232Z"
     },
     {
+      "url": "https://forum.xda-developers.com/t/paranoid-android-topaz-beta-1-google-pixel-6-pro.4506077/",
+      "state": "blocked",
+      "httpStatus": 403,
+      "error": null,
+      "checkedAt": "2026-12-23T17:00:44.930Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-24T17:00:44.930Z"
+    },
+    {
       "url": "https://forum.xda-developers.com/t/pixysos-v4-0-5-official-r-android-11-0-for-zuk-z2-plus.4167355/",
       "state": "blocked",
       "httpStatus": 403,
@@ -5625,6 +5643,15 @@
       "checkedAt": "2026-12-19T11:21:15.232Z",
       "attempts": 1,
       "nextCheckAt": "2026-12-20T11:21:15.232Z"
+    },
+    {
+      "url": "https://forum.xda-developers.com/t/rom-12-0-0_r18-aospextended-rom-v9-0-rmx1851-official.4399405/",
+      "state": "blocked",
+      "httpStatus": 403,
+      "error": null,
+      "checkedAt": "2026-12-23T17:00:44.930Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-24T17:00:44.930Z"
     },
     {
       "url": "https://forum.xda-developers.com/t/rom-12-1-unofficial-pixysos-v5-1-3-vayu-bhima.4465071",
@@ -5652,6 +5679,15 @@
       "checkedAt": "2026-12-19T11:21:15.232Z",
       "attempts": 1,
       "nextCheckAt": "2026-12-20T11:21:15.232Z"
+    },
+    {
+      "url": "https://forum.xda-developers.com/t/rom-rom-11-0-official-pixysos-phoenix-poco-x2-redmi-k30.4110111/",
+      "state": "blocked",
+      "httpStatus": 403,
+      "error": null,
+      "checkedAt": "2026-12-23T17:00:44.930Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-24T17:00:44.930Z"
     },
     {
       "url": "https://get.carbonrom.org/device-angler.html",
@@ -7841,6 +7877,15 @@
       "nextCheckAt": "2026-12-26T11:21:15.232Z"
     },
     {
+      "url": "https://xdaforums.com/f/oneplus-nord-2-5g.12375/",
+      "state": "blocked",
+      "httpStatus": 403,
+      "error": null,
+      "checkedAt": "2026-12-23T17:00:44.930Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-24T17:00:44.930Z"
+    },
+    {
       "url": "https://xdaforums.com/t/paranoid-android-uvite-realme-gt-2.4616375/",
       "state": "blocked",
       "httpStatus": 403,
@@ -7848,6 +7893,15 @@
       "checkedAt": "2026-12-21T14:39:34.164Z",
       "attempts": 1,
       "nextCheckAt": "2026-12-22T14:39:34.164Z"
+    },
+    {
+      "url": "https://xdaforums.com/t/paranoid-android-uvite-xiaomi-13-pro.4648715/",
+      "state": "blocked",
+      "httpStatus": 403,
+      "error": null,
+      "checkedAt": "2026-12-23T17:00:44.930Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-24T17:00:44.930Z"
     },
     {
       "url": "https://xdaforums.com/t/paranoid-android-uvite-xiaomi-13.4630549/",
@@ -7886,6 +7940,15 @@
       "nextCheckAt": "2026-12-20T11:21:15.232Z"
     },
     {
+      "url": "https://xdaforums.com/t/rom-official-4-19-kernel-paranoid-android-uvite-redmi-7a-8-8a-8a-dual-mi439_419.4656885/",
+      "state": "blocked",
+      "httpStatus": 403,
+      "error": null,
+      "checkedAt": "2026-12-23T17:00:44.930Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-24T17:00:44.930Z"
+    },
+    {
       "url": "https://xdaforums.com/t/rom-stone-official-evolution-xyz-9-3-08-21-2024.4688036/",
       "state": "blocked",
       "httpStatus": 403,
@@ -7901,16 +7964,16 @@
       "state": "blocked",
       "httpStatus": 403,
       "error": null,
-      "checkedAt": "2026-12-21T14:39:34.164Z",
-      "nextCheckAt": "2026-12-22T14:39:34.164Z"
+      "checkedAt": "2026-12-23T17:00:44.930Z",
+      "nextCheckAt": "2026-12-24T17:00:44.930Z"
     },
     {
       "host": "xdaforums.com",
       "state": "blocked",
       "httpStatus": 403,
       "error": null,
-      "checkedAt": "2026-12-21T14:39:34.164Z",
-      "nextCheckAt": "2026-12-22T14:39:34.164Z"
+      "checkedAt": "2026-12-23T17:00:44.930Z",
+      "nextCheckAt": "2026-12-24T17:00:44.930Z"
     }
   ]
 }

@@ -3036,6 +3036,23 @@
             author     : ShorterKing
             source     : 'git clone https://github.com/ShorterKing/ShorterKing-Nethunter-Kernel-Realme-RMX2020-27'
             features   : [HID-4, Injection, Internal_BT, BT_RFCOMM, RTL88XXAU, RTL88X2BU, RTL8188EU, ATH9K_HTC, CAN, RTL-SDR, WireGuard]
+- rmx2040:
+    model  : Realme Narzo 10 / 6i
+    kernels:
+      - id          : rmx2040
+        description : Realme UI 2.0 (Android 11)
+        kernelstring: NetHunter Kernel for Realme Narzo 10 / 6i
+        arch        : arm64
+        block       : /dev/block/by-name/boot
+        slot_device : 0
+        devicenames : RMX2040
+        versions    :
+          - android    : eleven
+            linux      : 4.14
+            description: Android 11 (RUI 2.0)
+            author     : shouryamusic51-gif
+            source     : 'git clone https://github.com/shouryamusic51-gif/android_kernel_realme_rmx2040_nethunter'
+            features   : [BT_RFCOMM, HID-4, Injection, ATH9K_HTC, Internal_BT, RTL88XXAU, RT2800USB, RTL8XXXU, MT7601U, RTL8187, CAN]
 - rmx2180:
     model  : Realme C15 Mediatek
     images :
