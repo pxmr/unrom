@@ -120,7 +120,7 @@ const VENDOR_BY_BRAND: Record<string, string> = {
   // Play catalogue brands beyond the original set. Only brands whose product
   // identity is clear are mapped; unknown retail/carrier names stay excluded
   // rather than becoming guessed vendors.
-  "tct (alcatel)": "alcatel",
+  "tct (alcatel)": "tcl",
   "sony ericsson": "sony",
   "sky devices": "skydevices",
   "cherry mobile": "cherrymobile",
@@ -132,7 +132,7 @@ const VENDOR_BY_BRAND: Record<string, string> = {
   "x-tigi": "xtigi",
   acer: "acer",
   advance: "advance",
-  alcatel: "alcatel",
+  alcatel: "tcl",
   aiwa: "aiwa",
   alldocube: "alldocube",
   allview: "allview",
@@ -581,7 +581,6 @@ const VENDOR_NAMES: Record<string, string> = {
   zte: "ZTE",
 
   // Display names for Play catalogue brands whose title-case fallback differs.
-  alcatel: "Alcatel",
   allview: "AllView",
   benq: "BenQ",
   blu: "BLU",

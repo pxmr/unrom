@@ -131,6 +131,25 @@ test("accuracy audit rejects a claim that is not backed by the source record", (
   );
 });
 
+test("accuracy audit accepts a curated fallback for a dead citation", () => {
+  const input = baseInput();
+  input.normalized[0]!.referenceUrl =
+    "https://sourceforge.net/projects/derpfest/files/olivewood/";
+  input.snapshotRecords = input.normalized;
+  input.dataset.mappings[0]!.referenceUrl =
+    "https://derpfest.org/devices-index.json";
+
+  const report = auditAccuracy(input);
+  assert.equal(
+    report.checks.find((check) => check.name === "mapping-provenance")?.passed,
+    true,
+  );
+  assert.equal(
+    report.checks.find((check) => check.name === "reference-integrity")?.passed,
+    true,
+  );
+});
+
 test("accuracy audit rejects a relock date that differs from its source read", () => {
   const input = baseInput();
   input.normalized[0]!.relock = {

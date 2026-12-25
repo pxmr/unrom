@@ -56,7 +56,7 @@ test("name quality gate", () => {
 
 test("the brand map recognises Play catalogue manufacturers and aliases", () => {
   assert.equal(vendorForBrand("Vivo"), "vivo");
-  assert.equal(vendorForBrand("TCT (Alcatel)"), "alcatel");
+  assert.equal(vendorForBrand("TCT (Alcatel)"), "tcl");
   assert.equal(vendorForBrand("Sony Ericsson"), "sony");
   assert.equal(vendorForBrand("BQru"), "bq");
   assert.equal(vendorForBrand("Advan digital"), "advan");

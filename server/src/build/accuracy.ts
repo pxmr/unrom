@@ -20,6 +20,7 @@ import {
 } from "../data/identity.ts";
 import { curatedEntriesForCodename } from "../data/registry.ts";
 import { RELOCK_RULES } from "../data/relock.ts";
+import { referenceFallbackFor } from "../data/reference-fallbacks.ts";
 import { VERIFIED_BOOT_RULES } from "../data/verified-boot.ts";
 import type { SourceHealthEntry } from "../ingest/health.ts";
 import type { NormalizedRomDevice } from "../normalized.ts";
@@ -119,6 +120,9 @@ export interface AccuracyReport {
       catalogBacked: number;
       vendors: number;
       nameCollisionDevices: number;
+      duplicateLikePairs: number;
+      genericTvDuplicatePairs: number;
+      otherDuplicateLikePairs: number;
     };
     nameGaps: number;
   };
@@ -817,7 +821,13 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
       }
       if (
         mapping.referenceUrl !== null &&
-        !records.some((record) => record.referenceUrl === mapping.referenceUrl)
+        !records.some(
+          (record) =>
+            record.referenceUrl === mapping.referenceUrl ||
+            (record.referenceUrl !== null &&
+              referenceFallbackFor(record.referenceUrl) ===
+                mapping.referenceUrl),
+        )
       ) {
         issues.push(`${where}: reference URL is not in any source record`);
       }
@@ -1093,6 +1103,40 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
     .filter((count) => count > 1)
     .reduce((sum, count) => sum + count, 0);
 
+  // Cross-vendor rows that share a codename and a model name are reported,
+  // not merged: generic TV retail brands are distinct products by policy,
+  // while a non-generic collision deserves review.
+  const genericTvName =
+    /\b(?:smart|android|uhd|4k|2k|tv|television)\b|smart\s*tv/i;
+  const devicesByCodename = new Map<string, BrowseDevice[]>();
+  for (const device of dataset.devices) {
+    const key = device.codename.toLowerCase();
+    const list = devicesByCodename.get(key) ?? [];
+    list.push(device);
+    devicesByCodename.set(key, list);
+  }
+  let duplicateLikePairs = 0;
+  let genericTvDuplicatePairs = 0;
+  for (const devices of devicesByCodename.values()) {
+    if (devices.length < 2) continue;
+    for (let i = 0; i < devices.length; i++) {
+      for (let j = i + 1; j < devices.length; j++) {
+        const left = devices[i]!;
+        const right = devices[j]!;
+        if (left.vendor === right.vendor) continue;
+        const a = comparableName(left.name);
+        const b = comparableName(right.name);
+        if (!a || !b) continue;
+        if (!(a === b || a.includes(b) || b.includes(a))) continue;
+        duplicateLikePairs++;
+        if (genericTvName.test(`${left.name ?? ""} ${right.name ?? ""}`)) {
+          genericTvDuplicatePairs++;
+        }
+      }
+    }
+  }
+  const otherDuplicateLikePairs = duplicateLikePairs - genericTvDuplicatePairs;
+
   const mappingsMissingReference = dataset.mappings.filter(
     (mapping) => mapping.referenceUrl === null,
   ).length;
@@ -1118,6 +1162,11 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
   if (observedUnprobed > 0) {
     warnings.push(
       `${observedUnprobed} published observed citation(s) are awaiting a ledger check`,
+    );
+  }
+  if (otherDuplicateLikePairs > 0) {
+    warnings.push(
+      `${otherDuplicateLikePairs} non-generic cross-vendor duplicate-like pair(s) need review (plus ${genericTvDuplicatePairs} generic TV pairs kept as distinct retail brands)`,
     );
   }
 
@@ -1160,6 +1209,9 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
           ).length,
         vendors: new Set(dataset.devices.map((device) => device.vendor)).size,
         nameCollisionDevices,
+        duplicateLikePairs,
+        genericTvDuplicatePairs,
+        otherDuplicateLikePairs,
       },
       nameGaps,
     },

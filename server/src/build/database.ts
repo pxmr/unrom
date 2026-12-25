@@ -31,6 +31,7 @@ import {
   isBlockedHost,
   type BlockedHost,
 } from "../data/reference-blocklist.ts";
+import { referenceFallbackFor } from "../data/reference-fallbacks.ts";
 import { RELOCK_RULES, relockFor } from "../data/relock.ts";
 import { VERIFIED_BOOT_RULES, verifiedBootFor } from "../data/verified-boot.ts";
 import { ROM_SOURCE_URLS } from "../data/rom-sources.ts";
@@ -702,14 +703,23 @@ export function buildDatabase(
     names: readonly string[],
   ): boolean => {
     const wanted = new Set(names.map(baseName).filter(Boolean));
-    if (wanted.size === 0) return false;
+    const wantedComparable = new Set(names.map(comparableName).filter(Boolean));
+    if (wanted.size === 0 && wantedComparable.size === 0) return false;
     for (const key of keysByCodename.get(codename.toLowerCase()) ?? []) {
       const existing = deviceMap.get(key);
       if (!existing || existing.vendor === vendor) continue;
       const curated = deviceNames(existing.vendor, existing.codename) !== null;
       if (!curated && !keysWithEdges.has(key)) continue;
       const existingNames = existing.names ?? [];
-      if (existingNames.some((name) => wanted.has(baseName(name)))) return true;
+      if (
+        existingNames.some(
+          (name) =>
+            wanted.has(baseName(name)) ||
+            wantedComparable.has(comparableName(name)),
+        )
+      ) {
+        return true;
+      }
     }
     return false;
   };
@@ -985,7 +995,11 @@ export function buildDatabase(
         (record.referenceKind === "derived" &&
           isBlockedHost(hostOf(record.referenceUrl), blockedHosts))),
     );
-    const referenceUrl = citationDropped ? null : record.referenceUrl;
+    const referenceUrl = citationDropped
+      ? record.referenceUrl
+        ? referenceFallbackFor(record.referenceUrl)
+        : null
+      : record.referenceUrl;
     if (
       !citationDropped ||
       record.buildDate !== null ||
