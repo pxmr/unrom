@@ -104,6 +104,13 @@ and region, carrier or model variant can change it.
       were reviewed and accepted in the duplicate policy. The remaining
       unknown-brand tail is 1,495 mostly single-device groups.
 
+- [x] Finish the Play catalogue brand map. Mapped the final 1,445 single-group
+      brand strings (including Hoozo and Winnovo spelling fixes), covering
+      1,494 more groups: 1,428 new vendors plus 13 aliases to existing vendors.
+      This added 546 catalogue devices. Thirteen cross-vendor near-collisions
+      were reviewed and accepted in the duplicate policy. Only the generic
+      `Nobrand` row remains deliberately excluded as an unknown brand.
+
 - [x] Record verified-boot support per device–ROM pair, with a source. The
       statement is curated per project in `server/src/data/verified-boot.ts`,
       like relock: it applies to every pair of the project, and a device rule

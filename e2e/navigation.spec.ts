@@ -340,8 +340,10 @@ test("a brand page lists its devices", async ({ page }) => {
 
 test("the brands index opens a brand page", async ({ page }) => {
   await page.goto("/brands");
+  await page.getByLabel("Filter brands").fill("Xiaomi");
+  await expect(page.getByRole("status")).toHaveText(/1 of [\d,]+ brands/);
 
-  await page.getByRole("link").filter({ hasText: "Xiaomi" }).first().click();
+  await page.getByRole("link", { name: /Xiaomi/ }).click();
   await expect(page).toHaveURL(/\/devices\/xiaomi$/);
   await expect(
     page.getByRole("heading", { name: "Xiaomi", level: 1, exact: true }),
