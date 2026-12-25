@@ -34,6 +34,17 @@ code (`server/src/ingest/sources.ts` for fetchers,
       policy page. Next: add another per-device project source where one states
       the fact.
 
+- [ ] Survey vendor-level bootloader-unlock policies for additional vendors.
+      Candidates include Oppo, Vivo, Realme, Tecno/Infinix, ZTE, Nokia, LG and
+      Huawei. Add a policy only where the vendor publishes explicit unlock
+      terms, with status, scope and official source URL; leave vendors without
+      a usable page uncovered.
+
+- [ ] Find additional project sources for per-device bootloader-unlock
+      statements. Only LineageOS wiki currently publishes explicit per-device
+      fields; survey other project documentation for explicit source-backed
+      statements and keep missing devices null.
+
 Vendor support (2026-12-25): `DeviceDetail.vendorSupport` carries the vendor's
 stated support end, matched from the committed `server/vendor-support.json`
 (fetched from endoflife.date) to a device name. Only entries whose citation is
