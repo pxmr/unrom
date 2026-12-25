@@ -1,5 +1,11 @@
 import type { VerifiedBootInfo } from "@unrom/contract";
 
+import {
+  AXP_OS_DEVICE_FACTS,
+  AXP_OS_VERIFIED_AT,
+  axpOsSourceUrl,
+} from "./axp-os.ts";
+
 export interface VerifiedBootRule {
   romId: string;
   scope: VerifiedBootInfo["scope"];
@@ -29,6 +35,16 @@ export const VERIFIED_BOOT_RULES: VerifiedBootRule[] = [
     sourceUrl: "https://grapheneos.org/features",
     verifiedAt: "2026-12-02",
   },
+  ...AXP_OS_DEVICE_FACTS.map((fact): VerifiedBootRule => ({
+    romId: "axp-os",
+    scope: "device",
+    vendor: fact.vendor,
+    codename: fact.codename,
+    status: fact.verifiedBoot.status,
+    summary: `AXP.OS device page lists VerifiedBoot as "${fact.verifiedBoot.value}".`,
+    sourceUrl: axpOsSourceUrl(fact.path),
+    verifiedAt: AXP_OS_VERIFIED_AT,
+  })),
 ];
 
 /**

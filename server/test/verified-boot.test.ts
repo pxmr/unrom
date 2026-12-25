@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   resolveVerifiedBoot,
+  verifiedBootFor,
   type VerifiedBootRule,
 } from "../src/data/verified-boot.ts";
 
@@ -54,4 +55,17 @@ test("a project with no statement stays unknown", () => {
     resolveVerifiedBoot(RULES, "lineageos", "google", "cheetah"),
     null,
   );
+});
+
+test("AXP.OS device pages provide per-device verified-boot statements", () => {
+  const supported = verifiedBootFor("axp-os", "google", "bluejay");
+  assert.equal(supported?.status, "supported");
+  assert.equal(supported?.scope, "device");
+  assert.match(supported?.summary ?? "", /VerifiedBoot as "v2.0"/);
+
+  const unsupported = verifiedBootFor("axp-os", "oneplus", "cheeseburger");
+  assert.equal(unsupported?.status, "unsupported");
+  assert.match(unsupported?.summary ?? "", /dropped in A11/);
+
+  assert.equal(verifiedBootFor("axp-os", "google", "tokay"), null);
 });

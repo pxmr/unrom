@@ -67,8 +67,11 @@ test("the support filters narrow the device's ROM list", async ({ page }) => {
   const hardenedCount = await hardened.count();
   expect(hardenedCount).toBeGreaterThan(0);
   expect(hardenedCount).toBeLessThan(total);
-  await expect(hardened.first()).toContainText("GrapheneOS");
-  await expect(hardened.first()).toContainText("hardened");
+  for (let i = 0; i < hardenedCount; i++) {
+    await expect(hardened.nth(i)).toContainText("hardened");
+  }
+  await expect(hardened.filter({ hasText: "GrapheneOS" })).toHaveCount(1);
+  await expect(hardened.filter({ hasText: "AXP.OS" })).toHaveCount(1);
 
   await page.getByRole("button", { name: "Relocking", exact: true }).click();
   const relock = page.locator("tbody tr");

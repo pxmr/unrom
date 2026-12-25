@@ -75,11 +75,19 @@ and region, carrier or model variant can change it.
 
 Verified boot (2026-12-02): `RomSupport.verifiedBoot` carries the project's
 statement and its source. It is a project-level fact applied to each pair, not a
-per-device verification: GrapheneOS documents verified boot with rollback
-protection for firmware and the OS, and no other source in the pipeline states
-it. Null means no statement covers the pair, not that verified boot is absent.
-The 19 GrapheneOS pairs carry it today, so it is recorded but not yet a ranking
-differentiator.
+verification by unrom: GrapheneOS documents verified boot with rollback
+protection for firmware and the OS. Null means no statement covers the pair, not
+that verified boot is absent. Its 19 pairs carry the project-wide statement; the
+AXP.OS device pages add per-device statements below.
+
+Relock and hardening (2026-12-25): AXP.OS publishes per-device `relockable_*` and
+`verifiedboot_*` fields for its Pro and Slim flavors on each
+`content/devices/<Brand>/<codename>.md` page. Those statements now cover its 24
+mapped devices (13 relock supported / 11 unsupported; 17 VerifiedBoot v2.0
+supported / 7 unsupported), and the project's feature table documents ASB
+patches, hardened malloc, a hardened kernel and WebView, so AXP.OS joins
+GrapheneOS in `HARDENED_ROMS`. Null still means no project statement covers the
+pair, not that the capability is absent.
 
 Build kind (2026-11-30): a pair carries the source's own official/unofficial
 statement, and the device, compatibility and pair surfaces label an unofficial

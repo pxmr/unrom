@@ -762,6 +762,36 @@ export async function verifyLiveSamples(
       const statement = claim.verifiedBoot as
         { status?: string; sourceUrl?: string } | null | undefined;
       if (!statement?.sourceUrl) return null;
+      if (romId === "axp-os") {
+        const raw = githubBlobToRaw(statement.sourceUrl);
+        if (!raw) {
+          return {
+            ...base,
+            status: "mismatch",
+            detail: "AXP.OS source is not a GitHub blob URL",
+          };
+        }
+        const text = await page(raw);
+        const values = [
+          ...text.matchAll(/^verifiedboot_(?:pro|slim):\s*(.+?)\s*$/gm),
+        ]
+          .map((match) => match[1]!.trim().replace(/^["']|["']$/g, ""))
+          .filter(Boolean);
+        const liveSupported = values.some((value) => /^v\d/i.test(value));
+        const claimedSupported = statement.status === "supported";
+        if (liveSupported === claimedSupported) {
+          return {
+            ...base,
+            status: "match",
+            detail: "live AXP.OS device page agrees on verified boot",
+          };
+        }
+        return {
+          ...base,
+          status: "mismatch",
+          detail: `AXP.OS device page: claimed ${JSON.stringify(statement.status)}, live values ${JSON.stringify(values)}`,
+        };
+      }
       const text = stripHtml(await page(statement.sourceUrl));
       if (statement.status === "supported" && /verified boot/i.test(text)) {
         return {
@@ -805,6 +835,36 @@ export async function verifyLiveSamples(
       const statement = claim.relock as
         { status?: string; sourceUrl?: string } | null | undefined;
       if (!statement?.sourceUrl) return null;
+      if (romId === "axp-os") {
+        const raw = githubBlobToRaw(statement.sourceUrl);
+        if (!raw) {
+          return {
+            ...base,
+            status: "mismatch",
+            detail: "AXP.OS source is not a GitHub blob URL",
+          };
+        }
+        const text = await page(raw);
+        const values = [
+          ...text.matchAll(
+            /^relockable_(?:pro|slim):\s*["']?(yes|no)["']?\s*$/gm,
+          ),
+        ].map((match) => match[1]!.toLowerCase());
+        const liveSupported = values.includes("yes");
+        const claimedSupported = statement.status === "supported";
+        if (liveSupported === claimedSupported) {
+          return {
+            ...base,
+            status: "match",
+            detail: "live AXP.OS device page agrees on relocking",
+          };
+        }
+        return {
+          ...base,
+          status: "mismatch",
+          detail: `AXP.OS device page: claimed ${JSON.stringify(statement.status)}, live values ${JSON.stringify(values)}`,
+        };
+      }
       if (romId === "eos") {
         const text = stripHtml(await page(statement.sourceUrl));
         const phrase =

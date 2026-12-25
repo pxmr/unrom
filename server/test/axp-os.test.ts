@@ -48,3 +48,37 @@ test("AXP.OS ignores index pages, variant builds and guides", () => {
   assert.equal(codenames.has("fp_FP3_slim"), false);
   assert.equal(codenames.has("install_g4"), false);
 });
+
+test("AXP.OS reads per-device relock fields from the markdown snapshot", () => {
+  const doc = (codename: string, pro: string, slim: string) =>
+    `---\ncodename: ${codename}\nrelockable_pro: "${pro}"\nrelockable_slim: "${slim}"\n---\n`;
+  const records = parseAxpOs(
+    JSON.stringify({
+      files: [
+        {
+          path: "content/devices/Google/bluejay.md",
+          text: doc("bluejay", "", "yes"),
+        },
+        {
+          path: "content/devices/LG/h815.md",
+          text: doc("h815", "no", ""),
+        },
+      ],
+    }),
+  );
+
+  assert.equal(records[0]?.relock?.status, "supported");
+  assert.equal(
+    records[0]?.relock?.summary,
+    'AXP.OS device page lists relockable as "yes".',
+  );
+  assert.equal(
+    records[0]?.relock?.sourceUrl,
+    "https://github.com/AXP-OS/axpos-org/blob/hugo/content/devices/Google/bluejay.md",
+  );
+  assert.equal(records[1]?.relock?.status, "unsupported");
+  assert.equal(
+    records[1]?.relock?.summary,
+    'AXP.OS device page lists relockable as "no".',
+  );
+});

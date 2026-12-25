@@ -18,10 +18,10 @@ the property is absent: see the neutrality rule in
 | Device–ROM mappings                                      | 3,689  |
 | Mappings with a build date                               | 2,052  |
 | Mappings with an Android version                         | 1,244  |
-| Mappings documenting relock supported                    | 91     |
-| Mappings documenting relock unsupported                  | 306    |
-| Mappings with a verified-boot statement                  | 19     |
-| Mappings with evidence (a date, relock or verified boot) | 2,339  |
+| Mappings documenting relock supported                    | 104    |
+| Mappings documenting relock unsupported                  | 317    |
+| Mappings with a verified-boot statement                  | 43     |
+| Mappings with evidence (a date, relock or verified boot) | 2,363  |
 | Mappings whose source states official or unofficial      | 154    |
 | Mappings the source marks legacy/unsupported             | 36     |
 
