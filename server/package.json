@@ -27,7 +27,8 @@
     "catalog:report": "node --disable-warning=ExperimentalWarning src/build/catalog-report.ts",
     "coverage:report": "node --disable-warning=ExperimentalWarning src/build/coverage-report.ts",
     "check:coverage": "node --disable-warning=ExperimentalWarning src/build/check-coverage.ts",
-    "accuracy:audit": "node --disable-warning=ExperimentalWarning src/build/accuracy-audit.ts"
+    "accuracy:audit": "node --disable-warning=ExperimentalWarning src/build/accuracy-audit.ts",
+    "accuracy:verify": "node --disable-warning=ExperimentalWarning src/build/accuracy-audit.ts --live"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.1",

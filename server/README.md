@@ -41,6 +41,7 @@ npm run check:references             # record dead derived references
 npm run check:observed               # probe due observed URLs from the ledger
 npm run check:sources                # fail on a source that stopped refreshing
 npm run accuracy:audit               # provenance checks + review sample manifest
+npm run accuracy:verify              # also verify samples against live APIs
 npm run test                         # source coverage + dataset invariants
 ```
 
@@ -80,7 +81,10 @@ relock `verifiedAt` must match the source read date. It writes
 sample manifest across every field and source class for human review. Strict
 contradictions fail the run; known gaps (name gaps, unprobed citations, one
 uncited mapping) are reported as warnings. `ACCURACY_SAMPLE` sets samples per
-stratum (default 8).
+stratum (default 8). `accuracy:verify` (or `ACCURACY_LIVE=1`) additionally
+re-fetches the live endpoints behind supported samples (LineageOS, Lunaris,
+BaikalOS, Halogen OS) and fails on a value mismatch; it is not part of CI or the
+offline refresh because it depends on upstream availability.
 
 `check:sources` reads `server/source-health.json` and fails when a source's last
 attempt failed, when it has never returned data, or when its last success is

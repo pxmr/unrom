@@ -244,6 +244,7 @@ const configs: DeviceSource[] = [
     buildDate: ["timestamp"],
     securityPatch: ["os_patch_level"],
     androidSdkLevel: ["os_sdk_level"],
+    androidVersion: ["androidVersion"],
   },
   {
     id: "derpfest",

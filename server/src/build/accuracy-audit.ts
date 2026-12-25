@@ -34,6 +34,7 @@ import {
 import { selectCatalog } from "../sources/catalog.ts";
 import { parseAllSources } from "../validate.ts";
 import { auditAccuracy } from "./accuracy.ts";
+import { verifyLiveSamples } from "./accuracy-live.ts";
 
 interface DatasetFile {
   meta: Meta;
@@ -115,9 +116,16 @@ const report = auditAccuracy({
   sampleSize,
 });
 
+const liveEnabled =
+  process.argv.includes("--live") || process.env.ACCURACY_LIVE === "1";
+const live = liveEnabled
+  ? await verifyLiveSamples(report.samples, dataset.mappings)
+  : undefined;
+const output = live ? { ...report, live } : report;
+
 await writeFile(
   ACCURACY_REPORT_PATH,
-  JSON.stringify(report, null, 2) + "\n",
+  JSON.stringify(output, null, 2) + "\n",
   "utf8",
 );
 
@@ -147,7 +155,21 @@ console.log(
 console.log(
   `  ${report.samples.length} deterministic sample(s) for review → ${ACCURACY_REPORT_PATH}`,
 );
+if (live) {
+  const { summary } = live;
+  console.log(
+    `  live sample checks: ${summary.match}/${summary.total} match, ` +
+      `${summary.mismatch} mismatch, ${summary.unverified} unverified, ${summary.error} error`,
+  );
+  for (const check of live.checks.filter(
+    (entry) => entry.status === "mismatch" || entry.status === "error",
+  )) {
+    console.log(
+      `  ${check.status === "mismatch" ? "✗" : "?"} ${check.field} ${check.key}: ${check.detail}`,
+    );
+  }
+}
 
-if (failed.length > 0) {
+if (failed.length > 0 || (live && live.summary.mismatch > 0)) {
   process.exit(1);
 }

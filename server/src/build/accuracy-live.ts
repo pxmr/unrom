@@ -1,0 +1,541 @@
+import type { Mapping } from "@unrom/contract";
+
+import {
+  androidVersionFromSdk,
+  normalizeBuildKind,
+} from "../sources/adapter.ts";
+import { parseHalogenOS } from "../sources/halogenos.ts";
+import { fetchWithTimeout, mapLimit } from "../ingest/fetch/util.ts";
+import type { AccuracySample } from "./accuracy.ts";
+
+export type LiveStatus = "match" | "mismatch" | "unverified" | "error";
+
+export interface LiveCheck {
+  field: string;
+  key: string;
+  sourceUrl: string | null;
+  status: LiveStatus;
+  detail: string;
+}
+
+export interface LiveReport {
+  enabled: true;
+  checkedAt: string;
+  summary: {
+    total: number;
+    match: number;
+    mismatch: number;
+    unverified: number;
+    error: number;
+  };
+  checks: LiveCheck[];
+}
+
+interface LiveFacts {
+  date: string | null;
+  securityPatch: string | null;
+  androidVersion: string | null;
+  buildKind: string | null;
+  supported: {
+    date: boolean;
+    securityPatch: boolean;
+    androidVersion: boolean;
+    buildKind: boolean;
+  };
+}
+
+function isoDateFromUnix(value: unknown): string | null {
+  const seconds = Number(value);
+  if (!Number.isFinite(seconds) || seconds <= 0) return null;
+  return new Date(seconds > 1e12 ? seconds : seconds * 1000)
+    .toISOString()
+    .slice(0, 10);
+}
+
+function githubBlobToRaw(value: string | null): string | null {
+  if (!value) return null;
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+  if (url.hostname.toLowerCase() !== "github.com") return null;
+  const parts = url.pathname.split("/").filter(Boolean);
+  if (parts.length < 5 || parts[2] !== "blob") return null;
+  const [owner, repo, , branch, ...path] = parts;
+  return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path.join("/")}`;
+}
+
+async function fetchJson(url: string): Promise<unknown> {
+  const response = await fetchWithTimeout(url, {
+    headers: { accept: "application/json" },
+  });
+  if (!response.ok) {
+    throw new Error(`${url}: ${response.status} ${response.statusText}`);
+  }
+  return await response.json();
+}
+
+async function fetchText(url: string): Promise<string> {
+  const response = await fetchWithTimeout(url);
+  if (!response.ok) {
+    throw new Error(`${url}: ${response.status} ${response.statusText}`);
+  }
+  return await response.text();
+}
+
+async function liveLineageos(codename: string): Promise<LiveFacts> {
+  const groups = (await fetchJson(
+    `https://download.lineageos.org/api/v2/devices/${encodeURIComponent(codename)}/builds`,
+  )) as Array<{
+    date?: unknown;
+    datetime?: unknown;
+    files?: Array<{
+      date?: unknown;
+      datetime?: unknown;
+      os_patch_level?: unknown;
+      os_sdk_level?: unknown;
+    }>;
+  }>;
+  if (!Array.isArray(groups) || groups.length === 0) {
+    return {
+      date: null,
+      securityPatch: null,
+      androidVersion: null,
+      buildKind: null,
+      supported: {
+        date: false,
+        securityPatch: false,
+        androidVersion: false,
+        buildKind: false,
+      },
+    };
+  }
+  const newestGroup = groups.reduce((best, group) =>
+    (Number(group.datetime) || 0) > (Number(best.datetime) || 0) ? group : best,
+  );
+  const files = Array.isArray(newestGroup.files) ? newestGroup.files : [];
+  const file = [...files].sort(
+    (a, b) => (Number(b.datetime) || 0) - (Number(a.datetime) || 0),
+  )[0];
+  const date = String(file?.date ?? newestGroup.date ?? "") || null;
+  const patch = String(file?.os_patch_level ?? "") || null;
+  return {
+    date,
+    securityPatch: patch,
+    androidVersion: androidVersionFromSdk(file?.os_sdk_level),
+    buildKind: null,
+    supported: {
+      date: true,
+      securityPatch: true,
+      androidVersion: true,
+      buildKind: false,
+    },
+  };
+}
+
+async function liveLunaris(referenceUrl: string | null): Promise<LiveFacts> {
+  const raw = githubBlobToRaw(referenceUrl);
+  if (!raw) throw new Error("missing Lunaris source file URL");
+  const data = (await fetchJson(raw)) as {
+    response?: Array<{
+      timestamp?: unknown;
+      os_patch_level?: unknown;
+      os_sdk_level?: unknown;
+    }>;
+  };
+  const build = data.response?.[0];
+  if (!build) throw new Error("no build in Lunaris source file");
+  return {
+    date: isoDateFromUnix(build.timestamp),
+    securityPatch: build.os_patch_level ? String(build.os_patch_level) : null,
+    androidVersion: androidVersionFromSdk(build.os_sdk_level),
+    buildKind: null,
+    supported: {
+      date: true,
+      securityPatch: true,
+      androidVersion: true,
+      buildKind: false,
+    },
+  };
+}
+
+async function liveBaikalos(referenceUrl: string | null): Promise<LiveFacts> {
+  const raw = githubBlobToRaw(referenceUrl);
+  if (!raw) throw new Error("missing BaikalOS source file URL");
+  const data = (await fetchJson(raw)) as {
+    response?: Array<{
+      timestamp?: unknown;
+      buildtype?: unknown;
+    }>;
+  };
+  const builds = Array.isArray(data.response) ? data.response : [];
+  if (builds.length === 0) throw new Error("no build in BaikalOS source file");
+  const newest = builds.reduce((best, build) =>
+    (Number(build.timestamp) || 0) > (Number(best.timestamp) || 0)
+      ? build
+      : best,
+  );
+  return {
+    date: isoDateFromUnix(newest.timestamp),
+    securityPatch: null,
+    androidVersion: null,
+    buildKind: normalizeBuildKind(newest.buildtype),
+    supported: {
+      date: true,
+      securityPatch: false,
+      androidVersion: false,
+      buildKind: true,
+    },
+  };
+}
+
+async function liveHalogen(codename: string): Promise<LiveFacts> {
+  const page = await fetchText("https://halogenos.org/devices");
+  const record = parseHalogenOS(page).find(
+    (entry) => entry.codename.toLowerCase() === codename.toLowerCase(),
+  );
+  if (!record) throw new Error(`device ${codename} is not on the live page`);
+  return {
+    date: record.buildDate,
+    securityPatch: null,
+    androidVersion: null,
+    buildKind: null,
+    supported: {
+      date: true,
+      securityPatch: false,
+      androidVersion: false,
+      buildKind: false,
+    },
+  };
+}
+
+const alphadroidCenter = {
+  value: null as Promise<
+    Array<{
+      name?: unknown;
+      data?: { response?: Array<Record<string, unknown>> };
+    }>
+  > | null,
+};
+
+async function liveAlphadroid(codename: string): Promise<LiveFacts> {
+  if (!alphadroidCenter.value) {
+    alphadroidCenter.value = fetchJson(
+      "https://alphadroid.org/data/devices.json",
+    ).then(
+      (data) =>
+        (data as { devices?: Array<Record<string, unknown>> }).devices ?? [],
+    );
+  }
+  const devices = await alphadroidCenter.value;
+  const device = devices.find(
+    (entry) =>
+      typeof entry.name === "string" &&
+      entry.name.replace(/\.json$/i, "").toLowerCase() ===
+        codename.toLowerCase(),
+  );
+  const builds = Array.isArray(device?.data?.response)
+    ? device.data.response
+    : [];
+  if (builds.length === 0)
+    throw new Error(`no live AlphaDroid build for ${codename}`);
+  const newest = builds.reduce((best, build) =>
+    (Number(build.timestamp) || 0) > (Number(best.timestamp) || 0)
+      ? build
+      : best,
+  );
+  return {
+    date: isoDateFromUnix(newest.timestamp),
+    securityPatch: newest.os_patch_level ? String(newest.os_patch_level) : null,
+    androidVersion: androidVersionFromSdk(newest.os_sdk_level),
+    buildKind: null,
+    supported: {
+      date: true,
+      securityPatch: true,
+      androidVersion: true,
+      buildKind: false,
+    },
+  };
+}
+
+function tableCell(html: string, label: string): string | null {
+  const index = html.indexOf(label);
+  if (index === -1) return null;
+  const match = html.slice(index).match(/<\/th>\s*<td[^>]*>([^<]+)<\/td>/);
+  return match?.[1]?.trim() || null;
+}
+
+async function liveCrdroid(
+  codename: string,
+  referenceUrl: string | null,
+): Promise<LiveFacts> {
+  if (!referenceUrl) throw new Error("missing crDroid device page URL");
+  const html = await fetchText(referenceUrl);
+  const date = tableCell(html, "Build date");
+  const android = tableCell(html, "bxl-android");
+  if (!date && !android) {
+    throw new Error(`no build metadata on crDroid page for ${codename}`);
+  }
+  return {
+    date,
+    securityPatch: null,
+    androidVersion: android,
+    buildKind: null,
+    supported: {
+      date: true,
+      securityPatch: false,
+      androidVersion: true,
+      buildKind: false,
+    },
+  };
+}
+
+function hashKey(value: string): string {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < value.length; i++) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
+
+function liveSourceSamples(
+  mappings: readonly Mapping[],
+  perSource: number,
+): AccuracySample[] {
+  const supported = new Set([
+    "lineageos",
+    "lunaris",
+    "baikalos",
+    "halogen-os",
+    "crdroid",
+    "alphadroid",
+  ]);
+  const byRom = new Map<string, Mapping[]>();
+  for (const mapping of mappings) {
+    if (!supported.has(mapping.romId)) continue;
+    const list = byRom.get(mapping.romId) ?? [];
+    list.push(mapping);
+    byRom.set(mapping.romId, list);
+  }
+  const samples: AccuracySample[] = [];
+  for (const [romId, list] of byRom) {
+    const selected = [...list]
+      .map((mapping) => ({
+        mapping,
+        order:
+          hashKey(`${mapping.romId}/${mapping.vendor}/${mapping.codename}`) +
+          `${mapping.vendor}/${mapping.codename}`,
+      }))
+      .sort((a, b) => a.order.localeCompare(b.order))
+      .slice(0, perSource);
+    for (const { mapping } of selected) {
+      samples.push({
+        field: "mapping.build",
+        key: `${romId}/${mapping.vendor}/${mapping.codename}`,
+        claim: {
+          rom: mapping.romId,
+          device: `${mapping.vendor}/${mapping.codename}`,
+          build: mapping.build,
+          buildKind: mapping.buildKind,
+        },
+        source: "source",
+        sourceUrl: mapping.referenceUrl,
+        referenceUrl: mapping.referenceUrl,
+      });
+    }
+  }
+  return samples;
+}
+
+function compareIfClaimed(
+  claim: Record<string, unknown>,
+  key: string,
+  live: unknown,
+): string | null {
+  if (!(key in claim)) return null;
+  const claimed = claim[key];
+  if (claimed === live) return null;
+  return `${key}: claimed ${JSON.stringify(claimed)}, live ${JSON.stringify(live)}`;
+}
+
+function checkSample(
+  sample: AccuracySample,
+  facts: LiveFacts | null,
+  error: string | null,
+): LiveCheck {
+  const base = {
+    field: sample.field,
+    key: sample.key,
+    sourceUrl: sample.sourceUrl,
+  };
+  if (error) {
+    return { ...base, status: "error", detail: error };
+  }
+  if (!facts) {
+    return {
+      ...base,
+      status: "unverified",
+      detail: "no automated live verifier for this source/field",
+    };
+  }
+
+  const claim = sample.claim;
+  const differences: string[] = [];
+  let compared = 0;
+  const compare = (
+    target: Record<string, unknown>,
+    key: string,
+    live: unknown,
+  ) => {
+    if (!(key in target)) return;
+    compared++;
+    const difference = compareIfClaimed(target, key, live);
+    if (difference) differences.push(difference);
+  };
+
+  if (sample.field === "mapping.build" || sample.field === "mapping.support") {
+    const build = claim.build as Record<string, unknown> | null | undefined;
+    if (build && typeof build === "object") {
+      if (facts.supported.date) compare(build, "date", facts.date);
+      if (facts.supported.securityPatch) {
+        compare(build, "securityPatch", facts.securityPatch);
+      }
+      if (facts.supported.androidVersion) {
+        compare(build, "androidVersion", facts.androidVersion);
+      }
+    }
+    if (
+      "buildKind" in claim &&
+      claim.buildKind !== "unknown" &&
+      facts.supported.buildKind
+    ) {
+      compare(claim, "buildKind", facts.buildKind);
+    }
+  }
+  if (sample.field === "mapping.securityPatch") {
+    if (facts.supported.securityPatch) {
+      compare(claim, "securityPatch", facts.securityPatch);
+      if (facts.supported.date) compare(claim, "buildDate", facts.date);
+    }
+  }
+  if (sample.field === "mapping.androidVersion") {
+    if (facts.supported.androidVersion) {
+      compare(claim, "androidVersion", facts.androidVersion);
+      if (facts.supported.date) compare(claim, "buildDate", facts.date);
+    }
+  }
+  if (sample.field === "mapping.buildKind" && facts.supported.buildKind) {
+    compare(claim, "buildKind", facts.buildKind);
+    if (facts.supported.date) compare(claim, "buildDate", facts.date);
+  }
+
+  if (compared === 0) {
+    return {
+      ...base,
+      status: "unverified",
+      detail: "live source does not publish this field",
+    };
+  }
+  if (differences.length > 0) {
+    return { ...base, status: "mismatch", detail: differences.join("; ") };
+  }
+  return { ...base, status: "match", detail: "live source agrees" };
+}
+
+/**
+ * Verify deterministic sample claims against live source endpoints. This is
+ * opt-in (`ACCURACY_LIVE=1`) because it depends on upstream availability; the
+ * offline audit remains deterministic and network-free.
+ */
+export async function verifyLiveSamples(
+  samples: readonly AccuracySample[],
+  mappings: readonly Mapping[] = [],
+): Promise<LiveReport> {
+  const facts = new Map<string, Promise<LiveFacts | null>>();
+  const liveFor = async (
+    sample: AccuracySample,
+  ): Promise<{ facts: LiveFacts | null; error: string | null }> => {
+    const parts = sample.key.split("/");
+    if (parts.length < 3) return { facts: null, error: null };
+    const [romId, , codename] = parts;
+    const sourceUrl = sample.sourceUrl;
+    const cacheKey = `${romId}\0${codename}\0${sourceUrl ?? ""}`;
+    const supported =
+      romId === "lineageos" ||
+      romId === "lunaris" ||
+      romId === "baikalos" ||
+      romId === "halogen-os" ||
+      romId === "crdroid" ||
+      romId === "alphadroid";
+    if (!supported || !sample.field.startsWith("mapping.")) {
+      return { facts: null, error: null };
+    }
+    if (
+      sample.field === "mapping.relockSupported" ||
+      sample.field === "mapping.relockUnsupported" ||
+      sample.field === "mapping.verifiedBoot" ||
+      sample.field === "mapping.lifecycle"
+    ) {
+      return { facts: null, error: null };
+    }
+    if (!facts.has(cacheKey)) {
+      facts.set(
+        cacheKey,
+        (async () => {
+          switch (romId) {
+            case "lineageos":
+              return liveLineageos(codename);
+            case "lunaris":
+              return liveLunaris(sourceUrl);
+            case "baikalos":
+              return liveBaikalos(sourceUrl);
+            case "halogen-os":
+              return liveHalogen(codename);
+            case "crdroid":
+              return liveCrdroid(codename, sourceUrl);
+            case "alphadroid":
+              return liveAlphadroid(codename);
+            default:
+              return null;
+          }
+        })(),
+      );
+    }
+    try {
+      return { facts: await facts.get(cacheKey)!, error: null };
+    } catch (error) {
+      return {
+        facts: null,
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+  };
+
+  const existing = new Set(
+    samples.map((sample) => `${sample.field}\0${sample.key}`),
+  );
+  const extra = liveSourceSamples(mappings, 6).filter(
+    (sample) => !existing.has(`${sample.field}\0${sample.key}`),
+  );
+  const checks = await mapLimit([...samples, ...extra], 4, async (sample) => {
+    const live = await liveFor(sample);
+    return checkSample(sample, live.facts, live.error);
+  });
+  const count = (status: LiveStatus) =>
+    checks.filter((check) => check.status === status).length;
+  return {
+    enabled: true,
+    checkedAt: new Date().toISOString(),
+    summary: {
+      total: checks.length,
+      match: count("match"),
+      mismatch: count("mismatch"),
+      unverified: count("unverified"),
+      error: count("error"),
+    },
+    checks,
+  };
+}

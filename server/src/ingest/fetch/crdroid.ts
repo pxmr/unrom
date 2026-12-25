@@ -1,3 +1,4 @@
+import { androidVersionFromSdk } from "../../sources/adapter.ts";
 import { fetchJson, fetchText, mapLimit } from "./util.ts";
 
 const REPO = "crdroidandroid/android_vendor_crDroidOTA";
@@ -30,26 +31,40 @@ function versionRank(branch: string): number {
   );
 }
 
+interface SiteVersion {
+  major: number;
+  androidVersion: string | null;
+}
+
 /**
  * crdroid.net only publishes a per-device page for versions it actually built,
  * which can lag the OTA branch (e.g. `juice` sits on the Android 12 branch but
  * the site still lists crDroid 7). Scrape the downloads index once for each
  * device's highest published version so the citation resolves to a real device
- * page. Returns an empty map if the index cannot be read.
+ * page, and keep the Android version the site names for that release. Returns
+ * an empty map if the index cannot be read.
  */
-async function siteVersions(): Promise<Map<string, number>> {
-  const versions = new Map<string, number>();
+async function siteVersions(): Promise<Map<string, SiteVersion>> {
+  const versions = new Map<string, SiteVersion>();
   try {
     const html = await fetchText(SITE_URL);
-    const parts = html.split(/id='([^']+)'>/);
-    for (let index = 1; index < parts.length; index += 2) {
-      const codename = parts[index];
-      const chunk = parts[index + 1]?.slice(0, 1500) ?? "";
-      const escaped = codename.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const numbers = [
-        ...chunk.matchAll(new RegExp(`href='${escaped}/(\\d+)'`, "g")),
-      ].map((match) => Number(match[1]));
-      if (numbers.length) versions.set(codename, Math.max(...numbers));
+    const byCodename = new Map<string, Map<number, string>>();
+    for (const match of html.matchAll(
+      /href='([^/']+)\/(\d+)'[^>]*>crDroid\s+\d+\s*\|\s*Android\s+([^<]+)<\/a>/gi,
+    )) {
+      const codename = match[1]!;
+      const major = Number(match[2]);
+      const androidVersion = match[3]!.trim();
+      const list = byCodename.get(codename) ?? new Map<number, string>();
+      list.set(major, androidVersion);
+      byCodename.set(codename, list);
+    }
+    for (const [codename, list] of byCodename) {
+      const major = Math.max(...list.keys());
+      versions.set(codename, {
+        major,
+        androidVersion: list.get(major) ?? null,
+      });
     }
   } catch (error) {
     console.error(
@@ -102,12 +117,17 @@ export async function listDevices(): Promise<string | Error> {
       // crDroid's download site exposes a deterministic per-device page keyed
       // by the major version (e.g. "12.11" -> https://crdroid.net/<codename>/12).
       const ota = /^\d+/.exec(String(latest.version ?? ""));
-      const major = site.get(codename) ?? (ota ? Number(ota[0]) : undefined);
+      const siteEntry = site.get(codename);
+      const major = siteEntry?.major ?? (ota ? Number(ota[0]) : undefined);
       return {
         ...latest,
         codename,
         sourceUrl: file.sourceUrl,
         devicePage: major ? `https://crdroid.net/${codename}/${major}` : null,
+        androidVersion:
+          androidVersionFromSdk(latest.os_sdk_level) ??
+          siteEntry?.androidVersion ??
+          null,
       };
     });
 

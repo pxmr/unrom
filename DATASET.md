@@ -78,10 +78,11 @@ were the whole.
       coverage — few mappings state a kind. Each group is a property of the
       device–ROM pair, so a pair may appear in several. The current numbers are
       in [`docs/coverage.md`](./docs/coverage.md), not here.
-- [x] Record the Android version per device–ROM pair. Derived from the OTA
-      metadata's `os_sdk_level` for LineageOS, crDroid, Lunaris AOSP and
-      AlphaDroid; published as `build.androidVersion` (`BuildInfo`, OpenAPI
-      1.11.0). Counts are in [`docs/coverage.md`](./docs/coverage.md).
+- [x] Record the Android version per device–ROM pair. Derived from OTA
+      metadata's `os_sdk_level` for LineageOS, Lunaris AOSP and AlphaDroid, and
+      for crDroid from its OTA JSON or the Android version named on its
+      downloads index; published as `build.androidVersion` (`BuildInfo`,
+      OpenAPI 1.11.0). Counts are in [`docs/coverage.md`](./docs/coverage.md).
 - [ ] Define "reach" and instrument it before changing the frontend. The only
       figure today is that under 0.1% of visits reach the data page, which
       measures one page rather than how the data is consumed. Record device→ROM

@@ -31,6 +31,7 @@
     "coverage:report": "npm run coverage:report --workspace server",
     "check:coverage": "npm run check:coverage --workspace server",
     "accuracy:audit": "npm run accuracy:audit --workspace server",
+    "accuracy:verify": "npm run accuracy:verify --workspace server",
     "lint": "npm run lint --workspace web",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
