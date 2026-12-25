@@ -43,12 +43,6 @@
       "reviewedAt": "2026-12-25",
       "note": "Matches the committed vendor-support snapshot entry for motorola/masera (vendor-owned link, single date)."
     },
-    "vendorSupport|samsung/j7e3g|https://doc.samsungmobile.com/SM-J700F/INS/doc.html": {
-      "claimHash": "6f72bd32603b8090",
-      "status": "accepted",
-      "reviewedAt": "2026-12-25",
-      "note": "Matches the committed vendor-support snapshot entry for samsung/j7e3g (vendor-owned link, single date)."
-    },
     "bootloaderPolicy|motorola|https://en-us.support.motorola.com/app/answers/detail/a_id/87215": {
       "claimHash": "9b539c21672617e2",
       "status": "accepted",
@@ -186,6 +180,18 @@
       "status": "accepted",
       "reviewedAt": "2026-12-25",
       "note": "Exact name exists in the raw Play catalogue snapshot for coolpad/CoolpadCM001."
+    },
+    "vendorSupport|nokia/DRD|https://www.nokia.com/phones/en_int/nokia-5-4": {
+      "claimHash": "c2642e7ea3ccb2c6",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the committed vendor-support snapshot entry for nokia/DRD (vendor-owned link, single date)."
+    },
+    "bootloaderPolicy|htc|https://www.htcdev.com/bootloader": {
+      "claimHash": "4063a4520ceab733",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Curated vendor policy in server/src/data/bootloader.ts (verified 2026-12-25; scope some, status conditional)."
     }
   }
 }

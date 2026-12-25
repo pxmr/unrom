@@ -47,6 +47,19 @@ const POLICY_SEEDS: PolicySeed[] = [
     verifiedAt: "2026-11-14",
   },
   {
+    vendor: "htc",
+    status: "conditional",
+    scope: "some",
+    summary:
+      "HTCdev offers the official bootloader unlock process for supported HTC devices; some models and carrier variants are not eligible.",
+    conditions: [
+      "Check the HTCdev supported-device list for the exact model.",
+      "Unlocking through HTCdev may affect warranty; follow the site's terms.",
+    ],
+    sourceUrl: "https://www.htcdev.com/bootloader",
+    verifiedAt: "2026-12-25",
+  },
+  {
     vendor: "motorola",
     status: "conditional",
     scope: "most",

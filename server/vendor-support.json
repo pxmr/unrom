@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T18:24:25.543Z",
+  "fetchedAt": "2026-12-25T20:11:02.955Z",
   "source": "https://endoflife.date",
   "products": {
     "google": [
@@ -2420,6 +2420,503 @@
         "label": "Galaxy S5",
         "eol": "2017-04-01",
         "link": "https://doc.samsungmobile.com/SM-G900H/XXV/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S12 Ultra",
+        "eol": "2033-09-30",
+        "link": "https://doc.samsungmobile.com/SM-X940/EUX/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S12+",
+        "eol": "2033-09-30",
+        "link": "https://doc.samsungmobile.com/SM-X840/EUX/doc.html"
+      },
+      {
+        "label": "Galaxy Tab A11+",
+        "eol": "2031-12-30",
+        "link": null
+      },
+      {
+        "label": "Galaxy Tab A11",
+        "eol": "2032-09-29",
+        "link": "https://doc.samsungmobile.com/SM-X133/XSP/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S11 Ultra",
+        "eol": "2032-09-04",
+        "link": "https://doc.samsungmobile.com/SM-X930/EUX/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S11",
+        "eol": "2032-09-04",
+        "link": "https://doc.samsungmobile.com/SM-X730/EUX/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S10 Lite",
+        "eol": "2032-09-04",
+        "link": "https://doc.samsungmobile.com/SM-X406B/TCE/doc.html"
+      },
+      {
+        "label": "Galaxy Tab Active5 Pro",
+        "eol": "2030-05-07",
+        "link": "https://doc.samsungmobile.com/SM-X356B/MID/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S10+",
+        "eol": "2031-10-03",
+        "link": "https://doc.samsungmobile.com/SM-X820/XSP/doc.html"
+      },
+      {
+        "label": "Galaxy Tab Active5",
+        "eol": "2029-01-23",
+        "link": "https://doc.samsungmobile.com/SM-X300/EUX/doc.html"
+      },
+      {
+        "label": "Galaxy Tab A9+",
+        "eol": "2027-10-23",
+        "link": "https://doc.samsungmobile.com/SM-X210/ZTO/doc.html"
+      },
+      {
+        "label": "Galaxy Tab A9",
+        "eol": "2027-10-23",
+        "link": "https://doc.samsungmobile.com/SM-X115/SKZ/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S9 FE+",
+        "eol": "2028-10-04",
+        "link": "https://doc.samsungmobile.com/SM-X610/ZTO/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S9",
+        "eol": "2028-08-11",
+        "link": "https://doc.samsungmobile.com/sm-x710/eux/doc.html"
+      },
+      {
+        "label": "Galaxy Tab Active4 Pro",
+        "eol": "2027-08-31",
+        "link": "https://doc.samsungmobile.com/SM-T636B/XSA/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S6 Lite",
+        "eol": "2025-06-04",
+        "link": "https://doc.samsungmobile.com/SM-P619/ATO/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S8 Ultra",
+        "eol": "2027-04-30",
+        "link": "https://doc.samsungmobile.com/SM-X906B/XXV/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S8",
+        "eol": "2027-03-22",
+        "link": "https://doc.samsungmobile.com/SM-X706B/SER/doc.html"
+      },
+      {
+        "label": "Galaxy Tab A8",
+        "eol": "2026-02-21",
+        "link": "https://doc.samsungmobile.com/SM-X205/INS/doc.html"
+      },
+      {
+        "label": "Galaxy Tab A7 Lite",
+        "eol": "2025-06-04",
+        "link": "https://doc.samsungmobile.com/SM-T220/CHN/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S7 FE",
+        "eol": "2025-07-08",
+        "link": "https://doc.samsungmobile.com/SM-T730/KOO/doc.html"
+      },
+      {
+        "label": "Galaxy Tab Active3",
+        "eol": "2025-11-04",
+        "link": "https://doc.samsungmobile.com/SM-T575/XEF/doc.html"
+      },
+      {
+        "label": "Galaxy Tab A7 10.4 (2020)",
+        "eol": "2024-08-10",
+        "link": "https://doc.samsungmobile.com/SM-T505/BTU/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S7+",
+        "eol": "2024-08-05",
+        "link": "https://doc.samsungmobile.com/SM-T970/XAR/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S7",
+        "eol": "2024-08-05",
+        "link": "https://doc.samsungmobile.com/SM-T875/DBT/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S6 Lite (2020)",
+        "eol": "2024-03-26",
+        "link": "https://doc.samsungmobile.com/SM-P610/XEH/doc.html"
+      },
+      {
+        "label": "Galaxy Tab A 8.4 (2020)",
+        "eol": "2024-03-25",
+        "link": "https://doc.samsungmobile.com/sm-t307u/glw/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S6 5G",
+        "eol": "2024-01-30",
+        "link": "https://doc.samsungmobile.com/sm-t866n/koo/doc.html"
+      },
+      {
+        "label": "Galaxy Tab Active Pro",
+        "eol": "2023-10-01",
+        "link": "https://doc.samsungmobile.com/SM-T540/XEH/doc.html"
+      },
+      {
+        "label": "Galaxy Tab S6",
+        "eol": "2023-07-31",
+        "link": "https://doc.samsungmobile.com/SM-T860/XAR/doc.html"
+      },
+      {
+        "label": "Galaxy Tab A 8.0 (2019)",
+        "eol": "2023-07-01",
+        "link": "https://doc.samsungmobile.com/SM-T290/008916190830/mlt.html"
+      },
+      {
+        "label": "Galaxy Tab S5e",
+        "eol": "2023-04-01",
+        "link": "https://doc.samsungmobile.com/SM-T725/XEO/doc.html"
+      },
+      {
+        "label": "Galaxy Tab A 8.0 with S Pen (2019)",
+        "eol": "2023-04-01",
+        "link": "https://doc.samsungmobile.com/sm-p205/xtc/doc.html"
+      }
+    ],
+    "nokia": [
+      {
+        "label": "Nokia C210",
+        "eol": "2025-09-14",
+        "link": "https://www.nokia.com/phones/en_us/nokia-c-210"
+      },
+      {
+        "label": "Nokia G310 5G",
+        "eol": "2026-08-24",
+        "link": "https://www.nokia.com/phones/en_us/nokia-g-310"
+      },
+      {
+        "label": "Nokia G42 5G",
+        "eol": "2026-06-28",
+        "link": "https://www.nokia.com/phones/en_int/nokia-g-42"
+      },
+      {
+        "label": "Nokia C300",
+        "eol": "2025-06-14",
+        "link": "https://www.nokia.com/phones/en_us/nokia-c-300"
+      },
+      {
+        "label": "Nokia C110",
+        "eol": "2025-06-14",
+        "link": "https://www.nokia.com/phones/en_us/nokia-c-110"
+      },
+      {
+        "label": "Nokia XR21",
+        "eol": "2027-05-24",
+        "link": "https://www.nokia.com/phones/en_int/nokia-xr-21"
+      },
+      {
+        "label": "Nokia C32",
+        "eol": "2025-02-25",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-32"
+      },
+      {
+        "label": "Nokia G22",
+        "eol": "2026-04-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-g-22"
+      },
+      {
+        "label": "Nokia T21",
+        "eol": "2025-09-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-t-21"
+      },
+      {
+        "label": "Nokia X30 5G",
+        "eol": "2026-01-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-x-30"
+      },
+      {
+        "label": "Nokia G60 5G",
+        "eol": "2025-12-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-g-60"
+      },
+      {
+        "label": "Nokia C21",
+        "eol": "2024-06-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-21"
+      },
+      {
+        "label": "Nokia C21 Plus",
+        "eol": "2024-06-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-21-plus"
+      },
+      {
+        "label": "Nokia C2 2nd Edition",
+        "eol": "2024-05-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-2-2nd-edition"
+      },
+      {
+        "label": "Nokia G11",
+        "eol": "2025-05-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-g-11"
+      },
+      {
+        "label": "Nokia G21",
+        "eol": "2025-03-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-g-21"
+      },
+      {
+        "label": "Nokia T20",
+        "eol": "2024-11-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-t-20"
+      },
+      {
+        "label": "Nokia G50",
+        "eol": "2024-12-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-g-50"
+      },
+      {
+        "label": "Nokia C30",
+        "eol": "2023-10-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-30"
+      },
+      {
+        "label": "Nokia C1 2nd Edition",
+        "eol": "2023-09-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-1-2nd-edition"
+      },
+      {
+        "label": "Nokia XR20",
+        "eol": "2025-11-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-xr-20"
+      },
+      {
+        "label": "Nokia C10",
+        "eol": "2023-08-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-10"
+      },
+      {
+        "label": "Nokia C01 Plus",
+        "eol": "2023-08-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-01-plus"
+      },
+      {
+        "label": "Nokia C20 Plus",
+        "eol": "2023-09-01",
+        "link": "https://www.nokia.com/phones/en_in/nokia-c-20-plus"
+      },
+      {
+        "label": "Nokia X10",
+        "eol": "2024-09-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-x-10"
+      },
+      {
+        "label": "Nokia C20",
+        "eol": "2023-06-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-20"
+      },
+      {
+        "label": "Nokia G20",
+        "eol": "2024-07-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-g-20"
+      },
+      {
+        "label": "Nokia X20",
+        "eol": "2024-07-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-x-20"
+      },
+      {
+        "label": "Nokia G10",
+        "eol": "2024-07-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-g-10"
+      },
+      {
+        "label": "Nokia 1.4",
+        "eol": "2024-04-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-1-4"
+      },
+      {
+        "label": "Nokia C1 Plus",
+        "eol": "2023-01-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-1-plus"
+      },
+      {
+        "label": "Nokia 5.4",
+        "eol": "2024-01-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-5-4"
+      },
+      {
+        "label": "Nokia 3.4",
+        "eol": "2023-11-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-3-4"
+      },
+      {
+        "label": "Nokia 2.4",
+        "eol": "2023-10-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-2-4"
+      },
+      {
+        "label": "Nokia 8.3 5G",
+        "eol": "2023-11-01",
+        "link": "https://www.nokia.com/phones/en_us/nokia-8-3-5g"
+      },
+      {
+        "label": "Nokia C3",
+        "eol": "2022-11-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-3"
+      },
+      {
+        "label": "Nokia 1.3",
+        "eol": "2023-06-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-1-3"
+      },
+      {
+        "label": "Nokia 5.3",
+        "eol": "2023-06-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-5-3"
+      },
+      {
+        "label": "Nokia C2",
+        "eol": "2022-02-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-2"
+      },
+      {
+        "label": "Nokia 2.3",
+        "eol": "2022-12-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-2-3"
+      },
+      {
+        "label": "Nokia C1",
+        "eol": "2021-12-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-c-1"
+      },
+      {
+        "label": "Nokia 6.2",
+        "eol": "2022-10-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-6-2"
+      },
+      {
+        "label": "Nokia 7.2",
+        "eol": "2022-09-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-7-2"
+      },
+      {
+        "label": "Nokia 2.2",
+        "eol": "2022-05-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-2-2"
+      },
+      {
+        "label": "Nokia 3.2",
+        "eol": "2022-04-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-3-2"
+      },
+      {
+        "label": "Nokia 4.2",
+        "eol": "2022-04-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-4-2"
+      },
+      {
+        "label": "Nokia X71",
+        "eol": "2019-05-01",
+        "link": "https://www.nokia.com/phones/zh_tw/nokia-x71"
+      },
+      {
+        "label": "Nokia 9 Pureview",
+        "eol": "2022-03-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-9-pureview"
+      },
+      {
+        "label": "Nokia 1 Plus",
+        "eol": "2022-02-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-1-plus"
+      },
+      {
+        "label": "Nokia 5.1 Plus",
+        "eol": "2021-10-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-5-plus"
+      },
+      {
+        "label": "Nokia 8.1",
+        "eol": "2021-12-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-8-1"
+      },
+      {
+        "label": "Nokia 7.1",
+        "eol": "2021-11-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-7-1"
+      },
+      {
+        "label": "Nokia 6.1 Plus",
+        "eol": "2021-08-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-6-plus"
+      },
+      {
+        "label": "Nokia 2.1",
+        "eol": "2021-08-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-2-1"
+      },
+      {
+        "label": "Nokia 5.1",
+        "eol": "2021-08-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-5-1"
+      },
+      {
+        "label": "Nokia 6.1",
+        "eol": "2021-04-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-6-1"
+      },
+      {
+        "label": "Nokia 3.1",
+        "eol": "2021-07-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-3-1"
+      },
+      {
+        "label": "Nokia 7 Plus",
+        "eol": "2021-04-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-7-plus"
+      },
+      {
+        "label": "Nokia 8 Sirocco",
+        "eol": "2021-05-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-8-sirocco"
+      },
+      {
+        "label": "Nokia 1",
+        "eol": "2021-04-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-1-0"
+      },
+      {
+        "label": "Nokia 3.1 Plus",
+        "eol": "2021-10-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-3-plus"
+      },
+      {
+        "label": "Nokia 2",
+        "eol": "2019-11-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-2-0"
+      },
+      {
+        "label": "Nokia 8",
+        "eol": "2020-10-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-8-0"
+      },
+      {
+        "label": "Nokia 5",
+        "eol": "2020-10-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-5-0"
+      },
+      {
+        "label": "Nokia 3",
+        "eol": "2020-09-01",
+        "link": "https://www.nokia.com/phones/en_int/nokia-3-0"
+      },
+      {
+        "label": "Nokia 6",
+        "eol": "2020-10-01",
+        "link": "https://www.hmd.com/en_int/support/nokia-6-user-guide/"
       }
     ]
   }

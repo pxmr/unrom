@@ -13,6 +13,8 @@ const PRODUCTS = {
   fairphone: "fairphone",
   "motorola-mobility": "motorola",
   "samsung-mobile": "samsung",
+  "samsung-galaxy-tab": "samsung",
+  nokia: "nokia",
 } as const;
 
 interface RawEntry {
@@ -65,7 +67,11 @@ const snapshot = {
 };
 
 for (const [product, vendor] of Object.entries(PRODUCTS)) {
-  snapshot.products[vendor] = await fetchProduct(product);
+  const entries = await fetchProduct(product);
+  snapshot.products[vendor] = [
+    ...(snapshot.products[vendor] ?? []),
+    ...entries,
+  ];
 }
 
 await writeFile(

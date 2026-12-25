@@ -27,22 +27,24 @@ code (`server/src/ingest/sources.ts` for fetchers,
       Interim: the devices page now says that a ROM listing is not a claim that
       the bootloader can be unlocked, and a device page with no vendor policy
       shows an explicit Unknown instead of nothing. Vendor-level policies cover
-      seven vendors, and Samsung and ASUS cannot be added: neither publishes a
-      policy page. Samsung removed unlocking from One UI 8 with no public
-      statement, and ASUS's unlock-tool FAQ returns 404. The next step is the
-      per-device field, which needs the contract decision above.
+      eight vendors (fairphone, google, htc, motorola, nothing, oneplus, sony,
+      xiaomi). Samsung and ASUS cannot be added: neither publishes a policy
+      page. Samsung removed unlocking from One UI 8 with no public statement,
+      and ASUS's unlock-tool FAQ returns 404. The next step is the per-device
+      field, which needs the contract decision above.
 
-Vendor support (2026-11-30): `DeviceDetail.vendorSupport` carries the vendor's
+Vendor support (2026-12-25): `DeviceDetail.vendorSupport` carries the vendor's
 stated support end, matched from the committed `server/vendor-support.json`
 (fetched from endoflife.date) to a device name. Only entries whose citation is
 on the vendor's own domain are published; Pixel is absent because its entries
-cite Wikipedia. 652 devices have a date (Samsung 545, Motorola 94, OnePlus 8,
-Fairphone 5). A missing date means untracked, not unsupported, and region,
-carrier or model variant can change it. `bash scripts/refresh-data.sh` fetches
-the snapshot, fails when it is older than 30 days, and exports the dates in
-`unrom.json`.
+cite Wikipedia and Google's policy page states a policy duration rather than a
+per-model end date. 816 devices have a date (Samsung 605, Nokia 103, Motorola
+95, OnePlus 8, Fairphone 5). A missing date means untracked, not unsupported,
+and region, carrier or model variant can change it.
+`bash scripts/refresh-data.sh` fetches the snapshot, fails when it is older than
+30 days, and exports the dates in `unrom.json`.
 
-- [ ] Emit a vendor-support match report. 652 devices matched; 61 entries had no
+- [ ] Emit a vendor-support match report. 816 devices matched; 61 entries had no
       vendor link and many Samsung and Motorola labels did not match a catalogue
       name. Record the near misses and the reason, then curate an alias only
       where the model is the same. Coverage is the blocker for the long-support

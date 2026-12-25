@@ -36,6 +36,7 @@ const BRAND_PREFIX: Record<string, RegExp> = {
   fairphone: /^fairphone\s+/,
   motorola: /^(?:motorola|moto)\s+/,
   samsung: /^(?:samsung|galaxy)\s+/,
+  nokia: /^nokia\s+/,
 };
 
 const VENDOR_DOMAINS: Record<string, string[]> = {
@@ -44,6 +45,7 @@ const VENDOR_DOMAINS: Record<string, string[]> = {
   fairphone: ["fairphone.com"],
   motorola: ["motorola.com"],
   samsung: ["samsung.com", "samsungmobile.com"],
+  nokia: ["nokia.com"],
 };
 
 const STOP_WORDS = new Set(["the", "gen", "generation", "phone"]);
@@ -90,6 +92,7 @@ export const VENDOR_SUPPORT_VENDORS = [
   "fairphone",
   "motorola",
   "samsung",
+  "nokia",
 ] as const;
 
 export interface VendorSupportAudit {

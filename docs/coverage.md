@@ -15,13 +15,13 @@ the property is absent: see the neutrality rule in
 | -------------------------------------------------------- | ------ |
 | Devices                                                  | 17,643 |
 | ROM projects                                             | 274    |
-| Device–ROM mappings                                      | 3,703  |
-| Mappings with a build date                               | 1,832  |
-| Mappings with an Android version                         | 729    |
+| Device–ROM mappings                                      | 3,689  |
+| Mappings with a build date                               | 1,806  |
+| Mappings with an Android version                         | 727    |
 | Mappings documenting relock supported                    | 91     |
 | Mappings documenting relock unsupported                  | 306    |
 | Mappings with a verified-boot statement                  | 19     |
-| Mappings with evidence (a date, relock or verified boot) | 2,180  |
+| Mappings with evidence (a date, relock or verified boot) | 2,154  |
 | Mappings whose source states official or unofficial      | 154    |
 | Mappings the source marks legacy/unsupported             | 36     |
 
@@ -47,9 +47,9 @@ build shipped.
 | Kali NetHunter              | active       | 143     | 0      | 0            | none         | unknown        | 2026-12-25 |
 | Project Infinity X          | active       | 115     | 0      | 0            | none         | 2026-12-25     | 2026-12-25 |
 | PixelOS                     | active       | 98      | 0      | 98           | 2026-12-25   | 2026-12-25     | 2026-12-25 |
-| AlphaDroid                  | active       | 92      | 0      | 90           | 2026-11-16   | 2026-09-20     | 2026-12-25 |
 | dotOS                       | discontinued | 84      | 0      | 0            | none         | 2022-09-18     | 2026-12-25 |
 | Project Matrixx             | discontinued | 83      | 0      | 0            | none         | 2026-06-29     | 2026-12-25 |
+| AlphaDroid                  | active       | 77      | 0      | 62           | 2026-10-08   | 2026-09-20     | 2026-12-25 |
 | Project Blaze               | discontinued | 74      | 0      | 0            | none         | 2025-01-12     | 2026-12-25 |
 | RisingOS                    | active       | 72      | 0      | 0            | none         | 2026-12-24     | 2026-12-25 |
 | AxionOS                     | active       | 69      | 0      | 0            | none         | 2026-12-25     | 2026-12-25 |

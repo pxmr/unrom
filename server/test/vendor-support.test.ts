@@ -56,6 +56,13 @@ const snapshot: VendorSupportSnapshot = {
         link: "https://en-us.support.motorola.com/g",
       },
     ],
+    nokia: [
+      {
+        label: "Nokia C210",
+        eol: "2025-09-14",
+        link: "https://www.nokia.com/phones/en_us/nokia-c-210",
+      },
+    ],
   },
 };
 
@@ -83,6 +90,13 @@ test("a 5G device falls back to the one model entry without a 5G label", () => {
 
 test("a non-vendor citation is not evidence the vendor stated the date", () => {
   assert.equal(matchVendorSupport(snapshot, "google", "Pixel 9"), null);
+});
+
+test("Nokia's own product page supports a model match", () => {
+  assert.equal(
+    matchVendorSupport(snapshot, "nokia", "Nokia C210")?.endsAt,
+    "2025-09-14",
+  );
 });
 
 test("two entries that disagree leave the date unrecorded", () => {

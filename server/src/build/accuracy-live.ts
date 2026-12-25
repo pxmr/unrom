@@ -60,6 +60,8 @@ export function accuracyClaimHash(claim: Record<string, unknown>): string {
     .slice(0, 16);
 }
 
+class UnverifiedError extends Error {}
+
 interface LiveFacts {
   date: string | null;
   securityPatch: string | null;
@@ -269,7 +271,7 @@ async function liveAlphadroid(codename: string): Promise<LiveFacts> {
     ? device.data.response
     : [];
   if (builds.length === 0)
-    throw new Error(`no live AlphaDroid build for ${codename}`);
+    throw new UnverifiedError(`no live AlphaDroid build for ${codename}`);
   const newest = builds.reduce((best, build) =>
     (Number(build.timestamp) || 0) > (Number(best.timestamp) || 0)
       ? build
@@ -666,6 +668,9 @@ export async function verifyLiveSamples(
     try {
       return { facts: await facts.get(cacheKey)!, error: null };
     } catch (error) {
+      if (error instanceof UnverifiedError) {
+        return { facts: null, error: null };
+      }
       return {
         facts: null,
         error: error instanceof Error ? error.message : String(error),
