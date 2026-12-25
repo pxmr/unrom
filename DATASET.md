@@ -218,7 +218,7 @@ Out of scope: recoveries, root tools, GSIs and repacks, OEM stock skins.
 - 🟢 AxionOS
 - 🟢 AXP.OS
 - AyakaUI
-- ❌ BaikalOS
+- 🟢 BaikalOS
 - ❌ BananaDroid
 - ❌ BeastROMs
 - BenzeneOS
@@ -291,7 +291,7 @@ Out of scope: recoveries, root tools, GSIs and repacks, OEM stock skins.
 - 🟢 GrapheneOS
 - Halcyon - Calla Lily
 - ❌ Halcyon
-- ❌ Halogen OS
+- 🟢 Halogen OS
 - HaloUI
 - 🟢 Havoc-OS
 - ❌ HentaiOS
@@ -491,6 +491,7 @@ are not ROMs with their own device rosters.
 | AwakenOS             | AOSP | ✅ Active       | ✅ GitHub               | Single devices.json file with 15 devices across Xiaomi, Redmi, OnePlus, realme, Motorola                                                                                                                                               |
 | AxionOS              | AOSP | ✅ Active       | ✅ GitHub               | `api/downloads.json` from `AxionAOSP/official_devices`; 64 active devices                                                                                                                                                              |
 | AXP.OS               | AOSP | ✅ Active       | ✅ GitHub               | DivestOS successor; one `content/devices/<Brand>/<codename>.md` per supported device in the `AXP-OS/axpos-org` site mirror (24 devices), cited directly; the website itself stopped resolving on 2026-11-23 (nameservers unresponsive) |
+| BaikalOS             | AOSP | ✅ Active       | ✅ GitHub API           | OTA JSON at the root of `BaikalOS/android_vendor_BaikalOTA` (branch 13.0); 3 devices with `timestamp`, `device` and `buildtype`                                                                                                        |
 | Black Iron Project   | AOSP | ✅ Active       | ✅ GitHub               | One `builds/<codename>.json` per device on `z16`; 11 active devices. Two files are malformed JSON and parsed from their raw text                                                                                                       |
 | BlissROMs            | AOSP | ✅ Active       | ✅ GitHub               |                                                                                                                                                                                                                                        |
 | CatalystOS           | AOSP | ❌ Discontinued | ✅ GitHub               | `devices.json` on branch 13; 3 active devices                                                                                                                                                                                          |
@@ -505,6 +506,7 @@ are not ROMs with their own device rosters.
 | Evolution X          | AOSP | ✅ Active       | ✅ GitHub API           | Per-device JSON unioned across release branches (`cnb`/`bka`/`vic`/`udc`); 143 devices; site lists 3 more (`berlin`/`enchilada`/`fajita`) with no build JSON                                                                           |
 | EtherealOS           | AOSP | ✅ Active       | ✅ GitHub               | A14 `devices.json` (an array); 2 devices. The A13 file is truncated upstream                                                                                                                                                           |
 | GenesisOS            | AOSP | ✅ Active       | ✅ GitHub               | `devices/DeviceList.json`; 15 maintained devices after dropping `isMaintained: false`                                                                                                                                                  |
+| Halogen OS           | AOSP | ✅ Active       | ⚠️ Website              | Server-rendered `halogenos.org/devices`; 2 current devices with newest build date per card                                                                                                                                             |
 | HavocOS              | AOSP | ❌ Discontinued | ✅ GitHub               | Data from Sept 2023; org last pushed Nov 2023; HavocOS Revived exists but has no device tracking                                                                                                                                       |
 | iodéOS               | AOSP | ✅ Active       | ⚠️ Website + GitLab API | Official supported-devices table unioned with the GitLab release tree; the tree alone only lists devices with a current build                                                                                                          |
 | Kali NetHunter       | AOSP | ✅ Active       | ✅ GitLab               | Device kernels YAML with detailed device information and Android versions                                                                                                                                                              |
@@ -553,7 +555,6 @@ are not ROMs with their own device rosters.
 | ArfoxOS                     | AOSP      | ⚠️ Unclear      | ❌ No data  | New org (2025); LineageOS-based; OTA repo empty, no published device list                                                                |
 | Atomic OS                   | AOSP      | ❌ Discontinued | ⚠️ GitHub   | XDA threads marked discontinued; last builds 2018 (Android 8.1); individual device repos                                                 |
 | AuroraDroid                 | AOSP      | ⚠️ Unclear      | ❌ No data  | LineageOS-based v2, repos active Oct 2025; no published device list                                                                      |
-| BaikalOS                    | AOSP      | ✅ Active       | ⚠️ Website  | crDroid 16.0 rebrand; branches through Sept 2026; downloads on SourceForge, no machine-readable device list                              |
 | BananaDroid                 | AOSP      | ❌ Discontinued | ⚠️ GitHub   | bananadroid.com domain for sale; official_devices repo last updated Mar 2024                                                             |
 | BeastROMs                   | AOSP      | ❌ Discontinued | ⚠️ GitHub   | Last builds Aug 2019 (Android 9); per-device repos only, no centralized list                                                             |
 | Benzo ROM                   | AOSP      | ⚠️ Unclear      | ⚠️ GitHub   | Repos last updated May 2023; Pixel device trees only, no centralized device list                                                         |
@@ -597,7 +598,6 @@ are not ROMs with their own device rosters.
 | GhostOS                     | AOSP      | ❌ Discontinued | ❌ No data  | AOSP/PixelExperience fork; GitHub org tagged "(EOL)", repos last updated Jul 2022.                                                       |
 | GrapheneOS                  | AOSP      | ✅ Active       | ⚠️ Website  | Official device list; newest build per codename from `releases.grapheneos.org`; patch level from the `grapheneos.org/releases` changelog |
 | Halcyon                     | AOSP      | ✅ Active       | ⚠️ Website  | AOSP; commits Sep 2026, Android 16 Bloom (16.2 in dev); devices documented only on wiki.                                                 |
-| Halogen OS                  | AOSP      | ✅ Active       | ⚠️ Website  | AOSP; XOS-16.2 releases Jun 2026 for Nothing Pong/Spacewar; no device-list JSON.                                                         |
 | HentaiOS                    | AOSP      | ⚠️ Unclear      | ⚠️ GitHub   | AOSP/helluvaOS; last A15 "Vallhound"; officialDevices TOML last commit Jun 2025.                                                         |
 | HyconOS                     | AOSP      | ❌ Discontinued | ❌ No data  | AOSP via PixelExperience/RevengeOS; final release v4.5.1 Sep 2021; repos inactive.                                                       |
 | Ion OS                      | AOSP      | ❌ Discontinued | ❌ No data  | AOSP/"Pixel Goodies"; org repos all last updated Sep 2, 2020, builds marked EOL 2020.                                                    |
@@ -804,7 +804,9 @@ the gate _and_ is unique to one device.
 | Matrixx              | C     | pinned `Matrixx-Devices/official_devices` devices.json                    |
 | AfterlifeOS          | C     | pinned `AfterlifeOS/device_afterlife_ota` devices.json                    |
 | MistOS               | C     | pinned `MistOS-Devices/official_devices` buildDevices.json                |
+| BaikalOS             | C     | pinned `BaikalOS/android_vendor_BaikalOTA` `<codename>.json` (13.0)       |
 | Black Iron Project   | C     | per-device `OTA/builds/<codename>.json` (z16)                             |
+| Halogen OS           | A     | `halogenos.org/devices/<codename>` (link published by the devices page)   |
 | SparkOS              | C     | pinned `spark-os.tech/download` (`__NEXT_DATA__`)                         |
 | YAAP AOSP            | C     | per-device `device-info/<codename>/<codename>.json`                       |
 | CatalystOS           | C     | pinned `catalyst-android/OTA` devices.json (branch 13)                    |
@@ -955,11 +957,17 @@ fragile than the tiers above.
   publishes for crawlers.
 - VoltageOS — implemented from `VoltageOS/android_vendor_voltageota`, one build
   document per device at the repository root (the 2026-11 scan missed it).
-- halogenOS — `halogenos.org/devices` is server-rendered; two devices, so left
-  for when the roster is worth a parser.
-- LMODroid, StatiXOS — sites did not resolve during the scan.
-- Halcyon, Project Elixir, Miku-UI, The XPerience Project, Xdroid, EuclidOS —
-  org exists but no roster-shaped file was found; their sites are JS apps.
+- halogenOS — implemented from the server-rendered `halogenos.org/devices`
+  cards; two Nothing devices with newest build dates.
+- LMODroid, StatiXOS — sites still did not resolve during the 2026-12-25
+  triage; their GitHub organisations have no roster repository.
+- Project Elixir — `ProjectElixir-Devices/official_devices` has branches
+  A12–A17. A17 lists 68 devices but with placeholder timestamps
+  (`1700000000`) and empty URLs, while A16's real builds end in 2024; wait for
+  real A17 builds instead of publishing placeholder dates.
+- Halcyon, Miku-UI, The XPerience Project, Xdroid, EuclidOS — org exists but
+  no roster-shaped file was found; their sites are JS apps.
+- EunoiaOS — `eunoia_OTA` holds only `X00TD/changes.txt`; no roster.
 
 ### Not rosters (avoid)
 

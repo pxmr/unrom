@@ -15,13 +15,13 @@ the property is absent: see the neutrality rule in
 | -------------------------------------------------------- | ------ |
 | Devices                                                  | 17,643 |
 | ROM projects                                             | 274    |
-| Device–ROM mappings                                      | 3,698  |
-| Mappings with a build date                               | 1,827  |
+| Device–ROM mappings                                      | 3,703  |
+| Mappings with a build date                               | 1,832  |
 | Mappings documenting relock supported                    | 91     |
 | Mappings documenting relock unsupported                  | 306    |
 | Mappings with a verified-boot statement                  | 19     |
-| Mappings with evidence (a date, relock or verified boot) | 2,175  |
-| Mappings whose source states official or unofficial      | 151    |
+| Mappings with evidence (a date, relock or verified boot) | 2,180  |
+| Mappings whose source states official or unofficial      | 154    |
 | Mappings the source marks legacy/unsupported             | 36     |
 
 ## Per ROM
@@ -98,9 +98,11 @@ build shipped.
 | CatalystOS                  | discontinued | 5       | 0      | 0            | none         | 2026-12-25 |
 | Tequila OS                  | discontinued | 5       | 0      | 0            | none         | 2026-12-25 |
 | WitAqua                     | active       | 5       | 0      | 5            | 2025-02-27   | 2026-12-25 |
+| BaikalOS                    | active       | 4       | 0      | 4            | 2025-11-07   | 2026-12-25 |
 | EtherealOS                  | active       | 3       | 0      | 0            | none         | 2026-12-25 |
 | Project Sakura              | active       | 3       | 0      | 0            | none         | 2026-12-25 |
 | AIM ROM                     | discontinued | 2       | 0      | 0            | none         | 2026-12-25 |
+| Halogen OS                  | active       | 2       | 0      | 2            | 2026-12-21   | 2026-12-25 |
 | Abhix MIUI                  | unknown      | 0       | 0      | 0            | none         | never      |
 | AetheriaOS                  | unknown      | 0       | 0      | 0            | none         | never      |
 | AetherOS                    | unknown      | 0       | 0      | 0            | none         | never      |
@@ -123,7 +125,6 @@ build shipped.
 | AuroraDroid                 | unknown      | 0       | 0      | 0            | none         | never      |
 | AviumUI                     | unknown      | 0       | 0      | 0            | none         | never      |
 | AyakaUI                     | unknown      | 0       | 0      | 0            | none         | never      |
-| BaikalOS                    | active       | 0       | 0      | 0            | none         | never      |
 | BananaDroid                 | discontinued | 0       | 0      | 0            | none         | never      |
 | BeastROMs                   | discontinued | 0       | 0      | 0            | none         | never      |
 | BenzeneOS                   | unknown      | 0       | 0      | 0            | none         | never      |
@@ -176,7 +177,6 @@ build shipped.
 | Good4Nothing-AOSP           | unknown      | 0       | 0      | 0            | none         | never      |
 | Halcyon                     | active       | 0       | 0      | 0            | none         | never      |
 | Halcyon - Calla Lily        | unknown      | 0       | 0      | 0            | none         | never      |
-| Halogen OS                  | active       | 0       | 0      | 0            | none         | never      |
 | HaloUI                      | unknown      | 0       | 0      | 0            | none         | never      |
 | HentaiOS                    | unknown      | 0       | 0      | 0            | none         | never      |
 | HertzifyOS                  | unknown      | 0       | 0      | 0            | none         | never      |

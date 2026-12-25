@@ -79,6 +79,12 @@
       "lastError": null
     },
     {
+      "id": "baikalos",
+      "file": "baikalos.json",
+      "lastSuccessAt": "2026-12-25T19:28:57.362Z",
+      "lastError": null
+    },
+    {
       "id": "black-iron-project",
       "file": "blackiron.json",
       "lastSuccessAt": "2026-12-25T18:23:12.363Z",
@@ -196,6 +202,12 @@
       "id": "grapheneos",
       "file": "grapheneos.json",
       "lastSuccessAt": "2026-12-25T18:23:12.363Z",
+      "lastError": null
+    },
+    {
+      "id": "halogen-os",
+      "file": "halogenos.html",
+      "lastSuccessAt": "2026-12-25T19:28:46.486Z",
       "lastError": null
     },
     {

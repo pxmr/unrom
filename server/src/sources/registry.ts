@@ -3,6 +3,7 @@ import { createParser, selectors } from "./adapter.ts";
 import type { DeviceSource } from "./adapter.ts";
 import { parseAICP } from "./aicp.ts";
 import { parseAlphaDroid, parseAlphaDroidJson } from "./alphadroid.ts";
+import { parseBaikalOS } from "./baikalos.ts";
 import { parseAxpOs } from "./axp-os.ts";
 import { parseAxionOs } from "./axionos.ts";
 import { parseBlackIron } from "./blackiron.ts";
@@ -14,6 +15,7 @@ import { parseArrowOS } from "./arrowos.ts";
 import { parseEos, parseFrozenEos } from "./eos.ts";
 import { parseEvolutionX } from "./evolutionx.ts";
 import { parseGrapheneOS } from "./grapheneos.ts";
+import { parseHalogenOS } from "./halogenos.ts";
 import { parseHavocOS } from "./havocos.ts";
 import { parseIode, parseIodeHtml } from "./iode.ts";
 import { parseKaliNetHunter } from "./kali-nethunter.ts";
@@ -61,6 +63,7 @@ export const EXPECTED_FIELDS: Record<
   Partial<Record<PublishedFact, boolean>>
 > = {
   "alphadroid.json": { buildDate: true, securityPatch: true },
+  "baikalos.json": { buildDate: true, buildKind: true },
   "calyxos.html": { buildDate: true },
   "candyroms.json": { buildDate: true, buildKind: true },
   "carbon.html": { buildDate: true },
@@ -69,6 +72,7 @@ export const EXPECTED_FIELDS: Record<
   "eos.json": { lifecycle: true },
   "evolutionx.json": { buildDate: true },
   "grapheneos.json": { buildDate: true, securityPatch: true },
+  "halogenos.html": { buildDate: true },
   "lineageos.json": { buildDate: true, securityPatch: true },
   "lunaris.json": { buildDate: true, securityPatch: true },
   "pixelextended.json": { buildDate: true },
@@ -85,6 +89,7 @@ export const EXPECTED_FIELDS: Record<
 // without a build has no build metadata by definition, so it is not checked.
 export const COMPLETE_FIELDS: Record<string, readonly PublishedFact[]> = {
   "alphadroid.json": ["buildDate"],
+  "baikalos.json": ["buildDate", "buildKind"],
   "calyxos.html": ["buildDate"],
   "candyroms.json": ["buildDate", "buildKind"],
   "carbon.html": ["buildDate"],
@@ -93,6 +98,7 @@ export const COMPLETE_FIELDS: Record<string, readonly PublishedFact[]> = {
   "eos.json": ["relock"],
   "evolutionx.json": ["buildDate"],
   "grapheneos.json": ["buildDate", "securityPatch"],
+  "halogenos.html": ["buildDate"],
   "iode.html": ["relock"],
   "lineageos.json": ["buildDate", "securityPatch"],
   "lineageos-microg.html": ["buildDate"],
@@ -641,6 +647,12 @@ const specialSources: SourceAdapter[] = [
     file: "grapheneos.json",
     parse: parseGrapheneOS,
   },
+  {
+    id: "halogen-os",
+    romName: "Halogen OS",
+    file: "halogenos.html",
+    parse: parseHalogenOS,
+  },
   { id: "iode", romName: "iodéOS", file: "iode.json", parse: parseIode },
   { id: "iode", romName: "iodéOS", file: "iode.html", parse: parseIodeHtml },
   {
@@ -684,6 +696,12 @@ const specialSources: SourceAdapter[] = [
     romName: "YAAP AOSP",
     file: "yaap.json",
     parse: parseYaap,
+  },
+  {
+    id: "baikalos",
+    romName: "BaikalOS",
+    file: "baikalos.json",
+    parse: parseBaikalOS,
   },
   {
     id: "black-iron-project",

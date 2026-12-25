@@ -10,6 +10,7 @@ import {
 } from "./fetch/alphadroid.ts";
 import { listDevices as listCalyxOS } from "./fetch/calyxos.ts";
 import { listDevices as listArrowOS } from "./fetch/arrowos.ts";
+import { listDevices as listBaikalOS } from "./fetch/baikalos.ts";
 import { listDevices as listAospExtended } from "./fetch/aospextended.ts";
 import { listDevices as listAwakenOS } from "./fetch/awakenos.ts";
 import { listDevices as listAxpOs } from "./fetch/axp-os.ts";
@@ -57,6 +58,7 @@ import { listDevices as listWitAqua } from "./fetch/witaqua.ts";
 import { listDevices as listEos } from "./fetch/eos.ts";
 import { listDevices as listEvolutionX } from "./fetch/evolutionx.ts";
 import { listDevices as listGrapheneOS } from "./fetch/grapheneos.ts";
+import { listDevices as listHalogenOS } from "./fetch/halogenos.ts";
 import { listDevices as listHavocOS } from "./fetch/havocos.ts";
 import {
   listDevices as listIode,
@@ -98,6 +100,7 @@ export const sources: Source[] = [
   { id: "alphadroid", file: "alphadroid.json", fetch: listAlphaDroidSite },
   { id: "calyxos", file: "calyxos.html", fetch: listCalyxOS },
   { id: "arrowos", file: "arrowos.txt", fetch: listArrowOS },
+  { id: "baikalos", file: "baikalos.json", fetch: listBaikalOS },
   { id: "aospextended", file: "aospextended.json", fetch: listAospExtended },
   { id: "awakenos", file: "awakenos.json", fetch: listAwakenOS },
   { id: "axp-os", file: "axp-os.json", fetch: listAxpOs },
@@ -141,6 +144,7 @@ export const sources: Source[] = [
   { id: "eos", file: "eos.json", fetch: listEos },
   { id: "evolutionx", file: "evolutionx.json", fetch: listEvolutionX },
   { id: "grapheneos", file: "grapheneos.json", fetch: listGrapheneOS },
+  { id: "halogen-os", file: "halogenos.html", fetch: listHalogenOS },
   { id: "havocos", file: "havocos.txt", fetch: listHavocOS },
   { id: "iode", file: "iode.json", fetch: listIode },
   { id: "iode", file: "iode.html", fetch: listIodeSupported },
