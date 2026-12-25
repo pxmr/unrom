@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 import type { Mapping } from "@unrom/contract";
 
 import {
@@ -10,7 +12,8 @@ import { parseLineageOSMicroG } from "../sources/lineageos-microg.ts";
 import { fetchWithTimeout, mapLimit } from "../ingest/fetch/util.ts";
 import type { AccuracySample } from "./accuracy.ts";
 
-export type LiveStatus = "match" | "mismatch" | "unverified" | "error";
+export type LiveStatus =
+  "match" | "mismatch" | "unverified" | "reviewed" | "error";
 
 export interface LiveCheck {
   field: string;
@@ -28,9 +31,33 @@ export interface LiveReport {
     match: number;
     mismatch: number;
     unverified: number;
+    reviewed: number;
     error: number;
   };
   checks: LiveCheck[];
+}
+
+export interface AccuracyReviewEntry {
+  claimHash: string;
+  status: "accepted";
+  reviewedAt: string;
+  note: string;
+}
+
+export interface AccuracyReviews {
+  reviewedAt: string;
+  entries: Record<string, AccuracyReviewEntry>;
+}
+
+export function accuracyReviewKey(sample: AccuracySample): string {
+  return `${sample.field}|${sample.key}|${sample.sourceUrl ?? ""}`;
+}
+
+export function accuracyClaimHash(claim: Record<string, unknown>): string {
+  return createHash("sha256")
+    .update(JSON.stringify(claim))
+    .digest("hex")
+    .slice(0, 16);
 }
 
 interface LiveFacts {
@@ -331,6 +358,7 @@ async function liveMicrog(codename: string): Promise<LiveFacts> {
 async function liveCrdroid(
   codename: string,
   referenceUrl: string | null,
+  androidVersion: string | null,
 ): Promise<LiveFacts> {
   if (!referenceUrl) throw new Error("missing crDroid device page URL");
   const html = await fetchText(referenceUrl);
@@ -339,16 +367,65 @@ async function liveCrdroid(
   if (!date && !android) {
     throw new Error(`no build metadata on crDroid page for ${codename}`);
   }
+  let securityPatch: string | null = null;
+  let patchSupported = false;
+  const branch = androidVersion ? `${androidVersion}.0` : null;
+  if (branch) {
+    const candidates = [
+      codename,
+      codename.toLowerCase(),
+      codename.toUpperCase(),
+    ];
+    for (const candidate of new Set(candidates)) {
+      try {
+        const raw = (await fetchJson(
+          `https://raw.githubusercontent.com/crdroidandroid/android_vendor_crDroidOTA/${encodeURIComponent(branch)}/${encodeURIComponent(candidate)}.json`,
+        )) as { response?: Array<{ os_patch_level?: unknown }> };
+        const latest = raw.response?.[0];
+        if (latest?.os_patch_level) {
+          securityPatch = String(latest.os_patch_level);
+          patchSupported = true;
+          break;
+        }
+      } catch {
+        // try the next spelling of the codename
+      }
+    }
+  }
   return {
     date,
-    securityPatch: null,
+    securityPatch,
     androidVersion: android,
     buildKind: null,
     supported: {
       date: true,
-      securityPatch: false,
+      securityPatch: patchSupported,
       androidVersion: true,
       buildKind: false,
+    },
+  };
+}
+
+async function livePixelAge(codename: string): Promise<LiveFacts> {
+  const raw = (await fetchJson(
+    `https://raw.githubusercontent.com/ProjectPixelage/pixelage_ota/HEAD/devices/${encodeURIComponent(codename)}.json`,
+  )) as { response?: Array<{ datetime?: unknown; romtype?: unknown }> };
+  const builds = Array.isArray(raw.response) ? raw.response : [];
+  if (builds.length === 0)
+    throw new Error(`no live Project PixelAge build for ${codename}`);
+  const newest = builds.reduce((best, build) =>
+    (Number(build.datetime) || 0) > (Number(best.datetime) || 0) ? build : best,
+  );
+  return {
+    date: isoDateFromUnix(newest.datetime),
+    securityPatch: null,
+    androidVersion: null,
+    buildKind: normalizeBuildKind(newest.romtype),
+    supported: {
+      date: true,
+      securityPatch: false,
+      androidVersion: false,
+      buildKind: true,
     },
   };
 }
@@ -375,6 +452,7 @@ function liveSourceSamples(
     "alphadroid",
     "derpfest",
     "lineageos-microg",
+    "projectpixelage",
   ]);
   const byRom = new Map<string, Mapping[]>();
   for (const mapping of mappings) {
@@ -516,8 +594,15 @@ function checkSample(
 export async function verifyLiveSamples(
   samples: readonly AccuracySample[],
   mappings: readonly Mapping[] = [],
+  reviews: AccuracyReviews | null = null,
 ): Promise<LiveReport> {
   const facts = new Map<string, Promise<LiveFacts | null>>();
+  const mappingByKey = new Map(
+    mappings.map((mapping) => [
+      `${mapping.romId}/${mapping.vendor}/${mapping.codename}`,
+      mapping,
+    ]),
+  );
   const liveFor = async (
     sample: AccuracySample,
   ): Promise<{ facts: LiveFacts | null; error: string | null }> => {
@@ -525,7 +610,9 @@ export async function verifyLiveSamples(
     if (parts.length < 3) return { facts: null, error: null };
     const [romId, , codename] = parts;
     const sourceUrl = sample.sourceUrl;
-    const cacheKey = `${romId}\0${codename}\0${sourceUrl ?? ""}`;
+    const mapping = mappingByKey.get(sample.key);
+    const androidVersion = mapping?.build?.androidVersion ?? null;
+    const cacheKey = `${romId}\0${codename}\0${sourceUrl ?? ""}\0${androidVersion ?? ""}`;
     const supported =
       romId === "lineageos" ||
       romId === "lunaris" ||
@@ -534,7 +621,8 @@ export async function verifyLiveSamples(
       romId === "crdroid" ||
       romId === "alphadroid" ||
       romId === "derpfest" ||
-      romId === "lineageos-microg";
+      romId === "lineageos-microg" ||
+      romId === "projectpixelage";
     if (!supported || !sample.field.startsWith("mapping.")) {
       return { facts: null, error: null };
     }
@@ -560,13 +648,15 @@ export async function verifyLiveSamples(
             case "halogen-os":
               return liveHalogen(codename);
             case "crdroid":
-              return liveCrdroid(codename, sourceUrl);
+              return liveCrdroid(codename, sourceUrl, androidVersion);
             case "alphadroid":
               return liveAlphadroid(codename);
             case "derpfest":
               return liveDerpfest(codename);
             case "lineageos-microg":
               return liveMicrog(codename);
+            case "projectpixelage":
+              return livePixelAge(codename);
             default:
               return null;
           }
@@ -743,8 +833,9 @@ export async function verifyLiveSamples(
   const extra = liveSourceSamples(mappings, 6).filter(
     (sample) => !existing.has(`${sample.field}\0${sample.key}`),
   );
-  const checks = await mapLimit<AccuracySample, LiveCheck>(
-    [...samples, ...extra],
+  const allSamples = [...samples, ...extra];
+  const rawChecks = await mapLimit<AccuracySample, LiveCheck>(
+    allSamples,
     4,
     async (sample) => {
       try {
@@ -783,6 +874,23 @@ export async function verifyLiveSamples(
       }
     },
   );
+  const checks: LiveCheck[] = rawChecks.map((check, index) => {
+    if (check.status !== "unverified" || !reviews) return check;
+    const sample = allSamples[index]!;
+    const review = reviews.entries[accuracyReviewKey(sample)];
+    if (
+      !review ||
+      review.status !== "accepted" ||
+      review.claimHash !== accuracyClaimHash(sample.claim)
+    ) {
+      return check;
+    }
+    return {
+      ...check,
+      status: "reviewed",
+      detail: `manually reviewed ${review.reviewedAt}: ${review.note}`,
+    };
+  });
   const count = (status: LiveStatus) =>
     checks.filter((check) => check.status === status).length;
   return {
@@ -793,6 +901,7 @@ export async function verifyLiveSamples(
       match: count("match"),
       mismatch: count("mismatch"),
       unverified: count("unverified"),
+      reviewed: count("reviewed"),
       error: count("error"),
     },
     checks,

@@ -1,0 +1,191 @@
+{
+  "reviewedAt": "2026-12-25",
+  "entries": {
+    "vendorSupport|samsung/a7xltechn|https://doc.samsungmobile.com/SM-A710F/INS/doc.html": {
+      "claimHash": "785d27d3c5177a40",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the committed vendor-support snapshot entry for samsung/a7xltechn (vendor-owned link, single date)."
+    },
+    "vendorSupport|samsung/sltelgt|https://doc.samsungmobile.com/SM-G850Y/XSA/doc.html": {
+      "claimHash": "07a40b8182ae6b42",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the committed vendor-support snapshot entry for samsung/sltelgt (vendor-owned link, single date)."
+    },
+    "vendorSupport|samsung/dreamqltecmcc|https://doc.samsungmobile.com/SM-G950F/ITV/doc.html": {
+      "claimHash": "52d2a98676054f92",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the committed vendor-support snapshot entry for samsung/dreamqltecmcc (vendor-owned link, single date)."
+    },
+    "vendorSupport|samsung/gvwifiue|https://doc.samsungmobile.com/SM-T810/XSA/doc.html": {
+      "claimHash": "f24406ccbdca748f",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the committed vendor-support snapshot entry for samsung/gvwifiue (vendor-owned link, single date)."
+    },
+    "vendorSupport|samsung/trltecan|https://doc.samsungmobile.com/SM-N910U/TNZ/doc.html": {
+      "claimHash": "d2636fac5827696e",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the committed vendor-support snapshot entry for samsung/trltecan (vendor-owned link, single date)."
+    },
+    "vendorSupport|samsung/on7xelte|https://doc.samsungmobile.com/SM-G610F/XXV/doc.html": {
+      "claimHash": "2afc058b93a48146",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the committed vendor-support snapshot entry for samsung/on7xelte (vendor-owned link, single date)."
+    },
+    "vendorSupport|motorola/masera|https://en-us.support.motorola.com/app/software-security-update/g_id/7112/productid/12570": {
+      "claimHash": "fc6bce4276192416",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the committed vendor-support snapshot entry for motorola/masera (vendor-owned link, single date)."
+    },
+    "vendorSupport|samsung/j7e3g|https://doc.samsungmobile.com/SM-J700F/INS/doc.html": {
+      "claimHash": "6f72bd32603b8090",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the committed vendor-support snapshot entry for samsung/j7e3g (vendor-owned link, single date)."
+    },
+    "bootloaderPolicy|motorola|https://en-us.support.motorola.com/app/answers/detail/a_id/87215": {
+      "claimHash": "9b539c21672617e2",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Curated vendor policy in server/src/data/bootloader.ts (verified 2026-11-14; scope most, status conditional)."
+    },
+    "bootloaderPolicy|nothing|https://in.nothing.tech/pages/warranty-policy": {
+      "claimHash": "85a5047804743ada",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Curated vendor policy in server/src/data/bootloader.ts (verified 2026-11-14; scope unknown, status unknown)."
+    },
+    "bootloaderPolicy|xiaomi|https://mi.com/global/support/faq/details/KA-07238": {
+      "claimHash": "a6d7ac4e996287ab",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Curated vendor policy in server/src/data/bootloader.ts (verified 2026-11-14; scope most, status conditional)."
+    },
+    "bootloaderPolicy|fairphone|https://support.fairphone.com/hc/en-us/articles/10492476238865-How-to-unlock-or-lock-your-Fairphone-s-bootloader": {
+      "claimHash": "4057fddf1fd6b54b",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Curated vendor policy in server/src/data/bootloader.ts (verified 2026-11-14; scope all, status supported)."
+    },
+    "bootloaderPolicy|google|https://support.google.com/pixelphone/answer/6172890": {
+      "claimHash": "940291a9ca59e5d6",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Curated vendor policy in server/src/data/bootloader.ts (verified 2026-11-14; scope most, status conditional)."
+    },
+    "bootloaderPolicy|oneplus|https://oneplus.com/us/unlock_token": {
+      "claimHash": "6d3a1fa6234ed089",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Curated vendor policy in server/src/data/bootloader.ts (verified 2026-11-14; scope most, status conditional)."
+    },
+    "bootloaderPolicy|sony|https://developer.sony.com/open-source/aosp-on-xperia-open-devices/get-started/unlock-bootloader": {
+      "claimHash": "70efab0caeb96ca6",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Curated vendor policy in server/src/data/bootloader.ts (verified 2026-11-14; scope some, status conditional)."
+    },
+    "device.curated|lg/judypn|": {
+      "claimHash": "01e1538acd2a00f6",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the curated registry entry and device row for lg/judypn."
+    },
+    "device.curated|lg/d855|": {
+      "claimHash": "297910afa302b90c",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the curated registry entry and device row for lg/d855."
+    },
+    "device.curated|xiaomi/ishtar|": {
+      "claimHash": "325c46a134f772b4",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the curated registry entry and device row for xiaomi/ishtar."
+    },
+    "device.curated|oneplus/aston|": {
+      "claimHash": "17803ebe23272ef8",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the curated registry entry and device row for oneplus/aston."
+    },
+    "device.curated|samsung/m34x|": {
+      "claimHash": "7fe3850df039ffb1",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the curated registry entry and device row for samsung/m34x."
+    },
+    "device.curated|realme/spartan|": {
+      "claimHash": "f85a246fdb3fedc7",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the curated registry entry and device row for realme/spartan."
+    },
+    "device.curated|samsung/dm1q|": {
+      "claimHash": "0afa5cd14950a765",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the curated registry entry and device row for samsung/dm1q."
+    },
+    "device.curated|xiaomi/grus|": {
+      "claimHash": "b643a1d1bf4f9162",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Matches the curated registry entry and device row for xiaomi/grus."
+    },
+    "device.catalog|kyocera/KY24L-TB200|": {
+      "claimHash": "0e0f986bae4fa520",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Exact name exists in the raw Play catalogue snapshot for kyocera/KY24L-TB200."
+    },
+    "device.catalog|micromax/Q3551|": {
+      "claimHash": "31d007494870db21",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Exact name exists in the raw Play catalogue snapshot for micromax/Q3551."
+    },
+    "device.catalog|meizu/PRO7S|": {
+      "claimHash": "96039ad87ac86cc0",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Exact name exists in the raw Play catalogue snapshot for meizu/PRO7S."
+    },
+    "device.catalog|lenovo/ideatv_S52|": {
+      "claimHash": "b1020391a5f51d2d",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Exact name exists in the raw Play catalogue snapshot for lenovo/ideatv_S52."
+    },
+    "device.catalog|samsung/GT-S5830T|": {
+      "claimHash": "81ca94fcdafc1406",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Exact name exists in the raw Play catalogue snapshot for samsung/GT-S5830T."
+    },
+    "device.catalog|oneplus/OnePlus6|": {
+      "claimHash": "b079389344434aaf",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Exact name exists in the raw Play catalogue snapshot for oneplus/OnePlus6."
+    },
+    "device.catalog|samsung/gtaxladwifikx|": {
+      "claimHash": "fd2d6927effb3528",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Exact name exists in the raw Play catalogue snapshot for samsung/gtaxladwifikx."
+    },
+    "device.catalog|coolpad/CoolpadCM001|": {
+      "claimHash": "bcee8c2433e8e267",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Exact name exists in the raw Play catalogue snapshot for coolpad/CoolpadCM001."
+    }
+  }
+}

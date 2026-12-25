@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { verifyLiveSamples } from "../src/build/accuracy-live.ts";
+import {
+  accuracyClaimHash,
+  accuracyReviewKey,
+  verifyLiveSamples,
+} from "../src/build/accuracy-live.ts";
 import type { AccuracySample } from "../src/build/accuracy.ts";
 
 const sample = (securityPatch: string): AccuracySample => ({
@@ -97,4 +101,38 @@ test("live sample check reports unsupported samples as unverified", async () => 
     },
   ]);
   assert.equal(report.summary.unverified, 1);
+});
+
+test("manual review accepts a matching claim and expires when it changes", async () => {
+  const claim = { vendor: "google", codename: "tokay" };
+  const sample: AccuracySample = {
+    field: "device.catalog",
+    key: "google/tokay",
+    claim,
+    source: "catalog",
+    sourceUrl: null,
+    referenceUrl: null,
+  };
+  const reviews = {
+    reviewedAt: "2026-12-25",
+    entries: {
+      [accuracyReviewKey(sample)]: {
+        claimHash: accuracyClaimHash(claim),
+        status: "accepted" as const,
+        reviewedAt: "2026-12-25",
+        note: "matches the Play catalogue row",
+      },
+    },
+  };
+  const reviewed = await verifyLiveSamples([sample], [], reviews);
+  assert.equal(reviewed.summary.reviewed, 1);
+  assert.equal(reviewed.summary.unverified, 0);
+
+  const changed = await verifyLiveSamples(
+    [{ ...sample, claim: { ...claim, vendor: "other" } }],
+    [],
+    reviews,
+  );
+  assert.equal(changed.summary.unverified, 1);
+  assert.equal(changed.summary.reviewed, 0);
 });

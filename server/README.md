@@ -86,8 +86,11 @@ hosts (XDA returns 403 to automated checks; see
 `server/src/data/observed-exceptions.ts`) are reported as tracked exceptions,
 not unresolved warnings. `ACCURACY_SAMPLE` sets samples per stratum (default 8). `accuracy:verify` (or `ACCURACY_LIVE=1`) additionally
 re-fetches the live endpoints behind supported samples (LineageOS, Lunaris,
-BaikalOS, Halogen OS) and fails on a value mismatch; it is not part of CI or the
-offline refresh because it depends on upstream availability.
+BaikalOS, Halogen OS, crDroid, AlphaDroid, DerpFest, LineageOS for microG,
+Project PixelAge) and fails on a value mismatch; it is not part of CI or the
+offline refresh because it depends on upstream availability. Claims that cannot
+be checked automatically are reviewed manually in `server/accuracy-reviews.json`;
+each entry stores a hash of the claim, so a changed value expires its review.
 
 `check:sources` reads `server/source-health.json` and fails when a source's last
 attempt failed, when it has never returned data, or when its last success is

@@ -13,8 +13,9 @@ import type {
 } from "@unrom/contract";
 
 import {
-  AUDIT_REPORT_PATH,
   ACCURACY_REPORT_PATH,
+  ACCURACY_REVIEWS_PATH,
+  AUDIT_REPORT_PATH,
   DATA_DIR,
   JSON_PATH,
   NDJSON_PATH,
@@ -35,6 +36,7 @@ import { selectCatalog } from "../sources/catalog.ts";
 import { parseAllSources } from "../validate.ts";
 import { auditAccuracy } from "./accuracy.ts";
 import { verifyLiveSamples } from "./accuracy-live.ts";
+import type { AccuracyReviews } from "./accuracy-live.ts";
 
 interface DatasetFile {
   meta: Meta;
@@ -116,10 +118,19 @@ const report = auditAccuracy({
   sampleSize,
 });
 
+let reviews: AccuracyReviews | null = null;
+try {
+  reviews = JSON.parse(
+    await readFile(ACCURACY_REVIEWS_PATH, "utf8"),
+  ) as AccuracyReviews;
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+}
+
 const liveEnabled =
   process.argv.includes("--live") || process.env.ACCURACY_LIVE === "1";
 const live = liveEnabled
-  ? await verifyLiveSamples(report.samples, dataset.mappings)
+  ? await verifyLiveSamples(report.samples, dataset.mappings, reviews)
   : undefined;
 const output = live ? { ...report, live } : report;
 
@@ -167,7 +178,8 @@ if (live) {
   const { summary } = live;
   console.log(
     `  live sample checks: ${summary.match}/${summary.total} match, ` +
-      `${summary.mismatch} mismatch, ${summary.unverified} unverified, ${summary.error} error`,
+      `${summary.mismatch} mismatch, ${summary.unverified} unverified, ` +
+      `${summary.reviewed} manually reviewed, ${summary.error} error`,
   );
   for (const check of live.checks.filter(
     (entry) => entry.status === "mismatch" || entry.status === "error",

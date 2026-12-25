@@ -20,6 +20,7 @@ import {
 } from "../data/identity.ts";
 import { curatedEntriesForCodename } from "../data/registry.ts";
 import { isObservedBlockedHost } from "../data/observed-exceptions.ts";
+import { isAcceptedDuplicateCodename } from "../data/catalog-duplicate-policy.ts";
 import { RELOCK_RULES } from "../data/relock.ts";
 import { referenceFallbackFor } from "../data/reference-fallbacks.ts";
 import { VERIFIED_BOOT_RULES } from "../data/verified-boot.ts";
@@ -125,6 +126,7 @@ export interface AccuracyReport {
       nameCollisionDevices: number;
       duplicateLikePairs: number;
       genericTvDuplicatePairs: number;
+      acceptedDuplicateLikePairs: number;
       otherDuplicateLikePairs: number;
     };
     nameGaps: number;
@@ -1198,8 +1200,10 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
   }
   let duplicateLikePairs = 0;
   let genericTvDuplicatePairs = 0;
-  for (const devices of devicesByCodename.values()) {
+  let acceptedDuplicateLikePairs = 0;
+  for (const [codename, devices] of devicesByCodename) {
     if (devices.length < 2) continue;
+    const accepted = isAcceptedDuplicateCodename(codename);
     for (let i = 0; i < devices.length; i++) {
       for (let j = i + 1; j < devices.length; j++) {
         const left = devices[i]!;
@@ -1212,11 +1216,14 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
         duplicateLikePairs++;
         if (genericTvName.test(`${left.name ?? ""} ${right.name ?? ""}`)) {
           genericTvDuplicatePairs++;
+        } else if (accepted) {
+          acceptedDuplicateLikePairs++;
         }
       }
     }
   }
-  const otherDuplicateLikePairs = duplicateLikePairs - genericTvDuplicatePairs;
+  const otherDuplicateLikePairs =
+    duplicateLikePairs - genericTvDuplicatePairs - acceptedDuplicateLikePairs;
 
   const mappingsMissingReference = dataset.mappings.filter(
     (mapping) => mapping.referenceUrl === null,
@@ -1294,6 +1301,7 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
         nameCollisionDevices,
         duplicateLikePairs,
         genericTvDuplicatePairs,
+        acceptedDuplicateLikePairs,
         otherDuplicateLikePairs,
       },
       nameGaps,
