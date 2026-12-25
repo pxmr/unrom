@@ -13,13 +13,13 @@ the property is absent: see the neutrality rule in
 
 | Fact                                                     | Count |
 | -------------------------------------------------------- | ----- |
-| Devices                                                  | 9,279 |
+| Devices                                                  | 9,280 |
 | ROM projects                                             | 274   |
-| Device–ROM mappings                                      | 3,985 |
-| Mappings with a build date                               | 1,826 |
+| Device–ROM mappings                                      | 3,987 |
+| Mappings with a build date                               | 1,827 |
 | Mappings with documented relock                          | 397   |
 | Mappings with a verified-boot statement                  | 19    |
-| Mappings with evidence (a date, relock or verified boot) | 2,174 |
+| Mappings with evidence (a date, relock or verified boot) | 2,175 |
 | Mappings whose source states official or unofficial      | 151   |
 | Mappings the source marks legacy/unsupported             | 36    |
 
@@ -34,72 +34,72 @@ build shipped.
 
 | ROM                         | Status       | Devices | Legacy | With a build | Newest build | Last fetch |
 | --------------------------- | ------------ | ------- | ------ | ------------ | ------------ | ---------- |
-| LineageOS                   | active       | 681     | 0      | 393          | 2026-12-24   | 2026-12-24 |
-| LineageOS for microG        | active       | 484     | 0      | 484          | 2026-12-24   | 2026-12-24 |
-| crDroid                     | active       | 337     | 0      | 337          | 2026-12-24   | 2026-12-24 |
-| /e/OS                       | active       | 266     | 36     | 0            | none         | 2026-12-24 |
-| PixelExperience             | discontinued | 164     | 0      | 0            | none         | 2026-12-24 |
-| Evolution X                 | active       | 162     | 0      | 162          | 2026-12-23   | 2026-12-24 |
-| DerpFest                    | active       | 151     | 0      | 151          | 2026-12-23   | 2026-12-24 |
-| Kali NetHunter              | active       | 144     | 0      | 0            | none         | 2026-12-24 |
-| Project Infinity X          | active       | 115     | 0      | 0            | none         | 2026-12-24 |
-| PixelOS                     | active       | 98      | 0      | 98           | 2026-12-23   | 2026-12-24 |
-| AlphaDroid                  | active       | 92      | 0      | 90           | 2026-11-16   | 2026-12-24 |
-| dotOS                       | discontinued | 84      | 0      | 0            | none         | 2026-12-24 |
-| Project Matrixx             | discontinued | 83      | 0      | 0            | none         | 2026-12-24 |
-| Project Blaze               | discontinued | 74      | 0      | 0            | none         | 2026-12-24 |
-| RisingOS                    | active       | 72      | 0      | 0            | none         | 2026-12-24 |
-| AxionOS                     | active       | 68      | 0      | 0            | none         | 2026-12-24 |
-| Paranoid Android            | active       | 65      | 0      | 0            | none         | 2026-12-24 |
-| CorvusOS                    | discontinued | 63      | 0      | 0            | none         | 2026-12-24 |
-| iodéOS                      | active       | 62      | 0      | 0            | none         | 2026-12-24 |
-| AfterlifeOS                 | active       | 61      | 0      | 0            | none         | 2026-12-24 |
-| BlissROMs                   | active       | 61      | 0      | 0            | none         | 2026-12-24 |
-| Carbon ROM                  | active       | 55      | 0      | 55           | 2026-10-29   | 2026-12-24 |
-| Lunaris AOSP                | active       | 54      | 0      | 54           | 2026-12-22   | 2026-12-24 |
-| SlimRoms                    | discontinued | 54      | 0      | 0            | none         | 2026-12-24 |
-| DroidX-UI                   | active       | 51      | 0      | 0            | none         | 2026-12-24 |
-| The Kraken Project          | discontinued | 45      | 0      | 0            | none         | 2026-12-24 |
-| AOSiP                       | discontinued | 41      | 0      | 0            | none         | 2026-12-24 |
-| Nameless AOSP               | discontinued | 41      | 0      | 0            | none         | 2026-12-24 |
-| AospExtended                | discontinued | 37      | 0      | 0            | none         | 2026-12-24 |
-| SuperiorOS                  | unknown      | 37      | 0      | 37           | 2024-12-26   | 2026-12-24 |
-| PixysOS                     | active       | 36      | 0      | 0            | none         | 2026-12-24 |
-| Project Lighthouse          | discontinued | 34      | 0      | 0            | none         | 2026-12-24 |
-| MistOS                      | active       | 32      | 0      | 0            | none         | 2026-12-24 |
-| CalyxOS                     | active       | 30      | 0      | 30           | 2026-12-08   | 2026-12-24 |
-| Clover                      | active       | 28      | 0      | 0            | none         | 2026-12-24 |
-| SparkOS                     | active       | 28      | 0      | 0            | none         | 2026-12-24 |
-| AXP.OS                      | active       | 26      | 0      | 0            | none         | 2026-12-24 |
-| Freaky OS                   | discontinued | 25      | 0      | 0            | none         | 2026-12-24 |
-| ArrowOS                     | discontinued | 24      | 0      | 0            | none         | 2026-12-24 |
-| AwakenOS                    | active       | 24      | 0      | 0            | none         | 2026-12-24 |
-| GenesisOS                   | active       | 24      | 0      | 0            | none         | 2026-12-24 |
-| PixelExtended               | active       | 24      | 0      | 24           | 2023-10-05   | 2026-12-24 |
-| CherishOS                   | active       | 23      | 0      | 0            | none         | 2026-12-24 |
-| Havoc-OS                    | discontinued | 23      | 0      | 0            | none         | 2026-12-24 |
-| PixelStar                   | discontinued | 22      | 0      | 0            | none         | 2026-12-24 |
-| CipherOS                    | active       | 21      | 0      | 0            | none         | 2026-12-24 |
-| PalladiumOS                 | discontinued | 20      | 0      | 0            | none         | 2026-12-24 |
-| Project PixelAge            | active       | 20      | 0      | 20           | 2025-06-10   | 2026-12-24 |
-| GrapheneOS                  | active       | 19      | 0      | 19           | 2026-12-16   | 2026-12-24 |
-| VoltageOS                   | active       | 17      | 0      | 17           | 2026-12-23   | 2026-12-24 |
-| YAAP AOSP                   | active       | 15      | 0      | 0            | none         | 2026-12-24 |
-| Black Iron Project          | active       | 14      | 0      | 0            | none         | 2026-12-24 |
-| ReloadedOS                  | unknown      | 13      | 0      | 0            | none         | 2026-12-24 |
-| AICP                        | active       | 10      | 0      | 0            | none         | 2026-12-24 |
-| CandyRoms                   | discontinued | 7       | 0      | 7            | 2021-08-29   | 2026-12-24 |
-| 2by2 Project                | active       | 6       | 0      | 0            | none         | 2026-12-24 |
-| Kenvyra                     | discontinued | 6       | 0      | 0            | none         | 2026-12-24 |
-| SomethingOS                 | discontinued | 6       | 0      | 0            | none         | 2026-12-24 |
-| WaveOS                      | discontinued | 6       | 0      | 0            | none         | 2026-12-24 |
-| ZeusOS                      | discontinued | 6       | 0      | 0            | none         | 2026-12-24 |
-| CatalystOS                  | discontinued | 5       | 0      | 0            | none         | 2026-12-24 |
-| Tequila OS                  | discontinued | 5       | 0      | 0            | none         | 2026-12-24 |
-| WitAqua                     | active       | 5       | 0      | 5            | 2025-02-27   | 2026-12-24 |
-| EtherealOS                  | active       | 3       | 0      | 0            | none         | 2026-12-24 |
-| Project Sakura              | active       | 3       | 0      | 0            | none         | 2026-12-24 |
-| AIM ROM                     | discontinued | 2       | 0      | 0            | none         | 2026-12-24 |
+| LineageOS                   | active       | 681     | 0      | 393          | 2026-12-25   | 2026-12-25 |
+| LineageOS for microG        | active       | 484     | 0      | 484          | 2026-12-25   | 2026-12-25 |
+| crDroid                     | active       | 337     | 0      | 337          | 2026-12-25   | 2026-12-25 |
+| /e/OS                       | active       | 266     | 36     | 0            | none         | 2026-12-25 |
+| PixelExperience             | discontinued | 164     | 0      | 0            | none         | 2026-12-25 |
+| Evolution X                 | active       | 163     | 0      | 163          | 2026-12-24   | 2026-12-25 |
+| DerpFest                    | active       | 151     | 0      | 151          | 2026-12-24   | 2026-12-25 |
+| Kali NetHunter              | active       | 144     | 0      | 0            | none         | 2026-12-25 |
+| Project Infinity X          | active       | 115     | 0      | 0            | none         | 2026-12-25 |
+| PixelOS                     | active       | 98      | 0      | 98           | 2026-12-25   | 2026-12-25 |
+| AlphaDroid                  | active       | 92      | 0      | 90           | 2026-11-16   | 2026-12-25 |
+| dotOS                       | discontinued | 84      | 0      | 0            | none         | 2026-12-25 |
+| Project Matrixx             | discontinued | 83      | 0      | 0            | none         | 2026-12-25 |
+| Project Blaze               | discontinued | 74      | 0      | 0            | none         | 2026-12-25 |
+| RisingOS                    | active       | 72      | 0      | 0            | none         | 2026-12-25 |
+| AxionOS                     | active       | 69      | 0      | 0            | none         | 2026-12-25 |
+| Paranoid Android            | active       | 65      | 0      | 0            | none         | 2026-12-25 |
+| CorvusOS                    | discontinued | 63      | 0      | 0            | none         | 2026-12-25 |
+| iodéOS                      | active       | 62      | 0      | 0            | none         | 2026-12-25 |
+| AfterlifeOS                 | active       | 61      | 0      | 0            | none         | 2026-12-25 |
+| BlissROMs                   | active       | 61      | 0      | 0            | none         | 2026-12-25 |
+| Carbon ROM                  | active       | 55      | 0      | 55           | 2026-10-29   | 2026-12-25 |
+| Lunaris AOSP                | active       | 54      | 0      | 54           | 2026-12-22   | 2026-12-25 |
+| SlimRoms                    | discontinued | 54      | 0      | 0            | none         | 2026-12-25 |
+| DroidX-UI                   | active       | 51      | 0      | 0            | none         | 2026-12-25 |
+| The Kraken Project          | discontinued | 45      | 0      | 0            | none         | 2026-12-25 |
+| AOSiP                       | discontinued | 41      | 0      | 0            | none         | 2026-12-25 |
+| Nameless AOSP               | discontinued | 41      | 0      | 0            | none         | 2026-12-25 |
+| AospExtended                | discontinued | 37      | 0      | 0            | none         | 2026-12-25 |
+| SuperiorOS                  | unknown      | 37      | 0      | 37           | 2024-12-26   | 2026-12-25 |
+| PixysOS                     | active       | 36      | 0      | 0            | none         | 2026-12-25 |
+| Project Lighthouse          | discontinued | 34      | 0      | 0            | none         | 2026-12-25 |
+| MistOS                      | active       | 32      | 0      | 0            | none         | 2026-12-25 |
+| CalyxOS                     | active       | 30      | 0      | 30           | 2026-12-08   | 2026-12-25 |
+| Clover                      | active       | 28      | 0      | 0            | none         | 2026-12-25 |
+| SparkOS                     | active       | 28      | 0      | 0            | none         | 2026-12-25 |
+| AXP.OS                      | active       | 26      | 0      | 0            | none         | 2026-12-25 |
+| Freaky OS                   | discontinued | 25      | 0      | 0            | none         | 2026-12-25 |
+| ArrowOS                     | discontinued | 24      | 0      | 0            | none         | 2026-12-25 |
+| AwakenOS                    | active       | 24      | 0      | 0            | none         | 2026-12-25 |
+| GenesisOS                   | active       | 24      | 0      | 0            | none         | 2026-12-25 |
+| PixelExtended               | active       | 24      | 0      | 24           | 2023-10-05   | 2026-12-25 |
+| CherishOS                   | active       | 23      | 0      | 0            | none         | 2026-12-25 |
+| Havoc-OS                    | discontinued | 23      | 0      | 0            | none         | 2026-12-25 |
+| PixelStar                   | discontinued | 22      | 0      | 0            | none         | 2026-12-25 |
+| CipherOS                    | active       | 21      | 0      | 0            | none         | 2026-12-25 |
+| PalladiumOS                 | discontinued | 20      | 0      | 0            | none         | 2026-12-25 |
+| Project PixelAge            | active       | 20      | 0      | 20           | 2025-06-10   | 2026-12-25 |
+| GrapheneOS                  | active       | 19      | 0      | 19           | 2026-12-16   | 2026-12-25 |
+| VoltageOS                   | active       | 17      | 0      | 17           | 2026-12-23   | 2026-12-25 |
+| YAAP AOSP                   | active       | 15      | 0      | 0            | none         | 2026-12-25 |
+| Black Iron Project          | active       | 14      | 0      | 0            | none         | 2026-12-25 |
+| ReloadedOS                  | unknown      | 13      | 0      | 0            | none         | 2026-12-25 |
+| AICP                        | active       | 10      | 0      | 0            | none         | 2026-12-25 |
+| CandyRoms                   | discontinued | 7       | 0      | 7            | 2021-08-29   | 2026-12-25 |
+| 2by2 Project                | active       | 6       | 0      | 0            | none         | 2026-12-25 |
+| Kenvyra                     | discontinued | 6       | 0      | 0            | none         | 2026-12-25 |
+| SomethingOS                 | discontinued | 6       | 0      | 0            | none         | 2026-12-25 |
+| WaveOS                      | discontinued | 6       | 0      | 0            | none         | 2026-12-25 |
+| ZeusOS                      | discontinued | 6       | 0      | 0            | none         | 2026-12-25 |
+| CatalystOS                  | discontinued | 5       | 0      | 0            | none         | 2026-12-25 |
+| Tequila OS                  | discontinued | 5       | 0      | 0            | none         | 2026-12-25 |
+| WitAqua                     | active       | 5       | 0      | 5            | 2025-02-27   | 2026-12-25 |
+| EtherealOS                  | active       | 3       | 0      | 0            | none         | 2026-12-25 |
+| Project Sakura              | active       | 3       | 0      | 0            | none         | 2026-12-25 |
+| AIM ROM                     | discontinued | 2       | 0      | 0            | none         | 2026-12-25 |
 | Abhix MIUI                  | unknown      | 0       | 0      | 0            | none         | never      |
 | AetheriaOS                  | unknown      | 0       | 0      | 0            | none         | never      |
 | AetherOS                    | unknown      | 0       | 0      | 0            | none         | never      |
