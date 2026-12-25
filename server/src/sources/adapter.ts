@@ -66,6 +66,13 @@ export interface RecordInput {
   androidVersion?: string | null;
   /** The source's own statement that the build is official or not. */
   buildKind?: "official" | "unofficial" | "unknown";
+  /** A device-scoped bootloader-unlock statement published by this source. */
+  bootloaderUnlock?: {
+    status: "supported" | "conditional" | "unsupported" | "unknown";
+    summary: string;
+    sourceName: string;
+    sourceUrl: string;
+  } | null;
   /** A device-scoped relock statement published by this source. */
   relock?: {
     status: "supported" | "unsupported" | "unknown";

@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router";
-import type { BootloaderPolicy } from "@/lib/types";
+import type { BootloaderPolicy, DeviceBootloaderUnlock } from "@/lib/types";
 
 const STATUS_LABELS = {
   supported: "Supported",
@@ -18,16 +18,19 @@ const SCOPE_LABELS = {
 
 export function BootloaderPolicyCard({
   policy,
+  deviceUnlock = null,
   relock = [],
 }: {
   /** Null when the vendor publishes no policy we can cite. */
   policy: BootloaderPolicy | null;
+  /** A source's device-specific statement, when one exists. */
+  deviceUnlock?: DeviceBootloaderUnlock | null;
   /** ROMs that document relocking after installation on this device. */
   relock?: Array<{ id: string; name: string; sourceUrl: string }>;
 }) {
-  // Silence is not evidence: with no vendor policy the answer is unknown, and
-  // saying so is the point of the card.
-  if (!policy) {
+  // Silence is not evidence: with no vendor policy and no device statement the
+  // answer is unknown, and saying so is the point of the card.
+  if (!policy && !deviceUnlock) {
     return (
       <section
         aria-labelledby="bootloader-policy"
@@ -59,35 +62,89 @@ export function BootloaderPolicyCard({
         <h2 id="bootloader-policy" className="font-heading text-base font-bold">
           Bootloader unlock
         </h2>
-        <Badge variant="outline">{STATUS_LABELS[policy.status]}</Badge>
-        <span className="text-xs text-muted-foreground">
-          {SCOPE_LABELS[policy.scope]}
-        </span>
+        {deviceUnlock ? (
+          <>
+            <Badge variant="outline">
+              {STATUS_LABELS[deviceUnlock.status]}
+            </Badge>
+            <span className="text-xs text-muted-foreground">Device record</span>
+          </>
+        ) : (
+          policy && (
+            <>
+              <Badge variant="outline">{STATUS_LABELS[policy.status]}</Badge>
+              <span className="text-xs text-muted-foreground">
+                {SCOPE_LABELS[policy.scope]}
+              </span>
+            </>
+          )
+        )}
       </div>
 
-      <p className="mt-2 text-sm text-muted-foreground">{policy.summary}</p>
-
-      {policy.conditions.length > 0 && (
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-          {policy.conditions.map((condition) => (
-            <li key={condition}>{condition}</li>
-          ))}
-        </ul>
+      {deviceUnlock && (
+        <div className="mt-2">
+          <p className="text-sm text-muted-foreground">
+            {deviceUnlock.summary}
+          </p>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Device source:{" "}
+            <a
+              href={deviceUnlock.sourceUrl}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-foreground hover:underline"
+            >
+              {deviceUnlock.sourceName}
+            </a>{" "}
+            · checked{" "}
+            <time dateTime={deviceUnlock.checkedAt}>
+              {deviceUnlock.checkedAt}
+            </time>
+          </p>
+        </div>
       )}
 
-      <p className="mt-3 text-xs text-muted-foreground">
-        Vendor-level policy; carrier, region, variant and firmware can change
-        the result. Verified{" "}
-        <time dateTime={policy.verifiedAt}>{policy.verifiedAt}</time> ·{" "}
-        <a
-          href={policy.sourceUrl}
-          target="_blank"
-          rel="noopener"
-          className="font-medium text-foreground hover:underline"
+      {policy && (
+        <div
+          className={
+            deviceUnlock ? "mt-3 border-t border-border pt-3" : undefined
+          }
         >
-          Official source
-        </a>
-      </p>
+          {deviceUnlock && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-medium">Vendor policy</span>
+              <Badge variant="outline">{STATUS_LABELS[policy.status]}</Badge>
+              <span className="text-xs text-muted-foreground">
+                {SCOPE_LABELS[policy.scope]}
+              </span>
+            </div>
+          )}
+
+          <p className="mt-2 text-sm text-muted-foreground">{policy.summary}</p>
+
+          {policy.conditions.length > 0 && (
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
+              {policy.conditions.map((condition) => (
+                <li key={condition}>{condition}</li>
+              ))}
+            </ul>
+          )}
+
+          <p className="mt-3 text-xs text-muted-foreground">
+            Vendor-level policy; carrier, region, variant and firmware can
+            change the result. Verified{" "}
+            <time dateTime={policy.verifiedAt}>{policy.verifiedAt}</time> ·{" "}
+            <a
+              href={policy.sourceUrl}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-foreground hover:underline"
+            >
+              Official source
+            </a>
+          </p>
+        </div>
+      )}
 
       {relock.length > 0 && (
         <p className="mt-3 border-t border-border pt-3 text-sm">

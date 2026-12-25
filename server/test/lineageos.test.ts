@@ -11,6 +11,29 @@ const otter = JSON.stringify([
   "codename: tokay\nname: Pixel 9\nvendor: Google\n",
 ]);
 
+test("LineageOS carries wiki bootloader-unlock facts as device statements", () => {
+  const records = parseLineageOS(
+    JSON.stringify([
+      "codename: B2N\nname: 7 plus\nvendor: Nokia\nis_unlockable: false\n",
+      "codename: bacon\nname: One\nvendor: OnePlus\nno_oem_unlock_switch: true\n",
+      "codename: tokay\nname: Pixel 9\nvendor: Google\n",
+    ]),
+  );
+  const line = (codename: string) =>
+    records.find((record) => record.codename === codename);
+  assert.equal(line("B2N")?.bootloaderUnlock?.status, "unsupported");
+  assert.equal(
+    line("B2N")?.bootloaderUnlock?.summary,
+    "LineageOS wiki marks this device as not unlockable.",
+  );
+  assert.equal(
+    line("B2N")?.bootloaderUnlock?.sourceUrl,
+    "https://wiki.lineageos.org/devices/B2N/",
+  );
+  assert.equal(line("bacon")?.bootloaderUnlock?.status, "conditional");
+  assert.equal(line("tokay")?.bootloaderUnlock, null);
+});
+
 test("LineageOS merges variant documents into one device", () => {
   const records = parseLineageOS(otter);
   const otters = records.filter((record) => record.codename === "otter");

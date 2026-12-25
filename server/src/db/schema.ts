@@ -39,6 +39,9 @@ export const devices = sqliteTable(
     // Number of ROMs that support this device, counting builds inherited from
     // a covered variant. Derived at build time; ranks search results.
     romCount: integer("rom_count").notNull().default(0),
+    // JSON { status, summary, sourceName, sourceUrl, checkedAt }: a
+    // device-specific bootloader-unlock statement from a project source.
+    bootloaderUnlock: text("bootloader_unlock"),
     // JSON { endsAt, sourceUrl, checkedAt }: the vendor's stated support end,
     // matched from the committed vendor-support snapshot; null when unrecorded.
     vendorSupport: text("vendor_support"),

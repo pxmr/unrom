@@ -105,6 +105,21 @@ test("bootloader policies cover Nothing", async ({ page }) => {
   ).toHaveAttribute("href", "https://in.nothing.tech/pages/warranty-policy");
 });
 
+test("device pages show a source's per-device bootloader-unlock statement", async ({
+  page,
+}) => {
+  await page.goto("/devices/asus/I001D");
+
+  const card = page.getByRole("region", { name: "Bootloader unlock" });
+  await expect(card).toContainText("Not supported");
+  await expect(card).toContainText(
+    "LineageOS wiki marks this device as not unlockable.",
+  );
+  await expect(
+    card.getByRole("link", { name: "LineageOS wiki" }),
+  ).toHaveAttribute("href", "https://wiki.lineageos.org/devices/I001D/");
+});
+
 test("device pages show the newest build's date, patch level and Android version", async ({
   page,
 }) => {

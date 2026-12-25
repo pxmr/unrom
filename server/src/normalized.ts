@@ -47,6 +47,17 @@ export const normalizedRomDeviceSchema = z.object({
     })
     .nullable()
     .default(null),
+  // A device-scoped bootloader-unlock statement the source publishes, in its
+  // own words. The build stamps `checkedAt` from source health.
+  bootloaderUnlock: z
+    .object({
+      status: z.enum(["supported", "conditional", "unsupported", "unknown"]),
+      summary: z.string().min(1),
+      sourceName: z.string().min(1),
+      sourceUrl: z.string().min(1),
+    })
+    .nullable()
+    .default(null),
   // A lifecycle statement the source makes about this device on this ROM,
   // in its own words (e.g. /e/OS's "legacy — unsupported" note). Pair-scoped:
   // another ROM may still support the device. Null when the source says nothing.

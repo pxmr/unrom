@@ -5,7 +5,7 @@ import Database from "better-sqlite3";
 import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 
-import type { BootloaderPolicy } from "@unrom/contract";
+import type { BootloaderPolicy, DeviceBootloaderUnlock } from "@unrom/contract";
 
 import { BOOTLOADER_POLICIES } from "../data/bootloader.ts";
 import {
@@ -142,7 +142,15 @@ interface Device {
   codename: string;
   name: string | null;
   names: string[] | null;
+  bootloaderUnlock: DeviceBootloaderUnlock | null;
 }
+
+const UNLOCK_RANK: Record<DeviceBootloaderUnlock["status"], number> = {
+  unknown: 0,
+  conditional: 1,
+  supported: 2,
+  unsupported: 3,
+};
 
 interface Edge {
   romId: string;
@@ -239,7 +247,7 @@ function contentHash(
     key(a.vendor, a.codename).localeCompare(key(b.vendor, b.codename)),
   )) {
     hash.update(
-      `d\0${device.vendor}\0${device.codename}\0${device.name ?? ""}\0${(device.names ?? []).join("|")}\n`,
+      `d\0${device.vendor}\0${device.codename}\0${device.name ?? ""}\0${(device.names ?? []).join("|")}\0${device.bootloaderUnlock ? JSON.stringify(device.bootloaderUnlock) : ""}\n`,
     );
   }
   for (const edge of [...edges].sort((a, b) =>
@@ -659,6 +667,7 @@ export function buildDatabase(
       codename,
       name: curated?.[0] ?? null,
       names: curated ?? null,
+      bootloaderUnlock: null,
     });
   };
 
@@ -854,6 +863,7 @@ export function buildDatabase(
       codename: resolved,
       name: null,
       names: null,
+      bootloaderUnlock: null,
     };
     // Names come only from the curated registry. Uncurated devices stay
     // unnamed (the UI shows the codename) until they are added.
@@ -863,6 +873,23 @@ export function buildDatabase(
       device.name = curated[0] ?? null;
     }
     deviceMap.set(deviceKey, device);
+
+    if (record.bootloaderUnlock) {
+      const checkedAt =
+        readDateByRom.get(record.romId) ??
+        (generatedAt ?? new Date().toISOString()).slice(0, 10);
+      const incoming: DeviceBootloaderUnlock = {
+        ...record.bootloaderUnlock,
+        checkedAt,
+      };
+      if (
+        !device.bootloaderUnlock ||
+        UNLOCK_RANK[incoming.status] >
+          UNLOCK_RANK[device.bootloaderUnlock.status]
+      ) {
+        device.bootloaderUnlock = incoming;
+      }
+    }
 
     if (record.name || record.names.length > 0) {
       const observed = new Set(
@@ -1219,6 +1246,9 @@ export function buildDatabase(
           names: device.names ? JSON.stringify(device.names) : null,
           romCount:
             romsByDevice.get(`${device.vendor}\0${device.codename}`)?.size ?? 0,
+          bootloaderUnlock: device.bootloaderUnlock
+            ? JSON.stringify(device.bootloaderUnlock)
+            : null,
           vendorSupport: support ? JSON.stringify(support) : null,
         })
         .run();

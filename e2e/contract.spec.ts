@@ -4,6 +4,7 @@ import {
   brandSummarySchema,
   browseDeviceSchema,
   currentSupportDeviceSchema,
+  deviceBootloaderUnlockRecordSchema,
   deviceDetailSchema,
   deviceOptionSchema,
   deviceVariantSchema,
@@ -69,6 +70,7 @@ test("the JSON export matches the contract", async ({ request }) => {
     devices: unknown;
     vendorSupport: unknown;
     bootloaderPolicies: unknown;
+    bootloaderUnlocks: unknown;
     registry: unknown;
     roms: unknown;
     mappings: unknown;
@@ -86,6 +88,11 @@ test("the JSON export matches the contract", async ({ request }) => {
       "bootloaderPolicies",
       body.bootloaderPolicies,
       bootloaderPolicySchema.array(),
+    ],
+    [
+      "bootloaderUnlocks",
+      body.bootloaderUnlocks,
+      deviceBootloaderUnlockRecordSchema.array(),
     ],
     ["registry", body.registry, registryEntrySchema.array()],
     ["roms", body.roms, romDetailSchema.array()],

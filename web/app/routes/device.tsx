@@ -170,6 +170,7 @@ export default function DeviceRoute() {
 
       <BootloaderPolicyCard
         policy={bootloaderPolicy}
+        deviceUnlock={device.bootloaderUnlock}
         relock={device.roms.flatMap((rom) =>
           rom.relock?.status === "supported"
             ? [

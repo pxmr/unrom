@@ -3,6 +3,7 @@ import { writeFile } from "node:fs/promises";
 import {
   bootloaderPolicySchema,
   browseDeviceSchema,
+  deviceBootloaderUnlockRecordSchema,
   deviceVariantSchema,
   mappingSchema,
   metaSchema,
@@ -28,6 +29,9 @@ const payload = {
   bootloaderPolicies: bootloaderPolicySchema
     .array()
     .parse(api.listBootloaderPolicies()),
+  bootloaderUnlocks: deviceBootloaderUnlockRecordSchema
+    .array()
+    .parse(api.listBootloaderUnlocks()),
   registry: registryEntrySchema.array().parse(api.listRegistry()),
   roms: romDetailSchema.array().parse(api.listRoms()),
   mappings: mappingSchema.array().parse(api.listMappings()),
@@ -42,5 +46,6 @@ console.log(
   `Exported ${JSON_PATH}\n  ${payload.devices.length} device(s), ${payload.registry.length} registry entr(ies), ` +
     `${payload.roms.length} ROM(s), ${payload.mappings.length} mapping(s), ` +
     `${payload.vendorSupport.length} vendor support date(s), ` +
-    `${payload.bootloaderPolicies.length} bootloader policy(ies)`,
+    `${payload.bootloaderPolicies.length} bootloader policy(ies), ` +
+    `${payload.bootloaderUnlocks.length} device bootloader statement(s)`,
 );

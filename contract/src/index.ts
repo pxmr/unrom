@@ -260,6 +260,30 @@ export const vendorSupportRecordSchema = vendorSupportSchema.extend({
 });
 export type VendorSupportRecord = z.infer<typeof vendorSupportRecordSchema>;
 
+/** A device-specific bootloader-unlock statement from a project source. */
+export const deviceBootloaderUnlockSchema = strict({
+  status: bootloaderPolicyStatusSchema,
+  summary: z
+    .string()
+    .describe("The source's own wording about this device's bootloader."),
+  sourceName: z.string().describe("The project source, e.g. `LineageOS wiki`."),
+  sourceUrl: uri.describe("The device page that states the fact."),
+  checkedAt: isoDate.describe("When the source was read."),
+});
+export type DeviceBootloaderUnlock = z.infer<
+  typeof deviceBootloaderUnlockSchema
+>;
+
+/** A device bootloader-unlock statement keyed to the device, for the export. */
+export const deviceBootloaderUnlockRecordSchema =
+  deviceBootloaderUnlockSchema.extend({
+    vendor: z.string(),
+    codename: z.string(),
+  });
+export type DeviceBootloaderUnlockRecord = z.infer<
+  typeof deviceBootloaderUnlockRecordSchema
+>;
+
 export const deviceDetailSchema = strict({
   vendor: z.string(),
   vendorName: z.string(),
@@ -275,6 +299,11 @@ export const deviceDetailSchema = strict({
       "Every codename a single build is valid for, including this one.",
     ),
   roms: z.array(romSupportSchema),
+  bootloaderUnlock: deviceBootloaderUnlockSchema
+    .nullable()
+    .describe(
+      "A device-specific bootloader-unlock statement from a project source; null when no source states one.",
+    ),
   vendorSupport: vendorSupportSchema
     .nullable()
     .describe(

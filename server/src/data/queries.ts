@@ -11,6 +11,8 @@ import type {
   BuildInfo,
   BuildKind,
   DeviceDetail,
+  DeviceBootloaderUnlock,
+  DeviceBootloaderUnlockRecord,
   LifecycleInfo,
   DeviceOption,
   DeviceVariant,
@@ -62,6 +64,27 @@ const asReferenceKind = (value: string): ReferenceKind =>
 
 const asBuildKind = (value: string): BuildKind =>
   value === "official" || value === "unofficial" ? value : "unknown";
+
+const parseBootloaderUnlock = (
+  raw: string | null,
+): DeviceBootloaderUnlock | null => {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as Partial<DeviceBootloaderUnlock>;
+    if (
+      typeof value.status !== "string" ||
+      typeof value.summary !== "string" ||
+      typeof value.sourceName !== "string" ||
+      typeof value.sourceUrl !== "string" ||
+      typeof value.checkedAt !== "string"
+    ) {
+      return null;
+    }
+    return value as DeviceBootloaderUnlock;
+  } catch {
+    return null;
+  }
+};
 
 /** The relock statement stored with an edge, in its own words. */
 const relockInfo = (edge: Edge): RelockInfo | null => {
@@ -499,6 +522,29 @@ export function createApi(dbPath: string) {
     };
   }
 
+  function listBootloaderUnlocks(): DeviceBootloaderUnlockRecord[] {
+    return db
+      .select({
+        vendor: devices.vendor,
+        codename: devices.codename,
+        bootloaderUnlock: devices.bootloaderUnlock,
+      })
+      .from(devices)
+      .where(isNotNull(devices.bootloaderUnlock))
+      .all()
+      .flatMap((row) => {
+        const statement = parseBootloaderUnlock(row.bootloaderUnlock);
+        return statement
+          ? [{ vendor: row.vendor, codename: row.codename, ...statement }]
+          : [];
+      })
+      .sort(
+        (a, b) =>
+          a.vendor.localeCompare(b.vendor) ||
+          a.codename.localeCompare(b.codename),
+      );
+  }
+
   function listBootloaderPolicies(): BootloaderPolicy[] {
     return db
       .select()
@@ -850,6 +896,7 @@ export function createApi(dbPath: string) {
         ...(coverage.variantsByMain.get(key) ?? []),
       ].sort(),
       roms,
+      bootloaderUnlock: parseBootloaderUnlock(device.bootloaderUnlock),
       vendorSupport: parseVendorSupport(device.vendorSupport),
       confidence: provenance?.confidence ?? null,
       sources: provenance?.sources ?? [],
@@ -1855,6 +1902,7 @@ export function createApi(dbPath: string) {
     letterCounts,
     listBrands,
     listBootloaderPolicies,
+    listBootloaderUnlocks,
     getBootloaderPolicy,
     getDevice,
     listRegistry,

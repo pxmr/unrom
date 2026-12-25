@@ -114,6 +114,54 @@ test("the build timestamp comes from the snapshot", () => {
   }
 });
 
+test("device bootloader statements are stamped with the source read date", () => {
+  const dir = mkdtempSync(join(tmpdir(), "unrom-test-"));
+  const dbPath = join(dir, "unrom.sqlite");
+
+  try {
+    const record = buildRecord({
+      romId: "lineageos",
+      romName: "LineageOS",
+      codename: "B2N",
+      name: "7 plus",
+      brand: "Nokia",
+      bootloaderUnlock: {
+        status: "unsupported",
+        summary: "LineageOS wiki marks this device as not unlockable.",
+        sourceName: "LineageOS wiki",
+        sourceUrl: "https://wiki.lineageos.org/devices/B2N/",
+      },
+    });
+    buildDatabase(
+      [record],
+      dbPath,
+      [],
+      new Set(),
+      "2026-12-25T00:00:00.000Z",
+      [],
+      [
+        {
+          id: "lineageos",
+          file: "lineageos.json",
+          lastSuccessAt: "2026-12-25T19:00:00.000Z",
+          lastError: null,
+        },
+      ],
+    );
+    const api = createApi(dbPath);
+    assert.deepEqual(api.getDevice("nokia", "B2N")?.bootloaderUnlock, {
+      status: "unsupported",
+      summary: "LineageOS wiki marks this device as not unlockable.",
+      sourceName: "LineageOS wiki",
+      sourceUrl: "https://wiki.lineageos.org/devices/B2N/",
+      checkedAt: "2026-12-25",
+    });
+    api.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("roster commit dates are published separately from fetch health", () => {
   const dir = mkdtempSync(join(tmpdir(), "unrom-test-"));
   const dbPath = join(dir, "unrom.sqlite");

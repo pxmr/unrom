@@ -31,6 +31,7 @@ function record(
     securityPatch: null,
     androidVersion: null,
     buildKind: "unknown",
+    bootloaderUnlock: null,
     relock: null,
     lifecycle: null,
     ...overrides,
