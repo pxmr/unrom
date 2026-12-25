@@ -120,6 +120,24 @@ test("device pages show a source's per-device bootloader-unlock statement", asyn
   ).toHaveAttribute("href", "https://wiki.lineageos.org/devices/I001D/");
 });
 
+test("device pages link a source's device-specific bootloader unlock guide", async ({
+  page,
+}) => {
+  await page.goto("/devices/amazon/onix");
+
+  const card = page.getByRole("region", { name: "Bootloader unlock" });
+  await expect(card).toContainText("Supported");
+  await expect(card).toContainText(
+    "LineageOS wiki links a device-specific bootloader unlock guide.",
+  );
+  await expect(
+    card.getByRole("link", { name: "Unlock guide" }),
+  ).toHaveAttribute(
+    "href",
+    "https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-fire-hd-8-hd-8-plus-10th-gen-2020-onyx.4808149/",
+  );
+});
+
 test("device pages show the newest build's date, patch level and Android version", async ({
   page,
 }) => {

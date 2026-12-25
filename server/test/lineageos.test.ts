@@ -16,6 +16,9 @@ test("LineageOS carries wiki bootloader-unlock facts as device statements", () =
     JSON.stringify([
       "codename: B2N\nname: 7 plus\nvendor: Nokia\nis_unlockable: false\n",
       "codename: bacon\nname: One\nvendor: OnePlus\nno_oem_unlock_switch: true\n",
+      "codename: command\nname: Unlockable\nvendor: Example\ncustom_unlock_cmd: |\n  fastboot oem unlock\n  fastboot reboot\n",
+      "codename: guide\nname: Guided\nvendor: Example\nunlock_bootloader_guide: https://example.com/unlock\n",
+      "codename: dopinder\nname: Conflict\nvendor: Example\nis_unlockable: false\ncustom_unlock_cmd: fastboot flashing unlock\n",
       "codename: tokay\nname: Pixel 9\nvendor: Google\n",
     ]),
   );
@@ -30,7 +33,19 @@ test("LineageOS carries wiki bootloader-unlock facts as device statements", () =
     line("B2N")?.bootloaderUnlock?.sourceUrl,
     "https://wiki.lineageos.org/devices/B2N/",
   );
+  assert.equal(line("B2N")?.bootloaderUnlock?.guideUrl, null);
   assert.equal(line("bacon")?.bootloaderUnlock?.status, "conditional");
+  assert.equal(line("command")?.bootloaderUnlock?.status, "supported");
+  assert.equal(
+    line("command")?.bootloaderUnlock?.summary,
+    "LineageOS wiki provides a device-specific bootloader unlock command: fastboot oem unlock fastboot reboot.",
+  );
+  assert.equal(line("guide")?.bootloaderUnlock?.status, "supported");
+  assert.equal(
+    line("guide")?.bootloaderUnlock?.guideUrl,
+    "https://example.com/unlock",
+  );
+  assert.equal(line("dopinder")?.bootloaderUnlock?.status, "unsupported");
   assert.equal(line("tokay")?.bootloaderUnlock, null);
 });
 

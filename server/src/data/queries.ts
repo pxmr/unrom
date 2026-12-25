@@ -76,11 +76,15 @@ const parseBootloaderUnlock = (
       typeof value.summary !== "string" ||
       typeof value.sourceName !== "string" ||
       typeof value.sourceUrl !== "string" ||
-      typeof value.checkedAt !== "string"
+      typeof value.checkedAt !== "string" ||
+      (value.guideUrl !== null && typeof value.guideUrl !== "string")
     ) {
       return null;
     }
-    return value as DeviceBootloaderUnlock;
+    return {
+      ...(value as DeviceBootloaderUnlock),
+      guideUrl: value.guideUrl ?? null,
+    };
   } catch {
     return null;
   }

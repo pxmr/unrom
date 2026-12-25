@@ -66,6 +66,7 @@ function unlockStatement(
       summary: "LineageOS wiki marks this device as not unlockable.",
       sourceName: "LineageOS wiki",
       sourceUrl,
+      guideUrl: null,
     };
   }
   if (meta.is_unlockable === true) {
@@ -74,6 +75,28 @@ function unlockStatement(
       summary: "LineageOS wiki marks this device as unlockable.",
       sourceName: "LineageOS wiki",
       sourceUrl,
+      guideUrl: null,
+    };
+  }
+  const command = str(meta.custom_unlock_cmd)?.replace(/\s+/g, " ").trim();
+  if (command) {
+    return {
+      status: "supported",
+      summary: `LineageOS wiki provides a device-specific bootloader unlock command: ${command}.`,
+      sourceName: "LineageOS wiki",
+      sourceUrl,
+      guideUrl: null,
+    };
+  }
+  const guide = str(meta.unlock_bootloader_guide);
+  if (guide && /^https?:\/\//i.test(guide)) {
+    return {
+      status: "supported",
+      summary:
+        "LineageOS wiki links a device-specific bootloader unlock guide.",
+      sourceName: "LineageOS wiki",
+      sourceUrl,
+      guideUrl: guide,
     };
   }
   if (meta.no_oem_unlock_switch === true) {
@@ -83,6 +106,7 @@ function unlockStatement(
         "LineageOS wiki notes there is no OEM unlock switch; unlocking may require a device-specific method.",
       sourceName: "LineageOS wiki",
       sourceUrl,
+      guideUrl: null,
     };
   }
   return null;

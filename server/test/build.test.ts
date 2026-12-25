@@ -154,6 +154,7 @@ test("device bootloader statements are stamped with the source read date", () =>
       summary: "LineageOS wiki marks this device as not unlockable.",
       sourceName: "LineageOS wiki",
       sourceUrl: "https://wiki.lineageos.org/devices/B2N/",
+      guideUrl: null,
       checkedAt: "2026-12-25",
     });
     api.close();

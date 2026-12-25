@@ -72,6 +72,7 @@ export interface RecordInput {
     summary: string;
     sourceName: string;
     sourceUrl: string;
+    guideUrl?: string | null;
   } | null;
   /** A device-scoped relock statement published by this source. */
   relock?: {

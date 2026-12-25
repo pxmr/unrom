@@ -55,6 +55,7 @@ export const normalizedRomDeviceSchema = z.object({
       summary: z.string().min(1),
       sourceName: z.string().min(1),
       sourceUrl: z.string().min(1),
+      guideUrl: z.string().min(1).nullable().default(null),
     })
     .nullable()
     .default(null),

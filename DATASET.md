@@ -17,15 +17,22 @@ code (`server/src/ingest/sources.ts` for fetchers,
 ## Backlog
 
 - [x] Record bootloader-unlock status per device. `DeviceDetail.bootloaderUnlock`
-      (OpenAPI 1.13.0) carries a device-scoped statement with the source's own
-      wording and read date, while the vendor-level policy stays separate.
-      LineageOS wiki supplies `is_unlockable: false` for 79 devices
-      (`unsupported`) and `no_oem_unlock_switch: true` for 112 devices
-      (`conditional`, device-specific method may exist). Missing means no
-      source states one, never that the bootloader is locked. Vendor policies
-      cover eight vendors (fairphone, google, htc, motorola, nothing, oneplus,
-      sony, xiaomi); Samsung and ASUS still publish no usable policy page.
-      Next: add more per-device project sources where they state the fact.
+      (OpenAPI 1.14.0) carries a device-scoped statement with the source's own
+      wording, source URL, optional external guide URL and read date, while the
+      vendor-level policy stays separate. LineageOS wiki supplies 308 device
+      statements: `is_unlockable: false` for 79 (`unsupported`),
+      `custom_unlock_cmd` for 101 (`supported`, command quoted in the summary),
+      `unlock_bootloader_guide` for 16 (`supported`, guide URL published) and
+      `no_oem_unlock_switch: true` for 112 (`conditional`, device-specific method
+      may exist). Missing means no source states one, never that the bootloader
+      is locked. Other checked-in snapshots were surveyed: CalyxOS only notes
+      carrier (Verizon Pixel) unlock prohibitions generically, GrapheneOS only
+      gives a carrier-unlock warning, iodéOS's "Bootloader locked?" column is
+      its relock compatibility field, and /e/OS's bootloader text is relock-only.
+      Vendor policies cover eight vendors (fairphone, google, htc, motorola,
+      nothing, oneplus, sony, xiaomi); Samsung and ASUS still publish no usable
+      policy page. Next: add another per-device project source where one states
+      the fact.
 
 Vendor support (2026-12-25): `DeviceDetail.vendorSupport` carries the vendor's
 stated support end, matched from the committed `server/vendor-support.json`

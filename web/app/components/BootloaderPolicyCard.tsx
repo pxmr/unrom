@@ -86,6 +86,18 @@ export function BootloaderPolicyCard({
           <p className="text-sm text-muted-foreground">
             {deviceUnlock.summary}
           </p>
+          {deviceUnlock.guideUrl && (
+            <p className="mt-2 text-sm">
+              <a
+                href={deviceUnlock.guideUrl}
+                target="_blank"
+                rel="noopener"
+                className="font-medium underline underline-offset-4 hover:text-muted-foreground"
+              >
+                Unlock guide
+              </a>
+            </p>
+          )}
           <p className="mt-3 text-xs text-muted-foreground">
             Device source:{" "}
             <a

@@ -268,6 +268,11 @@ export const deviceBootloaderUnlockSchema = strict({
     .describe("The source's own wording about this device's bootloader."),
   sourceName: z.string().describe("The project source, e.g. `LineageOS wiki`."),
   sourceUrl: uri.describe("The device page that states the fact."),
+  guideUrl: uri
+    .nullable()
+    .describe(
+      "An external device-specific unlock guide linked by the source; null when the source links none.",
+    ),
   checkedAt: isoDate.describe("When the source was read."),
 });
 export type DeviceBootloaderUnlock = z.infer<
