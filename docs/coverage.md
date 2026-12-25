@@ -16,12 +16,12 @@ the property is absent: see the neutrality rule in
 | Devices                                                  | 25,009 |
 | ROM projects                                             | 274    |
 | Device–ROM mappings                                      | 3,726  |
-| Mappings with a build date                               | 2,076  |
-| Mappings with an Android version                         | 1,428  |
+| Mappings with a build date                               | 2,095  |
+| Mappings with an Android version                         | 1,447  |
 | Mappings documenting relock supported                    | 104    |
 | Mappings documenting relock unsupported                  | 317    |
 | Mappings with a verified-boot statement                  | 43     |
-| Mappings with evidence (a date, relock or verified boot) | 2,363  |
+| Mappings with evidence (a date, relock or verified boot) | 2,382  |
 | Mappings whose source states official or unofficial      | 182    |
 | Mappings the source marks legacy/unsupported             | 311    |
 
@@ -80,7 +80,7 @@ build shipped.
 | Havoc-OS                    | discontinued | 23      | 0      | 0            | none         | 2023-07-24     | 2026-12-25 |
 | PixelStar                   | discontinued | 22      | 0      | 0            | none         | 2025-01-05     | 2026-12-25 |
 | AwakenOS                    | active       | 21      | 3      | 0            | none         | 2024-06-16     | 2026-12-25 |
-| CipherOS                    | active       | 21      | 0      | 0            | none         | unknown        | 2026-12-25 |
+| CipherOS                    | active       | 21      | 0      | 21           | 2025-07-27   | unknown        | 2026-12-25 |
 | PalladiumOS                 | discontinued | 20      | 0      | 0            | none         | 2022-03-31     | 2026-12-25 |
 | PixelExtended               | active       | 20      | 3      | 20           | 2023-10-05   | 2026-12-21     | 2026-12-25 |
 | Project PixelAge            | active       | 20      | 0      | 20           | 2025-06-10   | 2025-06-11     | 2026-12-25 |

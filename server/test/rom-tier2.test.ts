@@ -87,4 +87,6 @@ test("SparkOS reads the roster embedded in the download page", () => {
   assert.equal(records[0]?.name, "Redmi K20");
   assert.equal(records[0]?.brand, "Xiaomi");
   assert.equal(records[0]?.referenceUrl, "https://spark-os.tech/download");
+  assert.equal(records[0]?.lifecycle?.status, "supported");
+  assert.equal(records[0]?.lifecycle?.summary, "active");
 });

@@ -929,6 +929,39 @@ export async function verifyLiveSamples(
         | null
         | undefined;
       if (!statement?.sourceUrl || !statement.summary) return null;
+      if (romId === "sparkos") {
+        const html = await page(statement.sourceUrl);
+        const script = html.match(
+          /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/,
+        );
+        if (!script) {
+          return {
+            ...base,
+            status: "mismatch",
+            detail: "live SparkOS page has no embedded roster",
+          };
+        }
+        const data: unknown = JSON.parse(script[1]!);
+        const entry = findLifecycleEntry(data, codename, "active");
+        const actual =
+          entry && typeof entry.active === "boolean"
+            ? entry.active
+              ? "supported"
+              : "unsupported"
+            : null;
+        if (actual === statement.status) {
+          return {
+            ...base,
+            status: "match",
+            detail: "live SparkOS roster agrees on lifecycle",
+          };
+        }
+        return {
+          ...base,
+          status: "mismatch",
+          detail: `live SparkOS roster: claimed ${JSON.stringify(statement.status)}, active ${JSON.stringify(entry?.active)}`,
+        };
+      }
       const spec = LIFECYCLE_CHECKS[romId];
       if (spec) {
         const rawUrl =

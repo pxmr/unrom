@@ -48,6 +48,14 @@ export function parseSparkOS(raw: string): NormalizedRomDevice[] {
         name: str(entry.model),
         brand: str(entry.vendor),
         referenceUrl: REFERENCE,
+        lifecycle:
+          entry.active === true
+            ? {
+                status: "supported",
+                summary: "active",
+                sourceUrl: REFERENCE,
+              }
+            : null,
       }),
     );
   }

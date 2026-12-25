@@ -160,12 +160,12 @@ label would describe a fraction of the catalogue as if it were the whole.
       fields in PixelExperience and AOSPExtended (newest supported version),
       PixelOS, SuperiorOS, PixelExtended, DerpFest (`latest.version`), iodéOS's
       device table, CandyROMs, WitAqua, 2by2 and WaveOS, AXP.OS's device
-      frontmatter (`android_pro` / `android_slim`), and the anchored release
-      filename patterns in Evolution X and Project PixelAge, taking coverage
-      from 19.7% to 38.3% of mappings. Sources whose `version` field is a ROM
-      version (VoltageOS, AlphaDroid, Lunaris) or that list several supported
-      Android versions per kernel (Kali NetHunter) stay unset. Counts are in
-      [`docs/coverage.md`](./docs/coverage.md).
+      frontmatter (`android_pro` / `android_slim`), CipherOS's embedded build
+      data, and the anchored release filename patterns in Evolution X and
+      Project PixelAge, taking coverage from 19.7% to 38.8% of mappings.
+      Sources whose `version` field is a ROM version (VoltageOS, AlphaDroid,
+      Lunaris) or that list several supported Android versions per kernel (Kali
+      NetHunter) stay unset. Counts are in [`docs/coverage.md`](./docs/coverage.md).
 - [ ] Define "reach" and instrument it before changing the frontend. The only
       figure today is that under 0.1% of visits reach the data page, which
       measures one page rather than how the data is consumed. Record device→ROM
@@ -848,11 +848,12 @@ Lifecycle coverage (2026-12-25): explicit per-device status fields now supply
 lifecycle statements for AfterlifeOS, AwakenOS, AxionOS, CatalystOS, Clover,
 DroidX-UI, Evolution X, GenesisOS, Lunaris AOSP, MistOS, Project Matrixx,
 PalladiumOS, Paranoid Android, PixelExperience, PixelExtended, PixelOS,
-PixelStar, PixysOS, Project Sakura, Tequila OS, The Kraken Project, WitAqua and
-YAAP AOSP. 890 mappings carry a lifecycle statement (579 supported, 311
-unsupported), up from 36 `/e/OS`-only unsupported entries. PixelExperience's
-per-version `deprecated` flags state whether any listed version remains current;
-MistOS `enabled` and GenesisOS `isMaintained` supply the other status labels.
+PixelStar, PixysOS, Project Sakura, SparkOS, Tequila OS, The Kraken Project,
+WitAqua and YAAP AOSP. 910 mappings carry a lifecycle statement (599 supported,
+311 unsupported), up from 36 `/e/OS`-only unsupported entries.
+PixelExperience's per-version `deprecated` flags state whether any listed
+version remains current; MistOS `enabled`, GenesisOS `isMaintained` and SparkOS
+`active` supply the other status labels.
 Tequila OS's `discontinued: true` entries stay as mappings with an unsupported
 lifecycle rather than being dropped; AxionOS keeps its active-only roster.
 Build flavours, maintainer names and missing fields are not lifecycle

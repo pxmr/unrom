@@ -62,8 +62,9 @@ test("CipherOS reads its JSON-LD ItemList and drops the codename suffix", () => 
     ],
   };
 
+  const payload = `6:["$","$L14",null,{"devices":[{"name":"realme C11/12/15","codename":"RMX2185","builds":[{"date":"Apr 16, 2022","version":{"android":"12L"}}]}]}]`;
   const records = parseCipheros(
-    `<html><script type="application/ld+json">${JSON.stringify(list)}</script></html>`,
+    `<html><script type="application/ld+json">${JSON.stringify(list)}</script><script>self.__next_f.push([1,${JSON.stringify(payload)}])</script></html>`,
   );
 
   assert.deepEqual(
@@ -73,6 +74,9 @@ test("CipherOS reads its JSON-LD ItemList and drops the codename suffix", () => 
       ["cssi", "Cipher Single System Image"],
     ],
   );
+  assert.equal(records[0]?.buildDate, "2022-04-16");
+  assert.equal(records[0]?.androidVersion, "12L");
+  assert.equal(records[1]?.buildDate, null);
   assert.equal(
     records[1]?.referenceUrl,
     "https://cipheros.org.in/devices/cssi",
