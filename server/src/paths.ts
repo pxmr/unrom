@@ -41,6 +41,7 @@ export const REFERENCE_BLOCKLIST_PATH = join(
 export const OBSERVED_HEALTH_PATH = join(SERVER_ROOT, "observed-health.json");
 export const REGISTRY_REPORT_PATH = join(DIST_DIR, "registry-report.json");
 export const AUDIT_REPORT_PATH = join(DIST_DIR, "audit-report.json");
+export const ACCURACY_REPORT_PATH = join(DIST_DIR, "accuracy-report.json");
 export const CATALOG_REPORT_PATH = join(DIST_DIR, "catalog-report.json");
 // Per-source fetch health: when each source last answered and the last error.
 // Committed with the snapshots so `check:sources` can name a source that has

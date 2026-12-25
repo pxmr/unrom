@@ -189,6 +189,9 @@ npm run build:data
 log "regenerating the coverage doc"
 npm run coverage:report
 
+log "running accuracy audit"
+npm run accuracy:audit
+
 log "validating"
 npm run verify
 

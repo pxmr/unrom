@@ -40,6 +40,7 @@ npm run build:data                   # normalize + build SQLite + export JSON
 npm run check:references             # record dead derived references
 npm run check:observed               # probe due observed URLs from the ledger
 npm run check:sources                # fail on a source that stopped refreshing
+npm run accuracy:audit               # provenance checks + review sample manifest
 npm run test                         # source coverage + dataset invariants
 ```
 
@@ -69,6 +70,17 @@ retry cooldown and the run moves on. A 404/410 fails the run, names the ROM and
 codename, and is dropped from the built dataset while the raw snapshot stays
 intact; blocked and unreachable citations stay published and are retried
 later.
+
+`accuracy:audit` rebuilds the raw snapshots and checks the published dataset
+against them: every mapping must trace to a normalized record or a curated rule
+with matching wording, dates must be internally consistent, device names must
+match the registry or Play catalogue, citations must not be known dead, and
+relock `verifiedAt` must match the source read date. It writes
+`server/dist/accuracy-report.json` with coverage metrics and a deterministic
+sample manifest across every field and source class for human review. Strict
+contradictions fail the run; known gaps (name gaps, unprobed citations, one
+uncited mapping) are reported as warnings. `ACCURACY_SAMPLE` sets samples per
+stratum (default 8).
 
 `check:sources` reads `server/source-health.json` and fails when a source's last
 attempt failed, when it has never returned data, or when its last success is

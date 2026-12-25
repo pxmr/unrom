@@ -35,6 +35,7 @@ jobs:
       - run: npm run test
       - run: npm run build:data
       - run: npm run check:coverage
+      - run: npm run accuracy:audit
 
   e2e:
     runs-on: ubuntu-latest
