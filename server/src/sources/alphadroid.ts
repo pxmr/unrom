@@ -1,6 +1,7 @@
 import {
   androidVersionFromSdk,
   buildRecord,
+  normalizeBuildKind,
   normalizeDate,
   str,
 } from "./adapter.ts";
@@ -95,6 +96,7 @@ interface SiteBuild {
   timestamp?: unknown;
   os_patch_level?: unknown;
   os_sdk_level?: unknown;
+  buildtype?: unknown;
 }
 
 /**
@@ -155,6 +157,7 @@ export function parseAlphaDroidJson(raw: string): NormalizedRomDevice[] {
         buildDate: newest?.date ?? null,
         securityPatch: normalizeDate(build?.os_patch_level),
         androidVersion: androidVersionFromSdk(build?.os_sdk_level),
+        buildKind: normalizeBuildKind(build?.buildtype),
       }),
     );
   }

@@ -175,6 +175,7 @@ async function liveLunaris(referenceUrl: string | null): Promise<LiveFacts> {
       timestamp?: unknown;
       os_patch_level?: unknown;
       os_sdk_level?: unknown;
+      buildtype?: unknown;
     }>;
   };
   const build = data.response?.[0];
@@ -183,12 +184,12 @@ async function liveLunaris(referenceUrl: string | null): Promise<LiveFacts> {
     date: isoDateFromUnix(build.timestamp),
     securityPatch: build.os_patch_level ? String(build.os_patch_level) : null,
     androidVersion: androidVersionFromSdk(build.os_sdk_level),
-    buildKind: null,
+    buildKind: normalizeBuildKind(build.buildtype),
     supported: {
       date: true,
       securityPatch: true,
       androidVersion: true,
-      buildKind: false,
+      buildKind: true,
     },
   };
 }
@@ -282,12 +283,12 @@ async function liveAlphadroid(codename: string): Promise<LiveFacts> {
     date: isoDateFromUnix(newest.timestamp),
     securityPatch: newest.os_patch_level ? String(newest.os_patch_level) : null,
     androidVersion: androidVersionFromSdk(newest.os_sdk_level),
-    buildKind: null,
+    buildKind: normalizeBuildKind(newest.buildtype),
     supported: {
       date: true,
       securityPatch: true,
       androidVersion: true,
-      buildKind: false,
+      buildKind: true,
     },
   };
 }

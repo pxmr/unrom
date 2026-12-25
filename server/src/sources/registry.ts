@@ -72,6 +72,7 @@ export const EXPECTED_FIELDS: Record<
     buildDate: true,
     securityPatch: true,
     androidVersion: true,
+    buildKind: true,
   },
   "aospextended.json": { androidVersion: true },
   "baikalos.json": { buildDate: true, buildKind: true },
@@ -106,6 +107,7 @@ export const EXPECTED_FIELDS: Record<
     buildDate: true,
     securityPatch: true,
     androidVersion: true,
+    buildKind: true,
   },
   "pixelexperience.json": { androidVersion: true },
   "pixelextended.json": { buildDate: true, androidVersion: true },
@@ -312,6 +314,7 @@ const configs: DeviceSource[] = [
     buildDate: ["timestamp"],
     securityPatch: ["os_patch_level"],
     androidSdkLevel: ["os_sdk_level"],
+    buildKind: ["buildtype"],
   },
   {
     id: "matrixx",
