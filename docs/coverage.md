@@ -11,18 +11,18 @@ the property is absent: see the neutrality rule in
 
 ## Totals
 
-| Fact                                                     | Count |
-| -------------------------------------------------------- | ----- |
-| Devices                                                  | 9,280 |
-| ROM projects                                             | 274   |
-| Device–ROM mappings                                      | 3,699 |
-| Mappings with a build date                               | 1,827 |
-| Mappings documenting relock supported                    | 91    |
-| Mappings documenting relock unsupported                  | 306   |
-| Mappings with a verified-boot statement                  | 19    |
-| Mappings with evidence (a date, relock or verified boot) | 2,175 |
-| Mappings whose source states official or unofficial      | 151   |
-| Mappings the source marks legacy/unsupported             | 36    |
+| Fact                                                     | Count  |
+| -------------------------------------------------------- | ------ |
+| Devices                                                  | 17,696 |
+| ROM projects                                             | 274    |
+| Device–ROM mappings                                      | 3,698  |
+| Mappings with a build date                               | 1,827  |
+| Mappings documenting relock supported                    | 91     |
+| Mappings documenting relock unsupported                  | 306    |
+| Mappings with a verified-boot statement                  | 19     |
+| Mappings with evidence (a date, relock or verified boot) | 2,175  |
+| Mappings whose source states official or unofficial      | 151    |
+| Mappings the source marks legacy/unsupported             | 36     |
 
 ## Per ROM
 
@@ -42,7 +42,7 @@ build shipped.
 | PixelExperience             | discontinued | 164     | 0      | 0            | none         | 2026-12-25 |
 | Evolution X                 | active       | 163     | 0      | 163          | 2026-12-24   | 2026-12-25 |
 | DerpFest                    | active       | 151     | 0      | 151          | 2026-12-24   | 2026-12-25 |
-| Kali NetHunter              | active       | 144     | 0      | 0            | none         | 2026-12-25 |
+| Kali NetHunter              | active       | 143     | 0      | 0            | none         | 2026-12-25 |
 | Project Infinity X          | active       | 115     | 0      | 0            | none         | 2026-12-25 |
 | PixelOS                     | active       | 98      | 0      | 98           | 2026-12-25   | 2026-12-25 |
 | AlphaDroid                  | active       | 92      | 0      | 90           | 2026-11-16   | 2026-12-25 |

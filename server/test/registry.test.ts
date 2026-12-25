@@ -122,7 +122,12 @@ test("the registry report flags curated entries that miss source names", () => {
           romName: "LineageOS",
           codename: "otter",
           name: "SHIFTphone 8.0",
-          names: ["SHIFTphone 8.0", "SHIFTphone 8.1", "SHIFTphone 9"],
+          names: [
+            "SHIFTphone 8.0",
+            "SHIFTphone 8.1",
+            "SHIFTphone 8.0 (Android TV)",
+            "SHIFTphone 9",
+          ],
           brand: "SHIFT",
         }),
       ],

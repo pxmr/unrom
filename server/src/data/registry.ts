@@ -11,12 +11,14 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "advan\u00006781": ["ADVAN X1"],
 
   "amazon\0onix": ["Fire HD 8 (2020)", "Fire HD 8 Plus (2020)"],
+  "amazon\0quartz": ["Fire 7 (2022)"],
   "amazon\0raspite": [
     "Fire HD 8 (2022)",
     "Fire HD 8 Plus (2022)",
     "Fire HD 8 (2024)",
   ],
   "amazon\0sunstone": ["Fire Max 11"],
+  "amazon\0tungsten": ["Fire HD 10 (2023)"],
 
   "ark\0peach": ["ARK Benefit A3"],
 
@@ -51,6 +53,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "ayn\0odin2portal": ["Odin 2 Portal"],
   "ayn\0odin2thor": ["Thor"],
   "ayn\0odin3": ["Odin 3"],
+  "ayn\0odin3portal": ["Odin 3 Portal"],
 
   "bananapi\0m5": ["Banana Pi M5 (S905X3, eMMC only) (Android TV)"],
   "bananapi\0m5_tab": ["Banana Pi M5 (S905X3, eMMC only) (Tablet)"],
@@ -74,6 +77,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "daylight\0jagar": ["Daylight DC-1"],
 
   "droidlogic\0ohm": ["DroidLogic Developer Kit (S905X4-B/K)"],
+  "droidlogic\0oppen": ["DroidLogic Developer Kit (S905Y4)"],
 
   "dynalink\0wade": ["Dynalink TV Box 4K (2021)"],
 
@@ -146,6 +150,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "google\0seed": ["Android One (2nd gen)"],
   "google\0shamu": ["Nexus 6"],
   "google\0shiba": ["Pixel 8"],
+  "google\0sphynx": ["Pixel C (Linux 4.9)"],
   "google\0stallion": ["Pixel 10a"],
   "google\0sunfish": ["Pixel 4a"],
   "google\0taimen": ["Pixel 2 XL"],
@@ -185,6 +190,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "huawei\0eva": ["Huawei P9"],
   "huawei\0figo": ["Huawei P Smart"],
   "huawei\0kiwi": ["Honor 5X"],
+  "huawei\0lldal10": ["Honor 9 Lite (LLD-AL10)"],
   "huawei\0madrid": ["Huawei Y6 (2019)"],
   "huawei\0mt2": ["Huawei Ascend Mate 2 4G"],
   "huawei\0vienna": ["Huawei P9 Plus"],
@@ -200,7 +206,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
 
   "leeco\0s2": ["LeEco Le 2", "LeEco Le S3"],
   "leeco\0x2": ["LeEco Le Max 2"],
-  "leeco\0zl1": ["LeEco Le Pro3"],
+  "leeco\0zl1": ["LeEco Le Pro3", "Le Pro3 Elite"],
 
   "lenovo\0A6020": ["Lenovo Vibe K5", "Lenovo Vibe K5 Plus"],
   "lenovo\0ham": ["Lenovo ZUK Z1"],
@@ -212,6 +218,8 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "lenovo\0kunlun2_row": ["Lenovo K10 Note (OSS vendor)"],
   "lenovo\0kunlun2p": ["Lenovo K10N / Z6L (ZUI vendor)"],
   "lenovo\0kuntao": ["Lenovo P2"],
+  "lenovo\0malbec": ["Idea Tab Pro Gen 2"],
+  "lenovo\0malbecc": ["Xiaoxin Pad Pro 13"],
   "lenovo\0manning": ["Lenovo K8 Note"],
   "lenovo\0YTX703F": ["Lenovo Yoga Tab 3 Plus Wi-Fi"],
   "lenovo\0YTX703L": ["Lenovo Yoga Tab 3 Plus LTE"],
@@ -237,6 +245,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "lg\0g710n": ["G7 ThinQ (G710N)"],
   "lg\0g710ulm": ["G7 ThinQ (G710ULM/VMX)"],
   "lg\0h811": ["G4 (T-Mobile)"],
+  "lg\0h812_usu": ["G4 (H812)"],
   "lg\0h815": ["G4 (International)"],
   "lg\0h830": ["G5 (T-Mobile)"],
   "lg\0h850": ["G5 (International)"],
@@ -247,10 +256,10 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "lg\0h910": ["V20 (AT&T)"],
   "lg\0h918": ["V20 (T-Mobile)"],
   "lg\0h932": ["V30 (T-Mobile)"],
-  "lg\0h990": ["V20 (International)"],
+  "lg\0h990": ["V20 (International)", "V20 (Global)"],
   "lg\0jag3gds": ["G3 S"],
   "lg\0jagnm": ["G3 Beat"],
-  "lg\0joan": ["V30 (Unlocked)"],
+  "lg\0joan": ["V30 (Unlocked)", "V30 (Other)", "V30 (T-Mobile)"],
   "lg\0judyln": ["G7 ThinQ (G710AWM/EM/EMW)"],
   "lg\0judyp": ["V35 ThinQ"],
   "lg\0judypn": ["V40 ThinQ"],
@@ -259,7 +268,11 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "lg\0ls997": ["V20 (Sprint)"],
   "lg\0lv517": ["K20 Plus"],
   "lg\0m216": ["K10"],
-  "lg\0mh2lm": ["G8X ThinQ (G850EM/EMW)", "LG V50S ThinQ"],
+  "lg\0mh2lm": [
+    "G8X ThinQ (G850EM/EMW)",
+    "LG V50S ThinQ",
+    "G8X ThinQ (G850QM/UM)",
+  ],
   "lg\0rs988": ["G5 (US Unlocked)"],
   "lg\0style3lm": ["Style3"],
   "lg\0timelm": ["V60 ThinQ 5G"],
@@ -280,6 +293,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "meizu\0m1852": ["Meizu X8"],
   "meizu\0m1872": ["Meizu 16X"],
   "meizu\0m1882": ["Meizu 16th"],
+  "meizu\0m1892": ["Meizu 16th Plus"],
 
   "micromax\0yogurt": ["Micromax IN Note 1 / IN1"],
 
@@ -335,7 +349,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "motorola\0kiev": ["Moto G 5G", "Moto One 5G Ace"],
   "motorola\0lake": ["Moto G7 Plus"],
   "motorola\0lamu": ["Moto G15"],
-  "motorola\0liber": ["Motorola One Fusion+"],
+  "motorola\0liber": ["Motorola One Fusion+", "Motorola One Fusion+ (India)"],
   "motorola\0lux": ["Moto X Play"],
   "motorola\0manaus": ["Moto Edge 40 Neo"],
   "motorola\0maserati": ["Droid 4"],
@@ -364,14 +378,14 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "motorola\0river": ["Moto G7"],
   "motorola\0rtwo": ["Moto Edge 40 Pro", "Motorola Edge+ (2023)", "Moto X40"],
   "motorola\0sanders": ["Moto G5s Plus"],
-  "motorola\0spyder": ["Droid RAZR (CDMA)"],
+  "motorola\0spyder": ["Droid RAZR (CDMA)", "Droid RAZR MAXX (CDMA)"],
   "motorola\0surnia": ["Moto E LTE (2015)"],
   "motorola\0targa": ["Droid Bionic"],
   "motorola\0thea": ["Moto G LTE (2014)"],
   "motorola\0titan": ["Moto G (2014)"],
   "motorola\0troika": ["Motorola One Action"],
   "motorola\0tundra": ["Moto Edge 30 Fusion", "Moto S30 Pro"],
-  "motorola\0umts_spyder": ["Droid RAZR (GSM)"],
+  "motorola\0umts_spyder": ["Droid RAZR (GSM)", "Droid RAZR MAXX (GSM)"],
   "motorola\0victara": ["Moto X (2014)"],
   "motorola\0xpeng": ["Moto G200 5G", "Motorola Edge S30"],
   "motorola\0xt897": ["Photon Q 4G LTE"],
@@ -381,8 +395,18 @@ export const DEVICE_NAMES: Record<string, string[]> = {
 
   "nextbit\0ether": ["Nextbit Robin"],
 
-  "nintendo\0nx": ["Nintendo Switch v1 (Android TV)"],
-  "nintendo\0nx_tab": ["Nintendo Switch v1 (Tablet)"],
+  "nintendo\0nx": [
+    "Nintendo Switch v1 (Android TV)",
+    "Switch Lite [Android TV]",
+    "Switch v2 [Android TV]",
+    "Switch OLED [Android TV]",
+  ],
+  "nintendo\0nx_tab": [
+    "Nintendo Switch v1 (Tablet)",
+    "Switch Lite [Tablet]",
+    "Switch v2 [Tablet]",
+    "Switch OLED [Tablet]",
+  ],
 
   "nokia\0B2N": ["Nokia 7 Plus"],
   "nokia\0DRG": ["Nokia 6.1 Plus"],
@@ -407,21 +431,40 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "nubia\0nx616j": ["Nubia X"],
   "nubia\0nx619j": ["Nubia Red Magic Mars"],
   "nubia\0nx651j": ["Nubia Play 5G", "Red Magic 5G Lite"],
-  "nubia\0nx659j": ["Nubia Red Magic 5G (Global)"],
+  "nubia\0nx659j": [
+    "Nubia Red Magic 5G (Global)",
+    "Red Magic 5G (China)",
+    "Red Magic 5S (Global)",
+    "Red Magic 5S (China)",
+  ],
   "nubia\0TP1803": ["Nubia Mini 5G"],
 
   "nvidia\0foster": [
     "NVIDIA Shield TV (2015 / 2015 Pro / 2017 / 2019 Pro) (Android TV)",
+    "NVIDIA Jetson TX1 [Android TV]",
   ],
   "nvidia\0foster_tab": [
     "NVIDIA Shield TV (2015 / 2015 Pro / 2017 / 2019 Pro) (Tablet)",
+    "NVIDIA Jetson TX1 [Tablet]",
   ],
   "nvidia\0mdarcy": ["NVIDIA Shield TV 2019 Pro (Android TV)"],
   "nvidia\0mdarcy_tab": ["NVIDIA Shield TV 2019 Pro (Tablet)"],
-  "nvidia\0porg": ["NVIDIA Jetson Nano (Android TV)"],
-  "nvidia\0porg_tab": ["NVIDIA Jetson Nano (Tablet)"],
-  "nvidia\0quill": ["NVIDIA Jetson TX2 (Android TV)"],
-  "nvidia\0quill_tab": ["NVIDIA Jetson TX2 (Tablet)"],
+  "nvidia\0porg": [
+    "NVIDIA Jetson Nano (Android TV)",
+    "NVIDIA Jetson Nano 2GB [Android TV]",
+  ],
+  "nvidia\0porg_tab": [
+    "NVIDIA Jetson Nano (Tablet)",
+    "NVIDIA Jetson Nano 2GB [Tablet]",
+  ],
+  "nvidia\0quill": [
+    "NVIDIA Jetson TX2 (Android TV)",
+    "NVIDIA Jetson TX2 NX [Android TV]",
+  ],
+  "nvidia\0quill_tab": [
+    "NVIDIA Jetson TX2 (Tablet)",
+    "NVIDIA Jetson TX2 NX [Tablet]",
+  ],
   "nvidia\0roth": ["NVIDIA Shield Portable"],
   "nvidia\0shieldtablet": ["NVIDIA Shield Tablet"],
   "nvidia\0sif": ["NVIDIA Shield TV 2019 (Android TV)"],
@@ -432,7 +475,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "oneplus\0avalon": ["OnePlus Nord 4"],
   "oneplus\0avicii": ["OnePlus Nord"],
   "oneplus\0bacon": ["OnePlus One"],
-  "oneplus\0benz": ["OnePlus Nord CE 4"],
+  "oneplus\0benz": ["OnePlus Nord CE 4", "OnePlus Nord CE4"],
   "oneplus\0billie": ["OnePlus Nord N10 5G"],
   "oneplus\0caihong": ["OnePlus Pad 2", "OnePlus Pad Pro"],
   "oneplus\0cheeseburger": ["OnePlus 5"],
@@ -496,9 +539,10 @@ export const DEVICE_NAMES: Record<string, string[]> = {
 
   "oppo\0a37": ["OPPO A37 (2016)"],
   "oppo\0f1f": ["OPPO F1 (International)"],
-  "oppo\0find7": ["OPPO Find 7a"],
+  "oppo\0find7": ["OPPO Find 7a", "OPPO Find 7s"],
+  "oppo\0findx": ["OPPO Find X"],
   "oppo\0n3": ["OPPO N3"],
-  "oppo\0r5": ["OPPO R5 (International)"],
+  "oppo\0r5": ["OPPO R5 (International)", "OPPO R5s (International)"],
   "oppo\0r7plus": ["OPPO R7 Plus (International)"],
   "oppo\0r7sf": ["OPPO R7s (International)"],
 
@@ -515,6 +559,8 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "radxa\0radxa0_tab": ["Radxa Zero (S905Y2, eMMC only) (Tablet)"],
   "radxa\0radxa02": ["Radxa Zero 2 (S905D3, eMMC only) (Android TV)"],
   "radxa\0radxa02_tab": ["Radxa Zero 2 (S905D3, eMMC only) (Tablet)"],
+  "radxa\0radxa02pro": ["Radxa Zero 2 Pro (A311D, eMMC only) (Android TV)"],
+  "radxa\0radxa02pro_tab": ["Radxa Zero 2 Pro (A311D, eMMC only) (Tablet)"],
 
   "rakuten\0c330ae": ["Rakuten Mini"],
 
@@ -523,6 +569,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "razer\0nicole": ["Razer Edge 5G", "Razer Edge WiFi"],
 
   "realme\0bale": ["Realme GT Neo6"],
+  "realme\0balese": ["Realme GT Neo6 SE"],
   "realme\0bitra": ["Realme GT Neo 2"],
   "realme\0bladerunner": ["Realme X50 Pro 5G"],
   "realme\0bladerunner_48m": ["Realme X50 Pro Player Edition"],
@@ -580,6 +627,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "realme\0x3": ["Realme X3", "Realme X3 SuperZoom"],
 
   "retroid\0RP6": ["Retroid Pocket 6"],
+  "retroid\0RPDuo": ["Retroid Pocket Duo"],
   "retroid\0RPN": ["Retroid Pocket Nova"],
 
   "samsung\0a10": ["Galaxy A10"],
@@ -740,6 +788,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
   "samsung\0starlte": ["Galaxy S9"],
   "samsung\0starqltechn": ["Galaxy S9"],
   "samsung\0t0lte": ["Galaxy Note 2 (LTE)"],
+  "samsung\0tuna": ["Galaxy Nexus (unified)"],
   "samsung\0v1awifi": ["Galaxy Note Pro 12.2 Wi-Fi"],
   "samsung\0x1s": ["Galaxy S20 (4G/5G)"],
   "samsung\0y2s": ["Galaxy S20+ (4G/5G)"],
@@ -1063,7 +1112,7 @@ export const DEVICE_NAMES: Record<string, string[]> = {
 
   "yu\0jalebi": ["YU Yunique"],
   "yu\0lettuce": ["YU Yuphoria"],
-  "yu\0tomato": ["YU Yureka"],
+  "yu\0tomato": ["YU Yureka", "YU Yureka Plus"],
 
   "zinwa\0P26": ["Zinwa P26"],
   "zinwa\0Q25": ["Zinwa Q25 Pro"],

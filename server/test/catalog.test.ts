@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { vendorForBrand, vendorName } from "../src/data/identity.ts";
 import { parsePlayDevices } from "../src/sources/play-devices.ts";
 
 test("Play device CSV parses quoted fields and drops incomplete rows", () => {
@@ -51,6 +52,17 @@ test("name quality gate", () => {
   assert.equal(isPlausibleName("tokay", "tokay"), false);
   assert.equal(isPlausibleName("10or_G2", "g2"), false);
   assert.equal(isPlausibleName("1234", "x"), false);
+});
+
+test("the brand map recognises Play catalogue manufacturers and aliases", () => {
+  assert.equal(vendorForBrand("Vivo"), "vivo");
+  assert.equal(vendorForBrand("TCT (Alcatel)"), "alcatel");
+  assert.equal(vendorForBrand("Sony Ericsson"), "sony");
+  assert.equal(vendorForBrand("BQru"), "bq");
+  assert.equal(vendorForBrand("Advan digital"), "advan");
+  assert.equal(vendorForBrand("NoSuchBrand"), null);
+  assert.equal(vendorName("blu"), "BLU");
+  assert.equal(vendorName("skydevices"), "Sky Devices");
 });
 
 test("catalogue selection applies brand, name and form-factor gates", () => {

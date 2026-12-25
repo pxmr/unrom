@@ -417,21 +417,46 @@ function buildRegistryReport(
       const variants = variantNames.get(key);
       if (variants && variants.size > 0) {
         const curatedNames = deviceNames(device.vendor, device.codename) ?? [];
-        // Compare loosely: punctuation and spacing differ between sources
-        // ("Nexus 7 2013 (LTE)" vs "Nexus 7 (2013, LTE)").
+        // Compare loosely: punctuation, spacing and word order differ between
+        // sources ("Nexus 7 2013 (LTE)" vs "Nexus 7 (2013, LTE)").
         const loose = (value: string) =>
           value
             .toLowerCase()
             .replace(/[^\p{L}\p{N}]+/gu, " ")
             .trim();
-        const known = curatedNames.map(loose);
+        const compact = (value: string) =>
+          value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+        const tokens = (value: string) =>
+          new Set(loose(value).split(" ").filter(Boolean));
+        const known = curatedNames.map((name) => ({
+          loose: loose(name),
+          compact: compact(name),
+          tokens: tokens(name),
+        }));
         // A name counts as covered when it is a substring of a curated name or
-        // vice versa, so "Zenfone 6" matches "Asus Zenfone 6 (ZS630KL)".
+        // vice versa, or uses the same tokens in another order, so "Zenfone 6"
+        // matches "Asus Zenfone 6 (ZS630KL)" and "Odin2 Mini" matches
+        // "Odin 2 Mini". Different model numbers still surface as gaps.
         const covered = (name: string) => {
           const value = loose(name);
-          return known.some(
-            (curated) => curated.includes(value) || value.includes(curated),
-          );
+          const compactValue = compact(name);
+          const nameTokens = tokens(name);
+          return known.some((curated) => {
+            if (
+              curated.loose.includes(value) ||
+              value.includes(curated.loose) ||
+              curated.compact.includes(compactValue) ||
+              compactValue.includes(curated.compact)
+            ) {
+              return true;
+            }
+            const subset = (left: Set<string>, right: Set<string>) =>
+              [...left].every((token) => right.has(token));
+            return (
+              subset(nameTokens, curated.tokens) ||
+              subset(curated.tokens, nameTokens)
+            );
+          });
         };
         const missing = [...variants.keys()]
           .filter((name) => !covered(name))
@@ -653,9 +678,18 @@ export function buildDatabase(
   }
   // Devices a ROM actually reports, plus the key's own row: a catalogue entry
   // for a catalogue-only device (a TV box with a generic name) is left alone.
+  // The records are processed after the catalogue below, so compute the keys
+  // from the prepared records now rather than from the still-empty edge map.
   const keysWithEdges = new Set<string>();
-  for (const edgeKey of edgeMap.keys()) {
-    keysWithEdges.add(edgeKey.slice(edgeKey.indexOf("\0") + 1));
+  for (const { record, canonical, vendor: reported } of prepared) {
+    if (!record.hasBuild) continue;
+    const vendor =
+      reported ??
+      soleVendor(vendorsByCodename.get(canonical)) ??
+      vendorForCodename(canonical);
+    if (!vendor) continue;
+    const resolved = canonicalCodename(vendor, canonical);
+    keysWithEdges.add(`${vendor}\0${resolved}`);
   }
 
   // Play brands a device by its maker (asus/flo) while a roster or the registry

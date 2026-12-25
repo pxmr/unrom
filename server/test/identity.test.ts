@@ -9,10 +9,16 @@ import type { DeviceSeed } from "../src/build/database.ts";
 import { createApi } from "../src/data/queries.ts";
 import {
   EXCLUDED_CODENAMES,
+  canonicalCodename,
   isExcludedCodename,
 } from "../src/data/identity.ts";
 import { buildRecord } from "../src/sources/adapter.ts";
 import { parseAllSources } from "../src/validate.ts";
+
+test("source-specific build targets resolve to the canonical device", () => {
+  assert.equal(canonicalCodename("google", "bramble-los"), "bramble");
+  assert.equal(canonicalCodename("oneplus", "oneplus-nord-n30"), "larry");
+});
 
 test("renamed codenames resolve to the canonical device", async () => {
   const records = await parseAllSources();
