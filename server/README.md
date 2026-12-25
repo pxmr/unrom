@@ -81,8 +81,10 @@ relock `verifiedAt` must match the source read date. It writes
 `server/dist/accuracy-report.json` with coverage metrics and a deterministic
 sample manifest across every field and source class for human review. Strict
 contradictions fail the run; known gaps (name gaps, unprobed citations, one
-uncited mapping) are reported as warnings. `ACCURACY_SAMPLE` sets samples per
-stratum (default 8). `accuracy:verify` (or `ACCURACY_LIVE=1`) additionally
+uncited mapping) are reported as warnings. Citations on documented blocked
+hosts (XDA returns 403 to automated checks; see
+`server/src/data/observed-exceptions.ts`) are reported as tracked exceptions,
+not unresolved warnings. `ACCURACY_SAMPLE` sets samples per stratum (default 8). `accuracy:verify` (or `ACCURACY_LIVE=1`) additionally
 re-fetches the live endpoints behind supported samples (LineageOS, Lunaris,
 BaikalOS, Halogen OS) and fails on a value mismatch; it is not part of CI or the
 offline refresh because it depends on upstream availability.

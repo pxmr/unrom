@@ -5,6 +5,8 @@ import {
   normalizeBuildKind,
 } from "../sources/adapter.ts";
 import { parseHalogenOS } from "../sources/halogenos.ts";
+import { parseIodeHtml } from "../sources/iode.ts";
+import { parseLineageOSMicroG } from "../sources/lineageos-microg.ts";
 import { fetchWithTimeout, mapLimit } from "../ingest/fetch/util.ts";
 import type { AccuracySample } from "./accuracy.ts";
 
@@ -267,6 +269,65 @@ function tableCell(html: string, label: string): string | null {
   return match?.[1]?.trim() || null;
 }
 
+const derpfestCenter: { value: Promise<unknown> | null } = { value: null };
+
+async function liveDerpfest(codename: string): Promise<LiveFacts> {
+  if (!derpfestCenter.value) {
+    derpfestCenter.value = fetchJson("https://derpfest.org/devices-index.json");
+  }
+  const index = (await derpfestCenter.value) as {
+    devices?: Array<{
+      codename?: unknown;
+      latest?: { datetime?: unknown; romtype?: unknown } | null;
+    }>;
+  };
+  const device = (Array.isArray(index.devices) ? index.devices : []).find(
+    (entry) =>
+      typeof entry.codename === "string" &&
+      entry.codename.toLowerCase() === codename.toLowerCase(),
+  );
+  const latest = device?.latest;
+  if (!latest) throw new Error(`no live DerpFest build for ${codename}`);
+  return {
+    date: isoDateFromUnix(latest.datetime),
+    securityPatch: null,
+    androidVersion: null,
+    buildKind: normalizeBuildKind(latest.romtype),
+    supported: {
+      date: true,
+      securityPatch: false,
+      androidVersion: false,
+      buildKind: true,
+    },
+  };
+}
+
+const microgCenter: { value: Promise<string> | null } = { value: null };
+
+async function liveMicrog(codename: string): Promise<LiveFacts> {
+  if (!microgCenter.value) {
+    microgCenter.value = fetchText("https://download.lineage.microg.org/");
+  }
+  const records = parseLineageOSMicroG(await microgCenter.value);
+  const record = records.find(
+    (entry) => entry.codename.toLowerCase() === codename.toLowerCase(),
+  );
+  if (!record)
+    throw new Error(`no live LineageOS for microG build for ${codename}`);
+  return {
+    date: record.buildDate,
+    securityPatch: null,
+    androidVersion: null,
+    buildKind: null,
+    supported: {
+      date: true,
+      securityPatch: false,
+      androidVersion: false,
+      buildKind: false,
+    },
+  };
+}
+
 async function liveCrdroid(
   codename: string,
   referenceUrl: string | null,
@@ -312,6 +373,8 @@ function liveSourceSamples(
     "halogen-os",
     "crdroid",
     "alphadroid",
+    "derpfest",
+    "lineageos-microg",
   ]);
   const byRom = new Map<string, Mapping[]>();
   for (const mapping of mappings) {
@@ -469,7 +532,9 @@ export async function verifyLiveSamples(
       romId === "baikalos" ||
       romId === "halogen-os" ||
       romId === "crdroid" ||
-      romId === "alphadroid";
+      romId === "alphadroid" ||
+      romId === "derpfest" ||
+      romId === "lineageos-microg";
     if (!supported || !sample.field.startsWith("mapping.")) {
       return { facts: null, error: null };
     }
@@ -498,6 +563,10 @@ export async function verifyLiveSamples(
               return liveCrdroid(codename, sourceUrl);
             case "alphadroid":
               return liveAlphadroid(codename);
+            case "derpfest":
+              return liveDerpfest(codename);
+            case "lineageos-microg":
+              return liveMicrog(codename);
             default:
               return null;
           }
@@ -514,16 +583,206 @@ export async function verifyLiveSamples(
     }
   };
 
+  const pageCache = new Map<string, Promise<string>>();
+  const page = (url: string): Promise<string> => {
+    let pending = pageCache.get(url);
+    if (!pending) {
+      pending = fetchText(url);
+      pageCache.set(url, pending);
+    }
+    return pending;
+  };
+  const stripHtml = (html: string) =>
+    html
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const statementCheck = async (
+    sample: AccuracySample,
+  ): Promise<LiveCheck | null> => {
+    const parts = sample.key.split("/");
+    const romId = parts[0];
+    const codename = parts[2] ?? "";
+    const base = {
+      field: sample.field,
+      key: sample.key,
+      sourceUrl: sample.sourceUrl,
+    };
+    const claim = sample.claim;
+
+    if (sample.field === "mapping.verifiedBoot") {
+      const statement = claim.verifiedBoot as
+        { status?: string; sourceUrl?: string } | null | undefined;
+      if (!statement?.sourceUrl) return null;
+      const text = stripHtml(await page(statement.sourceUrl));
+      if (statement.status === "supported" && /verified boot/i.test(text)) {
+        return {
+          ...base,
+          status: "match",
+          detail: "live page documents verified boot",
+        };
+      }
+      return {
+        ...base,
+        status: "mismatch",
+        detail: "live page does not contain the verified-boot statement",
+      };
+    }
+
+    if (sample.field === "mapping.lifecycle") {
+      const statement = claim.lifecycle as
+        | { status?: string; summary?: string; sourceUrl?: string }
+        | null
+        | undefined;
+      if (!statement?.sourceUrl || !statement.summary) return null;
+      const text = stripHtml(await page(statement.sourceUrl));
+      if (text.toLowerCase().includes(statement.summary.toLowerCase())) {
+        return {
+          ...base,
+          status: "match",
+          detail: "live page states the lifecycle label",
+        };
+      }
+      return {
+        ...base,
+        status: "mismatch",
+        detail: `live page does not contain "${statement.summary}"`,
+      };
+    }
+
+    if (
+      sample.field === "mapping.relockSupported" ||
+      sample.field === "mapping.relockUnsupported"
+    ) {
+      const statement = claim.relock as
+        { status?: string; sourceUrl?: string } | null | undefined;
+      if (!statement?.sourceUrl) return null;
+      if (romId === "eos") {
+        const text = stripHtml(await page(statement.sourceUrl));
+        const phrase =
+          statement.status === "supported"
+            ? /bootloader lockable/i
+            : /bootloader not lockable/i;
+        if (phrase.test(text)) {
+          return {
+            ...base,
+            status: "match",
+            detail: "live /e/OS page states the relock status",
+          };
+        }
+        return {
+          ...base,
+          status: "mismatch",
+          detail: "live /e/OS page does not contain the relock phrase",
+        };
+      }
+      if (romId === "iode") {
+        const records = parseIodeHtml(await page(statement.sourceUrl));
+        const record = records.find(
+          (entry) => entry.codename.toLowerCase() === codename.toLowerCase(),
+        );
+        const actual = record?.relock?.status ?? null;
+        if (actual === statement.status) {
+          return {
+            ...base,
+            status: "match",
+            detail: "live iodéOS table agrees",
+          };
+        }
+        return {
+          ...base,
+          status: "mismatch",
+          detail: `iodéOS table: claimed ${JSON.stringify(statement.status)}, live ${JSON.stringify(actual)}`,
+        };
+      }
+      if (romId === "calyxos") {
+        const text = stripHtml(await page(statement.sourceUrl));
+        if (
+          statement.status === "supported" &&
+          /locked bootloader/i.test(text)
+        ) {
+          return {
+            ...base,
+            status: "match",
+            detail: "live CalyxOS page names the locked bootloader",
+          };
+        }
+        return {
+          ...base,
+          status: "mismatch",
+          detail: "live CalyxOS page does not contain the relock wording",
+        };
+      }
+      if (romId === "grapheneos") {
+        const text = stripHtml(await page(statement.sourceUrl));
+        if (/bootloader/i.test(text) && /lock/i.test(text)) {
+          return {
+            ...base,
+            status: "match",
+            detail: "live GrapheneOS page documents bootloader locking",
+          };
+        }
+        return {
+          ...base,
+          status: "mismatch",
+          detail: "live GrapheneOS page does not contain the relock wording",
+        };
+      }
+    }
+    return null;
+  };
+
   const existing = new Set(
     samples.map((sample) => `${sample.field}\0${sample.key}`),
   );
   const extra = liveSourceSamples(mappings, 6).filter(
     (sample) => !existing.has(`${sample.field}\0${sample.key}`),
   );
-  const checks = await mapLimit([...samples, ...extra], 4, async (sample) => {
-    const live = await liveFor(sample);
-    return checkSample(sample, live.facts, live.error);
-  });
+  const checks = await mapLimit<AccuracySample, LiveCheck>(
+    [...samples, ...extra],
+    4,
+    async (sample) => {
+      try {
+        const statement = await statementCheck(sample);
+        if (statement) return statement;
+        const live = await liveFor(sample);
+        let check = checkSample(sample, live.facts, live.error);
+        if (
+          check.status === "unverified" &&
+          sample.field === "mapping.support" &&
+          sample.sourceUrl
+        ) {
+          const response = await fetchWithTimeout(sample.sourceUrl);
+          await response.body?.cancel();
+          check = response.ok
+            ? {
+                ...check,
+                status: "match",
+                detail: "live citation URL resolves; no build metadata claimed",
+              }
+            : {
+                ...check,
+                status: "mismatch",
+                detail: `citation URL returned HTTP ${response.status}`,
+              };
+        }
+        return check;
+      } catch (error) {
+        return {
+          field: sample.field,
+          key: sample.key,
+          sourceUrl: sample.sourceUrl,
+          status: "error",
+          detail: error instanceof Error ? error.message : String(error),
+        };
+      }
+    },
+  );
   const count = (status: LiveStatus) =>
     checks.filter((check) => check.status === status).length;
   return {

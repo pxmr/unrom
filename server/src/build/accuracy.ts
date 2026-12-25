@@ -19,6 +19,7 @@ import {
   vendorForName,
 } from "../data/identity.ts";
 import { curatedEntriesForCodename } from "../data/registry.ts";
+import { isObservedBlockedHost } from "../data/observed-exceptions.ts";
 import { RELOCK_RULES } from "../data/relock.ts";
 import { referenceFallbackFor } from "../data/reference-fallbacks.ts";
 import { VERIFIED_BOOT_RULES } from "../data/verified-boot.ts";
@@ -111,6 +112,8 @@ export interface AccuracyReport {
       observedOk: number;
       observedBlocked: number;
       observedUnprobed: number;
+      observedBlockedExpected: number;
+      observedUnprobedExpected: number;
       deadReferencesKnown: number;
     };
     devices: {
@@ -293,7 +296,7 @@ function buildSamples(
 
   add(
     "mapping.build",
-    dataset.mappings.filter((mapping) => mapping.build?.date !== null),
+    dataset.mappings.filter((mapping) => mapping.build !== null),
     (mapping) => `${mapping.romId}/${mapping.vendor}/${mapping.codename}`,
     (mapping) => ({
       rom: mapping.romId,
@@ -304,7 +307,7 @@ function buildSamples(
   );
   add(
     "mapping.securityPatch",
-    dataset.mappings.filter((mapping) => mapping.build?.securityPatch !== null),
+    dataset.mappings.filter((mapping) => Boolean(mapping.build?.securityPatch)),
     (mapping) => `${mapping.romId}/${mapping.vendor}/${mapping.codename}`,
     (mapping) => ({
       rom: mapping.romId,
@@ -315,8 +318,8 @@ function buildSamples(
   );
   add(
     "mapping.androidVersion",
-    dataset.mappings.filter(
-      (mapping) => mapping.build?.androidVersion !== null,
+    dataset.mappings.filter((mapping) =>
+      Boolean(mapping.build?.androidVersion),
     ),
     (mapping) => `${mapping.romId}/${mapping.vendor}/${mapping.codename}`,
     (mapping) => ({
@@ -1146,11 +1149,26 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
   let observedOk = 0;
   let observedBlocked = 0;
   let observedUnprobed = 0;
+  const blockedUnexpected: string[] = [];
+  const unprobedUnexpected: string[] = [];
+  let observedBlockedExpected = 0;
+  let observedUnprobedExpected = 0;
   for (const url of publishedObservedUrls) {
     const state = observedStates.get(url);
-    if (state === "ok") observedOk++;
-    else if (state === undefined) observedUnprobed++;
-    else observedBlocked++;
+    if (state === "ok") {
+      observedOk++;
+      continue;
+    }
+    const expectedHost = isObservedBlockedHost(url);
+    if (state === undefined) {
+      observedUnprobed++;
+      if (expectedHost) observedUnprobedExpected++;
+      else unprobedUnexpected.push(url);
+    } else {
+      observedBlocked++;
+      if (expectedHost) observedBlockedExpected++;
+      else blockedUnexpected.push(url);
+    }
   }
 
   const registryKeys = new Set(
@@ -1217,14 +1235,14 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
   if (mappingsMissingReference > 0) {
     warnings.push(`${mappingsMissingReference} mapping(s) have no citation`);
   }
-  if (observedBlocked > 0) {
+  if (blockedUnexpected.length > 0) {
     warnings.push(
-      `${observedBlocked} published observed citation(s) are blocked from automated checks`,
+      `${blockedUnexpected.length} published observed citation(s) are blocked from automated checks on unexpected host(s)`,
     );
   }
-  if (observedUnprobed > 0) {
+  if (unprobedUnexpected.length > 0) {
     warnings.push(
-      `${observedUnprobed} published observed citation(s) are awaiting a ledger check`,
+      `${unprobedUnexpected.length} published observed citation(s) on unexpected host(s) are awaiting a ledger check`,
     );
   }
   if (otherDuplicateLikePairs > 0) {
@@ -1259,6 +1277,8 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
         observedOk,
         observedBlocked,
         observedUnprobed,
+        observedBlockedExpected,
+        observedUnprobedExpected,
         deadReferencesKnown: deadKnown,
       },
       devices: {

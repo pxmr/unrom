@@ -57,6 +57,34 @@ test("live sample check matches a live LineageOS build and catches drift", async
   });
 });
 
+test("live sample check verifies a source-published relock statement", async () => {
+  const html = "<p>Bootloader not lockable</p><p>Installation instructions</p>";
+  await withFetch(new Response(html), async () => {
+    const report = await verifyLiveSamples([
+      {
+        field: "mapping.relockUnsupported",
+        key: "eos/google/cheetah",
+        claim: {
+          rom: "eos",
+          device: "google/cheetah",
+          relock: {
+            status: "unsupported",
+            summary: '/e/OS lists the bootloader as "not lockable".',
+            sourceUrl: "https://doc.e.foundation/devices/cheetah",
+            verifiedAt: "2026-12-25",
+            scope: "device",
+          },
+        },
+        source: "source",
+        sourceUrl: "https://doc.e.foundation/devices/cheetah",
+        referenceUrl: "https://doc.e.foundation/devices/cheetah",
+      },
+    ]);
+    assert.equal(report.summary.match, 1);
+    assert.equal(report.summary.mismatch, 0);
+  });
+});
+
 test("live sample check reports unsupported samples as unverified", async () => {
   const report = await verifyLiveSamples([
     {

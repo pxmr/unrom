@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T18:24:23.444Z",
+  "generatedAt": "2026-12-25T20:02:16.408Z",
   "entries": [
     {
       "url": "https://cipheros.org.in/devices/beryllium",
@@ -6275,6 +6275,33 @@
       "nextCheckAt": "2026-12-26T11:21:15.232Z"
     },
     {
+      "url": "https://github.com/BaikalOS/android_vendor_BaikalOTA/blob/13.0/beryllium.json",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-25T20:02:16.408Z",
+      "attempts": 1,
+      "nextCheckAt": "2027-01-01T20:02:16.408Z"
+    },
+    {
+      "url": "https://github.com/BaikalOS/android_vendor_BaikalOTA/blob/13.0/redwood.json",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-25T20:02:16.408Z",
+      "attempts": 1,
+      "nextCheckAt": "2027-01-01T20:02:16.408Z"
+    },
+    {
+      "url": "https://github.com/BaikalOS/android_vendor_BaikalOTA/blob/13.0/surya.json",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-25T20:02:16.408Z",
+      "attempts": 1,
+      "nextCheckAt": "2027-01-01T20:02:16.408Z"
+    },
+    {
       "url": "https://github.com/Black-Iron-Project/OTA/blob/z16/builds/bitra.json",
       "state": "ok",
       "httpStatus": 200,
@@ -7506,6 +7533,24 @@
       "checkedAt": "2026-12-19T11:21:15.232Z",
       "attempts": 1,
       "nextCheckAt": "2026-12-26T11:21:15.232Z"
+    },
+    {
+      "url": "https://halogenos.org/devices/pong",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-25T20:02:16.408Z",
+      "attempts": 1,
+      "nextCheckAt": "2027-01-01T20:02:16.408Z"
+    },
+    {
+      "url": "https://halogenos.org/devices/spacewar",
+      "state": "ok",
+      "httpStatus": 200,
+      "error": null,
+      "checkedAt": "2026-12-25T20:02:16.408Z",
+      "attempts": 1,
+      "nextCheckAt": "2027-01-01T20:02:16.408Z"
     },
     {
       "url": "https://iode.tech/iodeos-official-supported-devices",

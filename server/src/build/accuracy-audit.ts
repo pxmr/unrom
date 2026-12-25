@@ -144,6 +144,14 @@ for (const check of failed) {
 for (const warning of report.warnings) {
   console.log(`! ${warning}`);
 }
+const expectedObserved =
+  report.metrics.references.observedBlockedExpected +
+  report.metrics.references.observedUnprobedExpected;
+if (expectedObserved > 0) {
+  console.log(
+    `  ${expectedObserved} observed citation(s) are tracked known-blocked host exceptions (XDA 403)`,
+  );
+}
 const covered = report.metrics.coverage;
 console.log(
   `Accuracy audit: ${report.checks.length - failed.length}/${report.checks.length} check(s) passed; ` +
