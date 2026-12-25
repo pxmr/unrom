@@ -132,9 +132,15 @@ const lifecycleInfo = (edge: Edge): LifecycleInfo | null => {
 
 /** The build facts a source published for an edge, or null when it published none. */
 const buildInfo = (edge: Edge): BuildInfo | null =>
-  edge.buildDate === null && edge.securityPatch === null
+  edge.buildDate === null &&
+  edge.securityPatch === null &&
+  edge.androidVersion === null
     ? null
-    : { date: edge.buildDate, securityPatch: edge.securityPatch };
+    : {
+        date: edge.buildDate,
+        securityPatch: edge.securityPatch,
+        androidVersion: edge.androidVersion,
+      };
 
 const bySortKey = (a: string, b: string) =>
   sortKey(a).localeCompare(sortKey(b));

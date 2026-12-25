@@ -443,17 +443,20 @@ test("an edge publishes the newest build a source lists", () => {
           codename: "sunfish",
           buildDate: "2026-01-01",
           securityPatch: "2025-12-01",
+          androidVersion: "15",
         }),
         // A second roster for the same ROM (markdown and site index) can be
-        // older; the newest build wins and its patch level travels with it.
+        // older; the newest build wins and its patch level and Android version
+        // travel with it.
         buildRecord({
           romId: "test",
           romName: "Test ROM",
           codename: "sunfish",
           buildDate: "2026-06-01",
           securityPatch: "2026-05-01",
+          androidVersion: "16",
         }),
-        // An older build's patch level must not be attached to a newer date.
+        // An older build's metadata must not be attached to a newer date.
         buildRecord({
           romId: "test",
           romName: "Test ROM",
@@ -466,6 +469,7 @@ test("an edge publishes the newest build a source lists", () => {
           codename: "redfin",
           buildDate: "2025-01-01",
           securityPatch: "2024-12-01",
+          androidVersion: "14",
         }),
       ],
       dbPath,
@@ -475,14 +479,23 @@ test("an edge publishes the newest build a source lists", () => {
     const row = (codename: string) =>
       db
         .prepare(
-          "select build_date date, security_patch patch from rom_devices where rom_id = 'test' and codename = ?",
+          "select build_date date, security_patch patch, android_version version from rom_devices where rom_id = 'test' and codename = ?",
         )
-        .get(codename) as { date: string | null; patch: string | null };
+        .get(codename) as {
+        date: string | null;
+        patch: string | null;
+        version: string | null;
+      };
     assert.deepEqual(row("sunfish"), {
       date: "2026-06-01",
       patch: "2026-05-01",
+      version: "16",
     });
-    assert.deepEqual(row("redfin"), { date: "2026-06-01", patch: null });
+    assert.deepEqual(row("redfin"), {
+      date: "2026-06-01",
+      patch: null,
+      version: null,
+    });
     db.close();
   } finally {
     rmSync(dir, { recursive: true, force: true });

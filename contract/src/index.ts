@@ -84,6 +84,12 @@ export const buildInfoSchema = strict({
   securityPatch: isoDate
     .nullable()
     .describe("Security patch level that build reports."),
+  androidVersion: z
+    .string()
+    .nullable()
+    .describe(
+      "Android version the build reports, e.g. `17`; null when the source does not publish one.",
+    ),
 });
 export type BuildInfo = z.infer<typeof buildInfoSchema>;
 

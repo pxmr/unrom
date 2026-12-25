@@ -30,6 +30,9 @@ export const normalizedRomDeviceSchema = z.object({
   // source does not publish the fact.
   buildDate: z.string().nullable().default(null),
   securityPatch: z.string().nullable().default(null),
+  // Android version reported by the newest build (`os_sdk_level` translated to
+  // the public version, e.g. `17`); null when the source does not publish it.
+  androidVersion: z.string().nullable().default(null),
   // Whether the source calls this build the project's own. `unknown` when it
   // publishes no statement; never inferred from the roster or the filename.
   buildKind: z.enum(["official", "unofficial", "unknown"]).default("unknown"),

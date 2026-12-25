@@ -56,6 +56,9 @@ function pairFacts(rom: RomSupport, deviceName: string): string {
   if (rom.build?.securityPatch) {
     facts.push(`security patch ${formatMonth(rom.build.securityPatch)}`);
   }
+  if (rom.build?.androidVersion) {
+    facts.push(`Android ${rom.build.androidVersion}`);
+  }
   if (rom.relock?.status === "supported") {
     facts.push("documented bootloader relocking");
   }
@@ -146,6 +149,9 @@ export default function DevicePairRoute() {
                   ? `Security patch ${formatMonth(rom.build.securityPatch)}`
                   : "Security patch not published"}
               </span>
+              {rom.build.androidVersion && (
+                <span>Android {rom.build.androidVersion}</span>
+              )}
             </div>
           ) : (
             <p>No build date published for this pairing.</p>

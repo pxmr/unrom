@@ -155,6 +155,7 @@ interface Edge {
   // Newest build the source lists for this device, `YYYY-MM-DD`.
   buildDate: string | null;
   securityPatch: string | null;
+  androidVersion: string | null;
   // The source's own official/unofficial statement about the newest build.
   buildKind: "official" | "unofficial" | "unknown";
   // "supported" | "unsupported" | "unknown" | null. From the source's device
@@ -244,7 +245,7 @@ function contentHash(
     ),
   )) {
     hash.update(
-      `e\0${edge.romId}\0${edge.vendor}\0${edge.codename}\0${edge.referenceUrl ?? ""}\0${edge.referenceKind}\0${edge.reportedCodename ?? ""}\0${edge.buildDate ?? ""}\0${edge.securityPatch ?? ""}\0${edge.buildKind}\0${edge.relockStatus ?? ""}\0${edge.relockSummary ?? ""}\0${edge.relockSourceUrl ?? ""}\0${edge.relockVerifiedAt ?? ""}\0${edge.relockScope ?? ""}\0${edge.verifiedBootStatus ?? ""}\0${edge.verifiedBootSummary ?? ""}\0${edge.verifiedBootSourceUrl ?? ""}\0${edge.verifiedBootVerifiedAt ?? ""}\0${edge.verifiedBootScope ?? ""}\0${edge.lifecycleStatus ?? ""}\0${edge.lifecycleSummary ?? ""}\0${edge.lifecycleSourceUrl ?? ""}\n`,
+      `e\0${edge.romId}\0${edge.vendor}\0${edge.codename}\0${edge.referenceUrl ?? ""}\0${edge.referenceKind}\0${edge.reportedCodename ?? ""}\0${edge.buildDate ?? ""}\0${edge.securityPatch ?? ""}\0${edge.androidVersion ?? ""}\0${edge.buildKind}\0${edge.relockStatus ?? ""}\0${edge.relockSummary ?? ""}\0${edge.relockSourceUrl ?? ""}\0${edge.relockVerifiedAt ?? ""}\0${edge.relockScope ?? ""}\0${edge.verifiedBootStatus ?? ""}\0${edge.verifiedBootSummary ?? ""}\0${edge.verifiedBootSourceUrl ?? ""}\0${edge.verifiedBootVerifiedAt ?? ""}\0${edge.verifiedBootScope ?? ""}\0${edge.lifecycleStatus ?? ""}\0${edge.lifecycleSummary ?? ""}\0${edge.lifecycleSourceUrl ?? ""}\n`,
     );
   }
   for (const alias of [...aliasRows].sort((a, b) =>
@@ -921,6 +922,7 @@ export function buildDatabase(
       reportedCodename: null,
       buildDate: null,
       securityPatch: null,
+      androidVersion: null,
       buildKind: record.buildKind,
       relockStatus: relock?.status ?? null,
       relockSummary: relock?.summary ?? null,
@@ -966,10 +968,12 @@ export function buildDatabase(
     ) {
       edge.buildDate = record.buildDate;
       edge.securityPatch = record.securityPatch;
+      edge.androidVersion = record.androidVersion;
       // The kind belongs to the newest build, so it moves with the date.
       edge.buildKind = record.buildKind;
     } else if (!record.buildDate || record.buildDate === edge.buildDate) {
       if (!edge.securityPatch) edge.securityPatch = record.securityPatch;
+      if (!edge.androidVersion) edge.androidVersion = record.androidVersion;
       // A source that states the kind fills an unknown; two different
       // statements about the same build are not resolved by guessing. A record
       // without a date says nothing about the newest build's kind.

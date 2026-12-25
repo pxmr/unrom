@@ -47,6 +47,7 @@ test("LineageOS attaches the newest build's date and patch level", () => {
           codename: "otter",
           date: "2026-11-15",
           securityPatch: "2026-11-01",
+          sdkLevel: 36,
         },
       ],
     }),
@@ -57,9 +58,11 @@ test("LineageOS attaches the newest build's date and patch level", () => {
   assert.equal(line("otter")?.hasBuild, true);
   assert.equal(line("otter")?.buildDate, "2026-11-15");
   assert.equal(line("otter")?.securityPatch, "2026-11-01");
+  assert.equal(line("otter")?.androidVersion, "16");
   // The wiki keeps historical device pages. Without an OTA build the wiki
   // names the device but does not prove current support, so no edge is built.
   assert.equal(line("tokay")?.hasBuild, false);
   assert.equal(line("tokay")?.buildDate, null);
   assert.equal(line("tokay")?.securityPatch, null);
+  assert.equal(line("tokay")?.androidVersion, null);
 });

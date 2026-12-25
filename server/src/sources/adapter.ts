@@ -39,6 +39,8 @@ export interface DeviceSource {
   /** Dotted paths to the newest build's date and its security patch level. */
   buildDate?: string[];
   securityPatch?: string[];
+  /** Dotted path to the upstream Android API level (e.g. `os_sdk_level`). */
+  androidSdkLevel?: string[];
   /** Dotted paths to the source's own official/unofficial statement. */
   buildKind?: string[];
 }
@@ -58,6 +60,8 @@ export interface RecordInput {
   /** `YYYY-MM-DD`, when the source publishes the newest build's metadata. */
   buildDate?: string | null;
   securityPatch?: string | null;
+  /** Android version derived from the source's API level, e.g. `17`. */
+  androidVersion?: string | null;
   /** The source's own statement that the build is official or not. */
   buildKind?: "official" | "unofficial" | "unknown";
   /** A device-scoped relock statement published by this source. */
@@ -195,6 +199,35 @@ function pluck(root: unknown, path: string): unknown {
   return current.length === 1 ? current[0] : current;
 }
 
+// Android's published API levels. A future level is left unknown until this
+// table is extended rather than guessed from an arithmetic pattern.
+const ANDROID_VERSION_BY_SDK: Record<number, string> = {
+  21: "5.0",
+  22: "5.1",
+  23: "6.0",
+  24: "7.0",
+  25: "7.1",
+  26: "8.0",
+  27: "8.1",
+  28: "9",
+  29: "10",
+  30: "11",
+  31: "12",
+  32: "12L",
+  33: "13",
+  34: "14",
+  35: "15",
+  36: "16",
+  37: "17",
+};
+
+/** Translate an upstream Android API level into its public version, or null. */
+export function androidVersionFromSdk(value: unknown): string | null {
+  const raw = typeof value === "number" ? value : Number(str(value) ?? "");
+  if (!Number.isInteger(raw)) return null;
+  return ANDROID_VERSION_BY_SDK[raw] ?? null;
+}
+
 /**
  * Normalize a date a source publishes. Accepts `YYYY-MM-DD`, an ISO timestamp,
  * or a Unix timestamp in seconds or milliseconds; anything else is null so a
@@ -250,6 +283,7 @@ export function createParser(
       reportedCodename: string;
       buildDate: string | null;
       securityPatch: string | null;
+      androidVersion: string | null;
       buildKind: "official" | "unofficial" | "unknown";
     }
 
@@ -272,6 +306,9 @@ export function createParser(
       const securityPatch = normalizeDate(
         pick(entry.device, source.securityPatch),
       );
+      const androidVersion = androidVersionFromSdk(
+        pick(entry.device, source.androidSdkLevel),
+      );
       const buildKind = normalizeBuildKind(
         pick(entry.device, source.buildKind),
       );
@@ -287,9 +324,12 @@ export function createParser(
           ) {
             existing.buildDate = buildDate;
             existing.securityPatch = securityPatch;
+            existing.androidVersion = androidVersion;
             existing.buildKind = buildKind;
           } else if (existing.buildDate === buildDate) {
             if (!existing.securityPatch) existing.securityPatch = securityPatch;
+            if (!existing.androidVersion)
+              existing.androidVersion = androidVersion;
             if (existing.buildKind === "unknown")
               existing.buildKind = buildKind;
             else if (
@@ -322,6 +362,7 @@ export function createParser(
           reportedCodename: primary,
           buildDate,
           securityPatch,
+          androidVersion,
           buildKind,
         };
         byCodename.set(codename, draft);
@@ -362,6 +403,7 @@ export function createParser(
         reportedCodename: draft.reportedCodename,
         buildDate: draft.buildDate,
         securityPatch: draft.securityPatch,
+        androidVersion: draft.androidVersion,
         buildKind: draft.buildKind,
       });
     });

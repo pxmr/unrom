@@ -314,6 +314,19 @@ function buildSamples(
     }),
   );
   add(
+    "mapping.androidVersion",
+    dataset.mappings.filter(
+      (mapping) => mapping.build?.androidVersion !== null,
+    ),
+    (mapping) => `${mapping.romId}/${mapping.vendor}/${mapping.codename}`,
+    (mapping) => ({
+      rom: mapping.romId,
+      device: `${mapping.vendor}/${mapping.codename}`,
+      buildDate: mapping.build?.date,
+      androidVersion: mapping.build?.androidVersion,
+    }),
+  );
+  add(
     "mapping.buildKind",
     dataset.mappings.filter((mapping) => mapping.buildKind !== "unknown"),
     (mapping) => `${mapping.romId}/${mapping.vendor}/${mapping.codename}`,
@@ -769,6 +782,20 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
             `${where}: security patch ${mapping.build.securityPatch} is not backed by a matching build`,
           );
         }
+        if (
+          mapping.build.androidVersion !== null &&
+          !records.some(
+            (record) =>
+              record.hasBuild &&
+              record.androidVersion === mapping.build?.androidVersion &&
+              (mapping.build?.date === null ||
+                record.buildDate === mapping.build?.date),
+          )
+        ) {
+          issues.push(
+            `${where}: Android version ${mapping.build.androidVersion} is not backed by a matching build`,
+          );
+        }
       }
       if (
         mapping.buildKind !== "unknown" &&
@@ -867,6 +894,12 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
               `${where}: security patch ${mapping.build.securityPatch} is after build date ${mapping.build.date}`,
             );
           }
+        }
+        if (
+          mapping.build.androidVersion !== null &&
+          mapping.build.androidVersion.trim() === ""
+        ) {
+          issues.push(`${where}: empty Android version`);
         }
       }
       for (const [label, statement] of [
@@ -1015,6 +1048,12 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
     },
     securityPatch: {
       count: dataset.mappings.filter((mapping) => mapping.build?.securityPatch)
+        .length,
+      total: totalMappings,
+      pct: 0,
+    },
+    androidVersion: {
+      count: dataset.mappings.filter((mapping) => mapping.build?.androidVersion)
         .length,
       total: totalMappings,
       pct: 0,

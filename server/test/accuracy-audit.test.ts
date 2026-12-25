@@ -74,7 +74,11 @@ function baseInput(): AccuracyInput {
         referenceUrl: "https://example.test/devices/cheetah",
         referenceKind: "observed",
         reportedCodename: null,
-        build: { date: "2026-01-02", securityPatch: "2026-01-01" },
+        build: {
+          date: "2026-01-02",
+          securityPatch: "2026-01-01",
+          androidVersion: null,
+        },
         buildKind: "unknown",
         lifecycle: null,
         relock: null,
@@ -128,6 +132,22 @@ test("accuracy audit rejects a claim that is not backed by the source record", (
   );
   assert.ok(
     dates?.issues.some((issue) => issue.includes("after dataset date")),
+  );
+});
+
+test("accuracy audit rejects an Android version not backed by the source record", () => {
+  const input = baseInput();
+  input.dataset.mappings[0]!.build!.androidVersion = "17";
+  const report = auditAccuracy(input);
+  const provenance = report.checks.find(
+    (check) => check.name === "mapping-provenance",
+  );
+
+  assert.equal(provenance?.passed, false);
+  assert.ok(
+    provenance?.issues.some((issue) =>
+      issue.includes("Android version 17 is not backed"),
+    ),
   );
 });
 

@@ -1,4 +1,9 @@
-import { buildRecord, normalizeDate, str } from "./adapter.ts";
+import {
+  androidVersionFromSdk,
+  buildRecord,
+  normalizeDate,
+  str,
+} from "./adapter.ts";
 import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "alphadroid";
@@ -89,6 +94,7 @@ interface SiteBuild {
   device?: unknown;
   timestamp?: unknown;
   os_patch_level?: unknown;
+  os_sdk_level?: unknown;
 }
 
 /**
@@ -148,6 +154,7 @@ export function parseAlphaDroidJson(raw: string): NormalizedRomDevice[] {
         referenceKind: "derived",
         buildDate: newest?.date ?? null,
         securityPatch: normalizeDate(build?.os_patch_level),
+        androidVersion: androidVersionFromSdk(build?.os_sdk_level),
       }),
     );
   }

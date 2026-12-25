@@ -62,6 +62,8 @@ export const romDevices = sqliteTable(
     buildDate: text("build_date"),
     // Security patch level that build reports, `YYYY-MM-DD`.
     securityPatch: text("security_patch"),
+    // Android version that build reports (e.g. "17"), or null.
+    androidVersion: text("android_version"),
     // "official" | "unofficial" | "unknown": the source's own statement about
     // this build, not an inference from the roster or the filename.
     buildKind: text("build_kind").notNull().default("unknown"),

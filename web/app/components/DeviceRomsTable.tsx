@@ -479,7 +479,7 @@ function SupportCell({ rom }: { rom: RomSupport }) {
  * verdict on the build.
  */
 function BuildCell({ build }: { build: RomSupport["build"] }) {
-  if (!build?.date && !build?.securityPatch) {
+  if (!build?.date && !build?.securityPatch && !build?.androidVersion) {
     return <span className="text-xs text-muted-foreground">Not published</span>;
   }
 
@@ -498,6 +498,11 @@ function BuildCell({ build }: { build: RomSupport["build"] }) {
           ? `patch ${formatMonth(build.securityPatch)}`
           : "patch not published"}
       </span>
+      {build.androidVersion && (
+        <span className="text-muted-foreground">
+          Android {build.androidVersion}
+        </span>
+      )}
     </span>
   );
 }

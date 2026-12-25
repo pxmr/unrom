@@ -140,6 +140,7 @@ const covered = report.metrics.coverage;
 console.log(
   `Accuracy audit: ${report.checks.length - failed.length}/${report.checks.length} check(s) passed; ` +
     `coverage build dates ${covered.buildDate.pct}%, patches ${covered.securityPatch.pct}%, ` +
+    `Android versions ${covered.androidVersion.pct}%, ` +
     `relock ${covered.relockSupported.pct}% supported / ${covered.relockUnsupported.pct}% unsupported, ` +
     `evidence ${covered.evidence.pct}%`,
 );

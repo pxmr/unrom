@@ -29,6 +29,7 @@ function record(
     hasBuild: true,
     buildDate: null,
     securityPatch: null,
+    androidVersion: null,
     buildKind: "unknown",
     relock: null,
     lifecycle: null,

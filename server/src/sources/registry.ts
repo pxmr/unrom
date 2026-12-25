@@ -51,7 +51,12 @@ export const ALLOWED_EMPTY_FILES = new Set<string>([
 ]);
 
 export type PublishedFact =
-  "buildDate" | "securityPatch" | "buildKind" | "lifecycle" | "relock";
+  | "buildDate"
+  | "securityPatch"
+  | "androidVersion"
+  | "buildKind"
+  | "lifecycle"
+  | "relock";
 
 // Facts each snapshot is known to carry. A parser that stops finding one is
 // breakage, not a quiet gap: the source shape changed, or the wording the
@@ -62,19 +67,35 @@ export const EXPECTED_FIELDS: Record<
   string,
   Partial<Record<PublishedFact, boolean>>
 > = {
-  "alphadroid.json": { buildDate: true, securityPatch: true },
+  "alphadroid.json": {
+    buildDate: true,
+    securityPatch: true,
+    androidVersion: true,
+  },
   "baikalos.json": { buildDate: true, buildKind: true },
   "calyxos.html": { buildDate: true },
   "candyroms.json": { buildDate: true, buildKind: true },
   "carbon.html": { buildDate: true },
-  "crdroid.json": { buildDate: true, securityPatch: true },
+  "crdroid.json": {
+    buildDate: true,
+    securityPatch: true,
+    androidVersion: true,
+  },
   "derpfest.json": { buildDate: true, buildKind: true },
   "eos.json": { lifecycle: true },
   "evolutionx.json": { buildDate: true },
   "grapheneos.json": { buildDate: true, securityPatch: true },
   "halogenos.html": { buildDate: true },
-  "lineageos.json": { buildDate: true, securityPatch: true },
-  "lunaris.json": { buildDate: true, securityPatch: true },
+  "lineageos.json": {
+    buildDate: true,
+    securityPatch: true,
+    androidVersion: true,
+  },
+  "lunaris.json": {
+    buildDate: true,
+    securityPatch: true,
+    androidVersion: true,
+  },
   "pixelextended.json": { buildDate: true },
   "pixelos.json": { buildDate: true },
   "projectpixelage.json": { buildDate: true, buildKind: true },
@@ -100,7 +121,7 @@ export const COMPLETE_FIELDS: Record<string, readonly PublishedFact[]> = {
   "grapheneos.json": ["buildDate", "securityPatch"],
   "halogenos.html": ["buildDate"],
   "iode.html": ["relock"],
-  "lineageos.json": ["buildDate", "securityPatch"],
+  "lineageos.json": ["buildDate", "securityPatch", "androidVersion"],
   "lineageos-microg.html": ["buildDate"],
   "lunaris.json": ["buildDate"],
   "pixelextended.json": ["buildDate"],
@@ -115,7 +136,12 @@ export const COMPLETE_FIELDS: Record<string, readonly PublishedFact[]> = {
 export function hasPublishedFact(
   record: Pick<
     NormalizedRomDevice,
-    "buildDate" | "securityPatch" | "buildKind" | "lifecycle" | "relock"
+    | "buildDate"
+    | "securityPatch"
+    | "androidVersion"
+    | "buildKind"
+    | "lifecycle"
+    | "relock"
   >,
   fact: PublishedFact,
 ): boolean {
@@ -217,6 +243,7 @@ const configs: DeviceSource[] = [
     referenceUrl: ["devicePage", "forum", "sourceUrl"],
     buildDate: ["timestamp"],
     securityPatch: ["os_patch_level"],
+    androidSdkLevel: ["os_sdk_level"],
   },
   {
     id: "derpfest",
@@ -263,6 +290,7 @@ const configs: DeviceSource[] = [
     referenceUrl: ["forum", "sourceUrl"],
     buildDate: ["timestamp"],
     securityPatch: ["os_patch_level"],
+    androidSdkLevel: ["os_sdk_level"],
   },
   {
     id: "matrixx",

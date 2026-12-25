@@ -18,6 +18,7 @@ interface BuildFile {
   date?: unknown;
   datetime?: unknown;
   os_patch_level?: unknown;
+  os_sdk_level?: unknown;
 }
 
 interface BuildGroup {
@@ -30,6 +31,7 @@ export interface LatestBuild {
   codename: string;
   date: string | null;
   securityPatch: string | null;
+  sdkLevel: number | null;
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -61,10 +63,13 @@ function latestBuild(codename: string): Promise<LatestBuild | null> {
       .sort((a, b) => asTime(b.datetime) - asTime(a.datetime));
     const file = files[0] ?? null;
 
+    const rawSdk = file?.os_sdk_level;
     return {
       codename,
       date: asDate(file?.date) ?? asDate(newestGroup.date),
       securityPatch: asDate(file?.os_patch_level),
+      sdkLevel:
+        typeof rawSdk === "number" && Number.isInteger(rawSdk) ? rawSdk : null,
     };
   });
 }

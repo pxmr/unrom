@@ -1,6 +1,6 @@
 import { parse as parseYaml } from "yaml";
 
-import { buildRecord, str } from "./adapter.ts";
+import { androidVersionFromSdk, buildRecord, str } from "./adapter.ts";
 import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "lineageos";
@@ -9,6 +9,7 @@ const ROM_NAME = "LineageOS";
 interface BuildInfo {
   date: string | null;
   securityPatch: string | null;
+  sdkLevel: unknown;
 }
 
 /**
@@ -32,12 +33,14 @@ function readSnapshot(raw: string): {
       codename?: unknown;
       date?: unknown;
       securityPatch?: unknown;
+      sdkLevel?: unknown;
     };
     const codename = str(entry.codename);
     if (!codename) continue;
     builds.set(codename, {
       date: str(entry.date),
       securityPatch: str(entry.securityPatch),
+      sdkLevel: entry.sdkLevel,
     });
   }
 
@@ -94,6 +97,7 @@ export function parseLineageOS(raw: string): NormalizedRomDevice[] {
       hasBuild: build !== undefined,
       buildDate: build?.date ?? null,
       securityPatch: build?.securityPatch ?? null,
+      androidVersion: androidVersionFromSdk(build?.sdkLevel),
     });
   });
 }

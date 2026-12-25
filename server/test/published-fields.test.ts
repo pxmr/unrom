@@ -15,6 +15,7 @@ import type { PublishedFact } from "../src/sources/registry.ts";
 const LABEL: Record<PublishedFact, string> = {
   buildDate: "build date",
   securityPatch: "security patch level",
+  androidVersion: "Android version",
   buildKind: "official/unofficial statement",
   lifecycle: "device lifecycle statement",
   relock: "relock statement",

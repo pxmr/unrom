@@ -39,6 +39,9 @@ export async function renderCoverage(
   const { roms, mappings } = dataset;
 
   const withDate = mappings.filter((mapping) => mapping.build !== null);
+  const withAndroidVersion = mappings.filter((mapping) =>
+    Boolean(mapping.build?.androidVersion),
+  );
   const relockSupported = mappings.filter(
     (mapping) => mapping.relock?.status === "supported",
   );
@@ -72,6 +75,10 @@ export async function renderCoverage(
       ["ROM projects", roms.length.toLocaleString("en-US")],
       ["Device–ROM mappings", mappings.length.toLocaleString("en-US")],
       ["Mappings with a build date", withDate.length.toLocaleString("en-US")],
+      [
+        "Mappings with an Android version",
+        withAndroidVersion.length.toLocaleString("en-US"),
+      ],
       [
         "Mappings documenting relock supported",
         relockSupported.length.toLocaleString("en-US"),

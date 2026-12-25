@@ -13,6 +13,7 @@ import {
   vendorForBrand,
 } from "../src/data/identity.ts";
 import {
+  androidVersionFromSdk,
   buildRecord,
   createParser,
   normalizeDate,
@@ -187,6 +188,13 @@ test("aliases are part of the content hash", () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("Android API levels translate to public versions only when known", () => {
+  assert.equal(androidVersionFromSdk(36), "16");
+  assert.equal(androidVersionFromSdk("37"), "17");
+  assert.equal(androidVersionFromSdk(99), null);
+  assert.equal(androidVersionFromSdk(null), null);
 });
 
 test("combined codenames expand to real devices", () => {

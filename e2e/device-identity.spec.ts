@@ -105,7 +105,7 @@ test("bootloader policies cover Nothing", async ({ page }) => {
   ).toHaveAttribute("href", "https://in.nothing.tech/pages/warranty-policy");
 });
 
-test("device pages show the newest build's date and patch level", async ({
+test("device pages show the newest build's date, patch level and Android version", async ({
   page,
 }) => {
   await page.goto("/devices/xiaomi/peridot");
@@ -115,6 +115,7 @@ test("device pages show the newest build's date and patch level", async ({
   });
   await expect(row).toContainText(/\d{1,2} [A-Z][a-z]{2} \d{4}/);
   await expect(row).toContainText(/patch [A-Z][a-z]{2} \d{4}/);
+  await expect(row).toContainText(/Android \d+/);
 });
 
 test("device pages say when a source publishes no build metadata", async ({
