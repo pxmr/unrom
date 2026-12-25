@@ -46,6 +46,12 @@ and region, carrier or model variant can change it.
       curated where the model is the same; unsupported spelling differences
       stay unmatched.
 
+- [x] Add the next Play catalogue brand tier. Mapped 52 brand strings (49 new
+      vendors plus iQOO→vivo, Onn (Walmart)→walmart and General Mobile→gm),
+      covering 2,087 previously excluded brand+codename groups. The existing
+      name and form-factor gates kept 628 catalogue devices (557 phones, 25
+      tablets, 46 TVs); the remaining rows stay excluded rather than guessed.
+
 - [x] Record verified-boot support per device–ROM pair, with a source. The
       statement is curated per project in `server/src/data/verified-boot.ts`,
       like relock: it applies to every pair of the project, and a device rule

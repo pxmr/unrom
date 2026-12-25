@@ -13,7 +13,7 @@ the property is absent: see the neutrality rule in
 
 | Fact                                                     | Count  |
 | -------------------------------------------------------- | ------ |
-| Devices                                                  | 17,643 |
+| Devices                                                  | 18,271 |
 | ROM projects                                             | 274    |
 | Device–ROM mappings                                      | 3,689  |
 | Mappings with a build date                               | 1,806  |
