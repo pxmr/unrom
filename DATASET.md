@@ -96,6 +96,14 @@ and region, carrier or model variant can change it.
       reviewed and accepted in the duplicate policy. The remaining brand tail
       is below 5 groups per brand.
 
+- [x] Continue the Play catalogue tail (brands with 2-4 groups). Mapped 1,206
+      brand strings (1,205 unique keys) covering 3,243 more groups: 1,196 new
+      vendors plus eight aliases to existing vendors (X-mobile, denver,
+      Uniqcell, ETEL_premium, i-PLUS, PointMobile, Tagtech and X_View). This
+      added 1,395 catalogue devices. Twenty-five cross-vendor near-collisions
+      were reviewed and accepted in the duplicate policy. The remaining
+      unknown-brand tail is 1,495 mostly single-device groups.
+
 - [x] Record verified-boot support per device–ROM pair, with a source. The
       statement is curated per project in `server/src/data/verified-boot.ts`,
       like relock: it applies to every pair of the project, and a device rule
