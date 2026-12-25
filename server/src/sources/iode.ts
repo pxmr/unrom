@@ -5,6 +5,8 @@ const ROM_ID = "iode";
 const ROM_NAME = "iodéOS";
 const SUPPORTED_URL = "https://iode.tech/iodeos-official-supported-devices";
 // The date the table was read, not a build date.
+// Fallback for a snapshot built without source health; the build stamps the
+// actual source-read date on the published mapping.
 const VERIFIED_AT = "2026-11-15";
 
 // The official table uses the marketing casing; the registry keys use the

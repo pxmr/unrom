@@ -39,7 +39,12 @@ export async function renderCoverage(
   const { roms, mappings } = dataset;
 
   const withDate = mappings.filter((mapping) => mapping.build !== null);
-  const relock = mappings.filter((mapping) => mapping.relock !== null);
+  const relockSupported = mappings.filter(
+    (mapping) => mapping.relock?.status === "supported",
+  );
+  const relockUnsupported = mappings.filter(
+    (mapping) => mapping.relock?.status === "unsupported",
+  );
   const verifiedBoot = mappings.filter(
     (mapping) => mapping.verifiedBoot !== null,
   );
@@ -68,8 +73,12 @@ export async function renderCoverage(
       ["Device–ROM mappings", mappings.length.toLocaleString("en-US")],
       ["Mappings with a build date", withDate.length.toLocaleString("en-US")],
       [
-        "Mappings with documented relock",
-        relock.length.toLocaleString("en-US"),
+        "Mappings documenting relock supported",
+        relockSupported.length.toLocaleString("en-US"),
+      ],
+      [
+        "Mappings documenting relock unsupported",
+        relockUnsupported.length.toLocaleString("en-US"),
       ],
       [
         "Mappings with a verified-boot statement",

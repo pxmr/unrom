@@ -32,31 +32,14 @@ export async function listDevices(): Promise<string | Error> {
     const page = await fetchText(BASE_URL);
     const devices = parseSupportedDevices(page);
 
-    // The changelog is large and only enriches the builds, so a failed fetch
-    // leaves the patch level unknown instead of failing the whole source.
-    let releases: string | null = null;
-    try {
-      releases = await fetchText(RELEASES_URL);
-    } catch (error) {
-      console.error(
-        `Failed to fetch the GrapheneOS release notes: ${
-          error instanceof Error ? error.message : error
-        }`,
-      );
-    }
+    // The changelog supplies the patch level for every build; a partial fetch
+    // would publish a snapshot with missing fields, so it fails as a whole and
+    // the previous snapshot is kept.
+    const releases = await fetchText(RELEASES_URL);
 
-    const builds = await mapLimit(devices, 6, async (device) => {
-      try {
-        return await latestRelease(device.codename);
-      } catch (error) {
-        console.error(
-          `Failed to fetch the ${device.codename} release: ${
-            error instanceof Error ? error.message : error
-          }`,
-        );
-        return null;
-      }
-    });
+    const builds = await mapLimit(devices, 6, async (device) =>
+      latestRelease(device.codename),
+    );
 
     return JSON.stringify({
       page,

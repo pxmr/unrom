@@ -55,19 +55,9 @@ export async function listDevices(): Promise<string | Error> {
     >();
 
     for (const ref of BRANCHES) {
-      let files: GitHubFile[];
-      try {
-        files = await fetchJson<GitHubFile[]>(
-          `https://api.github.com/repos/${REPO}/contents/builds?ref=${ref}`,
-        );
-      } catch (error) {
-        console.error(
-          `Failed to list ${ref}: ${
-            error instanceof Error ? error.message : error
-          }`,
-        );
-        continue;
-      }
+      const files = await fetchJson<GitHubFile[]>(
+        `https://api.github.com/repos/${REPO}/contents/builds?ref=${ref}`,
+      );
 
       for (const file of files) {
         if (file.type !== "file" || !file.name.endsWith(".json")) continue;
@@ -84,24 +74,15 @@ export async function listDevices(): Promise<string | Error> {
 
     const devices = [...byCodename.entries()];
     const builds = await mapLimit(devices, 8, async ([codename, file]) => {
-      try {
-        const data = JSON.parse(await fetchText(file.rawUrl)) as BuildFile;
-        const latest = data.response?.[0];
-        if (!latest) return null;
-        return {
-          ...latest,
-          codename,
-          sourceUrl: file.sourceUrl,
-          sourceBranch: file.branch,
-        };
-      } catch (error) {
-        console.error(
-          `Failed to fetch ${codename}: ${
-            error instanceof Error ? error.message : error
-          }`,
-        );
-        return null;
-      }
+      const data = JSON.parse(await fetchText(file.rawUrl)) as BuildFile;
+      const latest = data.response?.[0];
+      if (!latest) return null;
+      return {
+        ...latest,
+        codename,
+        sourceUrl: file.sourceUrl,
+        sourceBranch: file.branch,
+      };
     });
 
     const roster = await rosterCodenames();

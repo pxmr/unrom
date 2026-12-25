@@ -88,16 +88,7 @@ export async function listDevices(): Promise<string | Error> {
 
     const documents = await mapLimit(devices, 8, async (file) => {
       if (!file.download_url) return null;
-      try {
-        return await fetchText(file.download_url);
-      } catch (error) {
-        console.error(
-          `Failed to fetch ${file.name}: ${
-            error instanceof Error ? error.message : error
-          }`,
-        );
-        return null;
-      }
+      return await fetchText(file.download_url);
     });
 
     // A codename can appear in several documents (one per variant); the OTA
@@ -114,18 +105,9 @@ export async function listDevices(): Promise<string | Error> {
       ),
     ];
 
-    const builds = await mapLimit(codenames, 6, async (codename) => {
-      try {
-        return await latestBuild(codename);
-      } catch (error) {
-        console.error(
-          `Failed to fetch builds for ${codename}: ${
-            error instanceof Error ? error.message : error
-          }`,
-        );
-        return null;
-      }
-    });
+    const builds = await mapLimit(codenames, 6, async (codename) =>
+      latestBuild(codename),
+    );
 
     return JSON.stringify({
       documents: documents.filter(

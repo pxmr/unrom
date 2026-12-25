@@ -76,19 +76,9 @@ export async function listDevices(): Promise<string | Error> {
 
     const byCodename = new Map<string, { rawUrl: string; sourceUrl: string }>();
     for (const ref of refs) {
-      let files: GitHubFile[];
-      try {
-        files = await fetchJson<GitHubFile[]>(
-          `https://api.github.com/repos/${REPO}/contents?ref=${ref}`,
-        );
-      } catch (error) {
-        console.error(
-          `Failed to list ${ref}: ${
-            error instanceof Error ? error.message : error
-          }`,
-        );
-        continue;
-      }
+      const files = await fetchJson<GitHubFile[]>(
+        `https://api.github.com/repos/${REPO}/contents?ref=${ref}`,
+      );
 
       for (const file of files) {
         if (file.type !== "file" || !file.name.endsWith(".json")) continue;
@@ -106,28 +96,19 @@ export async function listDevices(): Promise<string | Error> {
     const site = await siteVersions();
     const devices = [...byCodename.entries()];
     const builds = await mapLimit(devices, 8, async ([codename, file]) => {
-      try {
-        const data = JSON.parse(await fetchText(file.rawUrl)) as OtaFile;
-        const latest = data.response?.[0];
-        if (!latest) return null;
-        // crDroid's download site exposes a deterministic per-device page keyed
-        // by the major version (e.g. "12.11" -> https://crdroid.net/<codename>/12).
-        const ota = /^\d+/.exec(String(latest.version ?? ""));
-        const major = site.get(codename) ?? (ota ? Number(ota[0]) : undefined);
-        return {
-          ...latest,
-          codename,
-          sourceUrl: file.sourceUrl,
-          devicePage: major ? `https://crdroid.net/${codename}/${major}` : null,
-        };
-      } catch (error) {
-        console.error(
-          `Failed to fetch ${codename}: ${
-            error instanceof Error ? error.message : error
-          }`,
-        );
-        return null;
-      }
+      const data = JSON.parse(await fetchText(file.rawUrl)) as OtaFile;
+      const latest = data.response?.[0];
+      if (!latest) return null;
+      // crDroid's download site exposes a deterministic per-device page keyed
+      // by the major version (e.g. "12.11" -> https://crdroid.net/<codename>/12).
+      const ota = /^\d+/.exec(String(latest.version ?? ""));
+      const major = site.get(codename) ?? (ota ? Number(ota[0]) : undefined);
+      return {
+        ...latest,
+        codename,
+        sourceUrl: file.sourceUrl,
+        devicePage: major ? `https://crdroid.net/${codename}/${major}` : null,
+      };
     });
 
     return JSON.stringify(builds.filter((build) => build !== null));

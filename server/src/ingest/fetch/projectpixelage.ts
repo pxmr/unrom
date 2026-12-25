@@ -37,34 +37,29 @@ export async function listDevices(): Promise<string | Error> {
 
   const devices: Device[] = [];
 
-  // Step 2: Fetch each device JSON file
+  // Step 2: Fetch each device JSON file. Any failure fails the whole source so
+  // a partial snapshot never replaces the last complete one.
   for (const file of jsonFiles) {
-    try {
-      const deviceResponse = await fetch(file.download_url);
-      if (!deviceResponse.ok) {
-        console.error(
-          `Failed to fetch device ${file.name}: ${deviceResponse.statusText}`,
-        );
-        continue;
-      }
+    const deviceResponse = await fetch(file.download_url);
+    if (!deviceResponse.ok) {
+      throw new Error(
+        `Failed to fetch device ${file.name}: ${deviceResponse.statusText}`,
+      );
+    }
 
-      const text = await deviceResponse.text();
-      if (!text || text.trim() === "") {
-        console.warn(`Skipping empty device file: ${file.name}`);
-        continue;
-      }
+    const text = await deviceResponse.text();
+    if (!text || text.trim() === "") {
+      throw new Error(`empty device file: ${file.name}`);
+    }
 
-      const data = JSON.parse(text);
-      if (data.response && data.response.length > 0) {
-        // Add codename from filename (remove .json extension)
-        const device: Device = {
-          ...data.response[0],
-          codename: file.name.replace(".json", ""),
-        };
-        devices.push(device);
-      }
-    } catch (error) {
-      console.error(`Error parsing device ${file.name}:`, error);
+    const data = JSON.parse(text);
+    if (data.response && data.response.length > 0) {
+      // Add codename from filename (remove .json extension)
+      const device: Device = {
+        ...data.response[0],
+        codename: file.name.replace(".json", ""),
+      };
+      devices.push(device);
     }
   }
 

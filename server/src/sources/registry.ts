@@ -105,6 +105,19 @@ export const COMPLETE_FIELDS: Record<string, readonly PublishedFact[]> = {
   "witaqua.json": ["buildDate"],
 };
 
+/** `buildKind` is a tri-state, so its presence is a known value, not truthiness. */
+export function hasPublishedFact(
+  record: Pick<
+    NormalizedRomDevice,
+    "buildDate" | "securityPatch" | "buildKind" | "lifecycle" | "relock"
+  >,
+  fact: PublishedFact,
+): boolean {
+  return fact === "buildKind"
+    ? record.buildKind !== "unknown"
+    : Boolean(record[fact]);
+}
+
 const configs: DeviceSource[] = [
   {
     id: "pixelexperience",

@@ -1,8 +1,6 @@
 import { fetchText, mapLimit } from "./util.ts";
 
 const BASE_URL = "https://doc.e.foundation/devices";
-// The date the statements were read, not the build date.
-const VERIFIED_AT = "2026-11-15";
 
 interface RelockEntry {
   codename: string;
@@ -20,6 +18,7 @@ interface RelockEntry {
  */
 export async function listDevices(): Promise<string | Error> {
   try {
+    const verifiedAt = new Date().toISOString().slice(0, 10);
     const page = await fetchText(BASE_URL);
     const codenames = [
       ...new Set(
@@ -31,38 +30,28 @@ export async function listDevices(): Promise<string | Error> {
 
     const relock = await mapLimit(codenames, 6, async (codename) => {
       const sourceUrl = `${BASE_URL}/${encodeURIComponent(codename)}`;
-      try {
-        const html = await fetchText(sourceUrl);
-        const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-        if (/Bootloader not lockable/i.test(text)) {
-          return {
-            codename,
-            status: "unsupported",
-            summary:
-              '/e/OS lists the bootloader as "not lockable" for this device.',
-            sourceUrl,
-            verifiedAt: VERIFIED_AT,
-          } satisfies RelockEntry;
-        }
-        if (/Bootloader lockable/i.test(text)) {
-          return {
-            codename,
-            status: "supported",
-            summary:
-              '/e/OS lists the bootloader as "lockable" for this device.',
-            sourceUrl,
-            verifiedAt: VERIFIED_AT,
-          } satisfies RelockEntry;
-        }
-        return null;
-      } catch (error) {
-        console.error(
-          `Failed to fetch the ${codename} device page: ${
-            error instanceof Error ? error.message : error
-          }`,
-        );
-        return null;
+      const html = await fetchText(sourceUrl);
+      const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+      if (/Bootloader not lockable/i.test(text)) {
+        return {
+          codename,
+          status: "unsupported",
+          summary:
+            '/e/OS lists the bootloader as "not lockable" for this device.',
+          sourceUrl,
+          verifiedAt,
+        } satisfies RelockEntry;
       }
+      if (/Bootloader lockable/i.test(text)) {
+        return {
+          codename,
+          status: "supported",
+          summary: '/e/OS lists the bootloader as "lockable" for this device.',
+          sourceUrl,
+          verifiedAt,
+        } satisfies RelockEntry;
+      }
+      return null;
     });
 
     return JSON.stringify({

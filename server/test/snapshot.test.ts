@@ -49,3 +49,16 @@ test("the Play catalogue is validated by its own parser", () => {
     "parsed to no records",
   );
 });
+
+test("a snapshot missing a complete field is rejected", () => {
+  // `lineageos.json` publishes date and patch for every built record. A build
+  // entry without them is partial data and must not overwrite the snapshot.
+  const partial = JSON.stringify({
+    documents: ["codename: otter\nname: 'SHIFTphone 8.0'\nvendor: SHIFT\n"],
+    builds: [{ codename: "otter" }],
+  });
+  assert.match(
+    snapshotProblem("lineageos.json", partial) ?? "",
+    /^missing (buildDate|securityPatch) on built record\(s\): otter$/,
+  );
+});

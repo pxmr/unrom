@@ -37,18 +37,13 @@ export async function listDevices(): Promise<string | Error> {
     const devices: unknown[] = [];
     for (const file of files.values()) {
       if (!file.download_url) continue;
-      try {
-        const deviceResponse = await fetch(file.download_url);
-        if (!deviceResponse.ok) {
-          console.error(
-            `Failed to fetch device ${file.name}: ${deviceResponse.statusText}`,
-          );
-          continue;
-        }
-        devices.push(await deviceResponse.json());
-      } catch (error) {
-        console.error(`Error parsing device ${file.name}:`, error);
+      const deviceResponse = await fetch(file.download_url);
+      if (!deviceResponse.ok) {
+        throw new Error(
+          `Failed to fetch device ${file.name}: ${deviceResponse.statusText}`,
+        );
       }
+      devices.push(await deviceResponse.json());
     }
 
     return JSON.stringify(devices);

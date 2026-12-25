@@ -25,24 +25,15 @@ export async function listDevices(): Promise<string | Error> {
 
     const builds = await mapLimit(devices, 8, async (file) => {
       if (!file.download_url) return null;
-      try {
-        const build = JSON.parse(await fetchText(file.download_url)) as Record<
-          string,
-          unknown
-        >;
-        return {
-          ...build,
-          codename: file.name.replace(/\.json$/, ""),
-          sourceUrl: file.html_url,
-        };
-      } catch (error) {
-        console.error(
-          `Failed to fetch ${file.name}: ${
-            error instanceof Error ? error.message : error
-          }`,
-        );
-        return null;
-      }
+      const build = JSON.parse(await fetchText(file.download_url)) as Record<
+        string,
+        unknown
+      >;
+      return {
+        ...build,
+        codename: file.name.replace(/\.json$/, ""),
+        sourceUrl: file.html_url,
+      };
     });
 
     return JSON.stringify(builds.filter((build) => build !== null));

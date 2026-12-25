@@ -595,6 +595,19 @@ export function buildDatabase(
     if (list) list.push(entry);
     else healthByRom.set(entry.id, [entry]);
   }
+  // A device-scoped statement is only as fresh as the last successful read of
+  // its source. The normalizer cannot know that alone (iodéOS's table has no
+  // date field), so the build stamps the fetch date from source health.
+  const readDateByRom = new Map<string, string>();
+  for (const [romId, entries] of healthByRom) {
+    const dates = entries
+      .map((entry) => entry.lastSuccessAt)
+      .filter((value): value is string => value !== null)
+      .sort();
+    if (dates.length > 0) {
+      readDateByRom.set(romId, dates.at(-1)!.slice(0, 10));
+    }
+  }
   const edgeMap = new Map<string, Edge>();
   // Edges backed by at least one checkable record: a live citation, a build
   // date, or a relock statement.
@@ -847,7 +860,12 @@ export function buildDatabase(
     // A source that states relock support for the device itself outranks a
     // ROM-wide statement in `data/relock.ts`.
     const relock = record.relock
-      ? { ...record.relock, scope: "device" as const }
+      ? {
+          ...record.relock,
+          verifiedAt:
+            readDateByRom.get(record.romId) ?? record.relock.verifiedAt,
+          scope: "device" as const,
+        }
       : relockFor(record.romId, vendor, resolved);
     const verifiedBoot = verifiedBootFor(record.romId, vendor, resolved);
     const edge = edgeMap.get(key) ?? {
@@ -891,7 +909,8 @@ export function buildDatabase(
       edge.relockStatus = record.relock.status;
       edge.relockSummary = record.relock.summary;
       edge.relockSourceUrl = record.relock.sourceUrl;
-      edge.relockVerifiedAt = record.relock.verifiedAt;
+      edge.relockVerifiedAt =
+        readDateByRom.get(record.romId) ?? record.relock.verifiedAt;
       edge.relockScope = "device";
     }
     // Two rosters for the same ROM (e.g. the markdown list and the site index)

@@ -113,6 +113,48 @@ test("the build timestamp comes from the snapshot", () => {
   }
 });
 
+test("device relock statements are stamped with the source read date", () => {
+  const dir = mkdtempSync(join(tmpdir(), "unrom-test-"));
+  const dbPath = join(dir, "unrom.sqlite");
+
+  try {
+    const record = buildRecord({
+      romId: "test-rom",
+      romName: "Test ROM",
+      codename: "cheetah",
+      brand: "Google",
+      relock: {
+        status: "supported",
+        summary: "lists the bootloader as lockable",
+        sourceUrl: "https://example.test/devices/cheetah",
+        verifiedAt: "2026-11-15",
+      },
+    });
+    buildDatabase(
+      [record],
+      dbPath,
+      [],
+      new Set(),
+      "2026-12-25T18:00:00.000Z",
+      [],
+      [
+        {
+          id: "test-rom",
+          file: "test.json",
+          lastSuccessAt: "2026-12-25T18:23:12.363Z",
+          lastError: null,
+        },
+      ],
+    );
+
+    const api = createApi(dbPath);
+    assert.equal(api.listMappings()[0]?.relock?.verifiedAt, "2026-12-25");
+    api.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("aliases are part of the content hash", () => {
   const dir = mkdtempSync(join(tmpdir(), "unrom-test-"));
 
