@@ -799,6 +799,17 @@ pair stays in mappings and on device pages, but it does not count as current
 support. A row without the note carries no lifecycle claim, and frozen `/e/OS`
 snapshots are not annotated by inference.
 
+Lifecycle coverage (2026-12-25): explicit per-device status fields now supply
+lifecycle statements for AfterlifeOS, AwakenOS, AxionOS, CatalystOS, Clover,
+DroidX-UI, Evolution X, Lunaris AOSP, Project Matrixx, PalladiumOS, Paranoid
+Android, PixelExtended, PixelOS, PixelStar, PixysOS, Project Sakura, Tequila OS,
+The Kraken Project, WitAqua and YAAP AOSP. 715 mappings carry a lifecycle
+statement (510 supported, 205 unsupported), up from 36 `/e/OS`-only unsupported
+entries. Tequila OS's `discontinued: true` entries stay as mappings with an
+unsupported lifecycle rather than being dropped; AxionOS keeps its active-only
+roster. Build flavours, maintainer names and missing fields are not lifecycle
+statements.
+
 These rules are enforced globally by the adapter gate (`isCitation` in
 `server/src/sources/adapter.ts`): a raw reference is kept only when it passes
 the gate _and_ is unique to one device.

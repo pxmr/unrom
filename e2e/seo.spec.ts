@@ -214,7 +214,7 @@ test("section sitemaps list only canonical, indexable pages", async ({
   );
   // Reference-only pairs are reachable but not indexable.
   expect(pairXml).not.toContain(
-    "<loc>https://unrom.com/devices/google/cheetah/axionaosp</loc>",
+    "<loc>https://unrom.com/devices/google/cheetah/havocos</loc>",
   );
 });
 

@@ -79,7 +79,7 @@ test("a project lifecycle statement labels a legacy pairing", async ({
 test("a reference-only pair is noindex and canonical to the device", async ({
   page,
 }) => {
-  await page.goto("/devices/google/cheetah/axionaosp");
+  await page.goto("/devices/google/cheetah/havocos");
 
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",

@@ -3,6 +3,8 @@ import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "pixelos";
 const ROM_NAME = "PixelOS";
+const ROSTER =
+  "https://github.com/PixelOS-AOSP/official_devices/blob/seventeen/API/devices";
 
 interface RawPixelOSDevice {
   codename?: unknown;
@@ -12,6 +14,7 @@ interface RawPixelOSDevice {
   download_link?: unknown;
   last_updated?: unknown;
   version?: unknown;
+  active?: unknown;
 }
 
 const MONTHS: Record<string, string> = {
@@ -67,6 +70,17 @@ export function parsePixelOS(raw: string): NormalizedRomDevice[] {
     if (seen.has(codename)) continue;
     seen.add(codename);
 
+    const lifecycle =
+      typeof device.active === "boolean"
+        ? {
+            status: device.active
+              ? ("supported" as const)
+              : ("unsupported" as const),
+            summary: device.active ? "active" : "inactive",
+            sourceUrl: `${ROSTER}/${encodeURIComponent(codename)}.json`,
+          }
+        : null;
+
     records.push(
       buildRecord({
         romId: ROM_ID,
@@ -81,6 +95,7 @@ export function parsePixelOS(raw: string): NormalizedRomDevice[] {
         androidVersion: hasBuild
           ? androidVersionFromName(device.version)
           : null,
+        lifecycle,
       }),
     );
   }

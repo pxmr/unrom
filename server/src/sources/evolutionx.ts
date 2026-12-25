@@ -32,6 +32,20 @@ export function parseEvolutionX(raw: string): NormalizedRomDevice[] {
       : isCitation(fallback)
         ? fallback
         : null;
+    const sourceUrl = str(entry.sourceUrl);
+    const maintained = entry.currently_maintained;
+    const lifecycle =
+      typeof maintained === "boolean" && sourceUrl
+        ? {
+            status: maintained
+              ? ("supported" as const)
+              : ("unsupported" as const),
+            summary: maintained
+              ? "currently maintained"
+              : "not currently maintained",
+            sourceUrl,
+          }
+        : null;
 
     records.push(
       buildRecord({
@@ -43,6 +57,7 @@ export function parseEvolutionX(raw: string): NormalizedRomDevice[] {
         referenceUrl,
         referenceKind: derived ? "derived" : "observed",
         buildDate: normalizeDate(entry.timestamp),
+        lifecycle,
       }),
     );
   }

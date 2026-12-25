@@ -10,6 +10,20 @@ export interface DeviceEntry {
   group?: string | null;
 }
 
+export interface LifecycleConfig {
+  /** Dotted path to the source's lifecycle/status field. */
+  field: string;
+  /** Map a lowercased field value to a lifecycle statement. */
+  values: Record<
+    string,
+    { status: "supported" | "unsupported"; summary: string }
+  >;
+  /** Static roster/page URL that states the fact. */
+  sourceUrl?: string;
+  /** Dotted path to a per-device source URL, when it varies by entry. */
+  sourceUrlField?: string;
+}
+
 /**
  * Declarative description of a ROM source. Sources whose raw shape does not fit
  * these primitives get a hand-written parser instead (see `pixelos.ts`).
@@ -45,6 +59,8 @@ export interface DeviceSource {
   androidVersion?: string[];
   /** Dotted paths to the source's own official/unofficial statement. */
   buildKind?: string[];
+  /** A per-device lifecycle/maintenance statement from an explicit field. */
+  lifecycle?: LifecycleConfig;
 }
 
 export interface RecordInput {
@@ -277,6 +293,29 @@ export function androidVersionFromName(value: unknown): string | null {
   return ANDROID_VERSION_BY_NAME[key] ?? null;
 }
 
+function lifecycleFor(
+  device: RawDevice,
+  config: LifecycleConfig | undefined,
+): NormalizedRomDevice["lifecycle"] {
+  if (!config) return null;
+  const raw = pluck(device, config.field);
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  const key =
+    typeof value === "string"
+      ? value.trim().toLowerCase()
+      : typeof value === "boolean" || typeof value === "number"
+        ? String(value)
+        : null;
+  if (!key) return null;
+  const mapped = config.values[key];
+  if (!mapped) return null;
+  const sourceUrl =
+    config.sourceUrl ??
+    (config.sourceUrlField ? str(pluck(device, config.sourceUrlField)) : null);
+  if (!sourceUrl) return null;
+  return { status: mapped.status, summary: mapped.summary, sourceUrl };
+}
+
 function pickAndroidVersion(
   device: RawDevice,
   keys: string[] | undefined,
@@ -354,6 +393,7 @@ export function createParser(
       securityPatch: string | null;
       androidVersion: string | null;
       buildKind: "official" | "unofficial" | "unknown";
+      lifecycle: NormalizedRomDevice["lifecycle"];
     }
 
     const drafts: Draft[] = [];
@@ -381,6 +421,7 @@ export function createParser(
       const buildKind = normalizeBuildKind(
         pick(entry.device, source.buildKind),
       );
+      const lifecycle = lifecycleFor(entry.device, source.lifecycle);
 
       for (const codename of parts) {
         const existing = byCodename.get(codename);
@@ -408,6 +449,9 @@ export function createParser(
               existing.buildKind = "unknown";
             }
           }
+          if (!existing.lifecycle && lifecycle) {
+            existing.lifecycle = lifecycle;
+          }
           continue;
         }
 
@@ -433,6 +477,7 @@ export function createParser(
           securityPatch,
           androidVersion,
           buildKind,
+          lifecycle,
         };
         byCodename.set(codename, draft);
         drafts.push(draft);
@@ -474,6 +519,7 @@ export function createParser(
         securityPatch: draft.securityPatch,
         androidVersion: draft.androidVersion,
         buildKind: draft.buildKind,
+        lifecycle: draft.lifecycle,
       });
     });
   };

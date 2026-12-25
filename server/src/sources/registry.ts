@@ -1,6 +1,6 @@
 import type { NormalizedRomDevice } from "../normalized.ts";
 import { createParser, selectors } from "./adapter.ts";
-import type { DeviceSource } from "./adapter.ts";
+import type { DeviceSource, LifecycleConfig } from "./adapter.ts";
 import { parseAICP } from "./aicp.ts";
 import { parseAlphaDroid, parseAlphaDroidJson } from "./alphadroid.ts";
 import { parseBaikalOS } from "./baikalos.ts";
@@ -39,6 +39,28 @@ export interface SourceAdapter {
   parse: (raw: string) => NormalizedRomDevice[];
 }
 
+function activeLifecycle(sourceUrl: string): LifecycleConfig {
+  return {
+    field: "active",
+    sourceUrl,
+    values: {
+      true: { status: "supported", summary: "active" },
+      false: { status: "unsupported", summary: "inactive" },
+    },
+  };
+}
+
+function deprecatedLifecycle(sourceUrl: string): LifecycleConfig {
+  return {
+    field: "deprecated",
+    sourceUrl,
+    values: {
+      true: { status: "unsupported", summary: "deprecated" },
+      false: { status: "supported", summary: "not deprecated" },
+    },
+  };
+}
+
 // Sources that may legitimately parse to zero records (e.g. a paused project).
 // Everything else failing to parse is treated as breakage.
 export const ALLOWED_EMPTY_FILES = new Set<string>([
@@ -74,7 +96,10 @@ export const EXPECTED_FIELDS: Record<
     androidVersion: true,
     buildKind: true,
   },
+  "afterlifeos.json": { lifecycle: true },
   "aospextended.json": { androidVersion: true },
+  "awakenos.json": { lifecycle: true },
+  "axionos.json": { lifecycle: true },
   "baikalos.json": { buildDate: true, buildKind: true },
   "calyxos.html": { buildDate: true },
   "candyroms.json": {
@@ -83,6 +108,8 @@ export const EXPECTED_FIELDS: Record<
     androidVersion: true,
   },
   "carbon.html": { buildDate: true },
+  "catalyst.json": { lifecycle: true },
+  "clover.json": { lifecycle: true },
   "crdroid.json": {
     buildDate: true,
     securityPatch: true,
@@ -93,11 +120,13 @@ export const EXPECTED_FIELDS: Record<
     buildKind: true,
     androidVersion: true,
   },
+  "droidxui.json": { lifecycle: true },
   "eos.json": { lifecycle: true },
-  "evolutionx.json": { buildDate: true },
+  "evolutionx.json": { buildDate: true, lifecycle: true },
   "grapheneos.json": { buildDate: true, securityPatch: true },
   "halogenos.html": { buildDate: true },
   "iode.html": { androidVersion: true },
+  "kraken.json": { lifecycle: true },
   "lineageos.json": {
     buildDate: true,
     securityPatch: true,
@@ -108,15 +137,28 @@ export const EXPECTED_FIELDS: Record<
     securityPatch: true,
     androidVersion: true,
     buildKind: true,
+    lifecycle: true,
   },
+  "matrixx.json": { lifecycle: true },
+  "palladium.json": { lifecycle: true },
+  "paranoidandroid.json": { lifecycle: true },
   "pixelexperience.json": { androidVersion: true },
-  "pixelextended.json": { buildDate: true, androidVersion: true },
-  "pixelos.json": { buildDate: true, androidVersion: true },
+  "pixelextended.json": {
+    buildDate: true,
+    androidVersion: true,
+    lifecycle: true,
+  },
+  "pixelos.json": { buildDate: true, androidVersion: true, lifecycle: true },
+  "pixelstar.json": { lifecycle: true },
+  "pixysos.json": { lifecycle: true },
+  "sakura.json": { lifecycle: true },
   "projectpixelage.json": { buildDate: true, buildKind: true },
   "superioros.json": { buildDate: true, androidVersion: true },
+  "tequila.json": { lifecycle: true },
   "voltageos.json": { buildDate: true },
   "waveos.json": { androidVersion: true },
-  "witaqua.json": { buildDate: true, androidVersion: true },
+  "witaqua.json": { buildDate: true, androidVersion: true, lifecycle: true },
+  "yaap.json": { lifecycle: true },
 };
 
 // Facts each snapshot publishes for every record that has a build. Requiring
@@ -186,6 +228,15 @@ const configs: DeviceSource[] = [
     brand: ["brand"],
     referencePage:
       "https://github.com/AfterlifeOS/device_afterlife_ota/blob/16.2/devices.json",
+    lifecycle: {
+      field: "status",
+      sourceUrl:
+        "https://github.com/AfterlifeOS/device_afterlife_ota/blob/16.2/devices.json",
+      values: {
+        active: { status: "supported", summary: "Active" },
+        inactive: { status: "unsupported", summary: "Inactive" },
+      },
+    },
   },
   {
     id: "aospextended",
@@ -209,6 +260,9 @@ const configs: DeviceSource[] = [
     name: ["model"],
     brand: ["vendor"],
     referencePage: "https://awakenos.vercel.app/downloads/{codename}",
+    lifecycle: activeLifecycle(
+      "https://github.com/Project-Awaken/official_devices/blob/ursa/devices.json",
+    ),
   },
   {
     id: "blissroms",
@@ -238,6 +292,15 @@ const configs: DeviceSource[] = [
     name: ["name"],
     brand: ["brand"],
     referencePage: "https://thecloverproject.com/download/{codename}",
+    lifecycle: {
+      field: "status",
+      sourceUrl:
+        "https://github.com/The-Clover-Project/TheCloverProject.com/blob/main/data/devices.json",
+      values: {
+        stable: { status: "supported", summary: "Stable" },
+        discontinued: { status: "unsupported", summary: "Discontinued" },
+      },
+    },
     // The roster spells this device `Asteroids`, but the site's route is
     // lowercase: the capitalized URL 404s and the reference check dropped it.
     codenameCorrections: { Asteroids: "asteroids" },
@@ -303,6 +366,9 @@ const configs: DeviceSource[] = [
     brand: ["vendor"],
     referencePage:
       "https://github.com/DroidX-UI-Devices/vendor_droidxOTA/blob/15/devices.json",
+    lifecycle: activeLifecycle(
+      "https://github.com/DroidX-UI-Devices/vendor_droidxOTA/blob/15/devices.json",
+    ),
   },
   {
     id: "lunaris",
@@ -315,6 +381,17 @@ const configs: DeviceSource[] = [
     securityPatch: ["os_patch_level"],
     androidSdkLevel: ["os_sdk_level"],
     buildKind: ["buildtype"],
+    lifecycle: {
+      field: "currently_maintained",
+      sourceUrlField: "sourceUrl",
+      values: {
+        true: { status: "supported", summary: "currently maintained" },
+        false: {
+          status: "unsupported",
+          summary: "not currently maintained",
+        },
+      },
+    },
   },
   {
     id: "matrixx",
@@ -325,6 +402,9 @@ const configs: DeviceSource[] = [
     brand: ["vendor"],
     referencePage:
       "https://github.com/Matrixx-Devices/official_devices/blob/16.0/devices.json",
+    lifecycle: activeLifecycle(
+      "https://github.com/Matrixx-Devices/official_devices/blob/16.0/devices.json",
+    ),
   },
   {
     id: "mistos",
@@ -346,6 +426,9 @@ const configs: DeviceSource[] = [
     codenameCorrections: { davinci: "AI2202_QLC" },
     referenceUrl: ["xda_thread"],
     referencePage: "https://github.com/AOSPA/ota/blob/master/devices",
+    lifecycle: activeLifecycle(
+      "https://github.com/AOSPA/ota/blob/master/devices",
+    ),
   },
   {
     id: "pixelextended",
@@ -356,6 +439,17 @@ const configs: DeviceSource[] = [
     referenceUrl: ["forum_url", "xda_thread", "sourceUrl"],
     buildDate: ["datetime"],
     androidVersion: ["version"],
+    lifecycle: {
+      field: "status",
+      sourceUrlField: "sourceUrl",
+      values: {
+        active: { status: "supported", summary: "Active" },
+        "not-maintained": {
+          status: "unsupported",
+          summary: "Not-Maintained",
+        },
+      },
+    },
   },
   {
     id: "pixysos",
@@ -366,6 +460,14 @@ const configs: DeviceSource[] = [
     brand: ["brand"],
     referenceUrl: ["supported_bases[].xda_thread"],
     referencePage: "https://pixysos.com/{codename}",
+    lifecycle: {
+      field: "supported_bases[].status",
+      sourceUrl:
+        "https://github.com/PixysOS/official_devices/blob/master/devices.json",
+      values: {
+        deprecated: { status: "unsupported", summary: "deprecated" },
+      },
+    },
   },
   {
     id: "projectinfinityx",
@@ -414,6 +516,9 @@ const configs: DeviceSource[] = [
     name: ["name"],
     brand: ["brand"],
     referencePage: "https://github.com/ProjectSakura/OTA/blob/16/devices.json",
+    lifecycle: activeLifecycle(
+      "https://github.com/ProjectSakura/OTA/blob/16/devices.json",
+    ),
   },
   {
     id: "witaqua",
@@ -426,6 +531,9 @@ const configs: DeviceSource[] = [
       "https://github.com/WitAqua/WitAquaOTA/blob/main/data/devices.json",
     buildDate: ["datetime"],
     androidVersion: ["latestAndroidVersion"],
+    lifecycle: deprecatedLifecycle(
+      "https://github.com/WitAqua/WitAquaOTA/blob/main/data/devices.json",
+    ),
   },
   {
     id: "genesisos",
@@ -455,6 +563,9 @@ const configs: DeviceSource[] = [
     brand: ["vendor"],
     referencePage:
       "https://github.com/Project-PixelStar/official_devices/blob/15/devices.json",
+    lifecycle: activeLifecycle(
+      "https://github.com/Project-PixelStar/official_devices/blob/15/devices.json",
+    ),
   },
   {
     id: "somethingos",
@@ -475,6 +586,9 @@ const configs: DeviceSource[] = [
     brand: ["brand"],
     referencePage:
       "https://github.com/AOSPK/official_devices/blob/master/devices.json",
+    lifecycle: deprecatedLifecycle(
+      "https://github.com/AOSPK/official_devices/blob/master/devices.json",
+    ),
   },
   {
     id: "project-lighthouse",
@@ -495,6 +609,9 @@ const configs: DeviceSource[] = [
     brand: ["brand"],
     referencePage:
       "https://github.com/Palladium-OS/official_devices/blob/12.1/devices/official_devices.json",
+    lifecycle: activeLifecycle(
+      "https://github.com/Palladium-OS/official_devices/blob/12.1/devices/official_devices.json",
+    ),
   },
   {
     id: "catalystos",
@@ -505,6 +622,9 @@ const configs: DeviceSource[] = [
     brand: ["brand"],
     referencePage:
       "https://github.com/catalyst-android/OTA/blob/13/devices.json",
+    lifecycle: activeLifecycle(
+      "https://github.com/catalyst-android/OTA/blob/13/devices.json",
+    ),
   },
   // 2021-and-older rosters, kept as last-known support for discontinued
   // projects. The file dates are recorded in DATASET.md.

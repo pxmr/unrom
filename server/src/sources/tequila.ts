@@ -27,9 +27,24 @@ export function parseTequilaOS(raw: string): NormalizedRomDevice[] {
     if (!isObject(group)) continue;
 
     for (const [codename, info] of Object.entries(group)) {
-      if (!isObject(info) || info.discontinued === true) continue;
+      if (!isObject(info)) continue;
       if (seen.has(codename)) continue;
       seen.add(codename);
+
+      const lifecycle =
+        info.discontinued === true
+          ? {
+              status: "unsupported" as const,
+              summary: "discontinued",
+              sourceUrl: REFERENCE,
+            }
+          : info.discontinued === false
+            ? {
+                status: "supported" as const,
+                summary: "not discontinued",
+                sourceUrl: REFERENCE,
+              }
+            : null;
 
       records.push(
         buildRecord({
@@ -39,6 +54,7 @@ export function parseTequilaOS(raw: string): NormalizedRomDevice[] {
           name: str(info.name),
           brand,
           referenceUrl: REFERENCE,
+          lifecycle,
         }),
       );
     }

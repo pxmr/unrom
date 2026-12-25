@@ -40,6 +40,12 @@ test("PixelOS records a device once it has a build", () => {
   // The dated filename is the build date.
   assert.equal(peridot.buildDate, "2026-11-15");
   assert.equal(peridot.androidVersion, "17");
+  assert.deepEqual(peridot.lifecycle, {
+    status: "supported",
+    summary: "active",
+    sourceUrl:
+      "https://github.com/PixelOS-AOSP/official_devices/blob/seventeen/API/devices/peridot.json",
+  });
 });
 
 test("PixelOS keeps a roster entry with no build as name evidence only", () => {

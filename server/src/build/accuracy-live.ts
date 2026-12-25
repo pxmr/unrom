@@ -477,6 +477,101 @@ async function livePixelAge(codename: string): Promise<LiveFacts> {
   };
 }
 
+const LIFECYCLE_CHECKS: Record<
+  string,
+  {
+    field: string;
+    kind:
+      "active" | "deprecated" | "discontinued" | "status" | "status-in-list";
+  }
+> = {
+  afterlifeos: { field: "status", kind: "status" },
+  awakenos: { field: "active", kind: "active" },
+  axionaosp: { field: "status", kind: "status" },
+  catalystos: { field: "active", kind: "active" },
+  clover: { field: "status", kind: "status" },
+  droidxui: { field: "active", kind: "active" },
+  evolutionx: { field: "currently_maintained", kind: "active" },
+  lunaris: { field: "currently_maintained", kind: "active" },
+  matrixx: { field: "active", kind: "active" },
+  paranoidandroid: { field: "active", kind: "active" },
+  pixelextended: { field: "status", kind: "status" },
+  pixelos: { field: "active", kind: "active" },
+  pixelstar: { field: "active", kind: "active" },
+  pixysos: { field: "supported_bases", kind: "status-in-list" },
+  "project-sakura": { field: "active", kind: "active" },
+  "tequila-os": { field: "discontinued", kind: "discontinued" },
+  "the-kraken-project": { field: "deprecated", kind: "deprecated" },
+  witaqua: { field: "deprecated", kind: "deprecated" },
+  "yaap-aosp": { field: "status", kind: "status" },
+};
+
+const LIFECYCLE_STATUS_VALUES: Record<string, "supported" | "unsupported"> = {
+  active: "supported",
+  inactive: "unsupported",
+  stable: "supported",
+  discontinued: "unsupported",
+  "not-maintained": "unsupported",
+  deprecated: "unsupported",
+};
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function findLifecycleEntry(
+  data: unknown,
+  codename: string,
+  field: string,
+): Record<string, unknown> | null {
+  const wanted = codename.toLowerCase();
+  const search = (node: unknown): Record<string, unknown> | null => {
+    if (Array.isArray(node)) {
+      for (const item of node) {
+        const found = search(item);
+        if (found) return found;
+      }
+      return null;
+    }
+    if (!isObject(node)) return null;
+    if (
+      typeof node.codename === "string" &&
+      node.codename.toLowerCase() === wanted
+    ) {
+      return node;
+    }
+    if (
+      typeof node.device === "string" &&
+      node.device.toLowerCase() === wanted &&
+      field in node
+    ) {
+      return node;
+    }
+    for (const [key, value] of Object.entries(node)) {
+      if (key.toLowerCase() === wanted && isObject(value)) return value;
+    }
+    for (const value of Object.values(node)) {
+      const found = search(value);
+      if (found) return found;
+    }
+    return null;
+  };
+
+  const found = search(data);
+  if (found) return found;
+  if (isObject(data)) {
+    if (
+      Array.isArray(data.response) &&
+      data.response.length > 0 &&
+      isObject(data.response[0])
+    ) {
+      return data.response[0];
+    }
+    if (field in data) return data;
+  }
+  return null;
+}
+
 function hashKey(value: string): string {
   let hash = 0x811c9dc5;
   for (let i = 0; i < value.length; i++) {
@@ -814,6 +909,68 @@ export async function verifyLiveSamples(
         | null
         | undefined;
       if (!statement?.sourceUrl || !statement.summary) return null;
+      const spec = LIFECYCLE_CHECKS[romId];
+      if (spec) {
+        const rawUrl =
+          githubBlobToRaw(statement.sourceUrl) ?? statement.sourceUrl;
+        const raw = await page(rawUrl);
+        let data: unknown = null;
+        try {
+          data = JSON.parse(raw);
+        } catch {
+          // Fall back to the page text check below.
+        }
+        if (data !== null) {
+          const entry = findLifecycleEntry(data, codename, spec.field);
+          if (!entry) {
+            return {
+              ...base,
+              status: "mismatch",
+              detail: `live source has no ${codename} entry`,
+            };
+          }
+          const value = entry[spec.field];
+          let actual: "supported" | "unsupported" | null = null;
+          if (spec.kind === "active" && typeof value === "boolean") {
+            actual = value ? "supported" : "unsupported";
+          } else if (
+            (spec.kind === "deprecated" || spec.kind === "discontinued") &&
+            typeof value === "boolean"
+          ) {
+            actual = value ? "unsupported" : "supported";
+          } else if (spec.kind === "status" && typeof value === "string") {
+            actual =
+              LIFECYCLE_STATUS_VALUES[value.trim().toLowerCase()] ?? null;
+          } else if (spec.kind === "status-in-list" && Array.isArray(value)) {
+            actual =
+              value
+                .flatMap((item) =>
+                  isObject(item) && typeof item.status === "string"
+                    ? [
+                        LIFECYCLE_STATUS_VALUES[
+                          item.status.trim().toLowerCase()
+                        ],
+                      ]
+                    : [],
+                )
+                .find((status): status is "supported" | "unsupported" =>
+                  Boolean(status),
+                ) ?? null;
+          }
+          if (actual === statement.status) {
+            return {
+              ...base,
+              status: "match",
+              detail: "live source agrees on lifecycle",
+            };
+          }
+          return {
+            ...base,
+            status: "mismatch",
+            detail: `live source: claimed ${JSON.stringify(statement.status)}, ${spec.field} ${JSON.stringify(value)}`,
+          };
+        }
+      }
       const text = stripHtml(await page(statement.sourceUrl));
       if (text.toLowerCase().includes(statement.summary.toLowerCase())) {
         return {

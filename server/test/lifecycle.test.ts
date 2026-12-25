@@ -6,7 +6,14 @@ import { test } from "node:test";
 
 import { buildDatabase } from "../src/build/database.ts";
 import { createApi } from "../src/data/queries.ts";
-import { buildRecord } from "../src/sources/adapter.ts";
+import {
+  buildRecord,
+  createParser,
+  selectors,
+} from "../src/sources/adapter.ts";
+import { parseEvolutionX } from "../src/sources/evolutionx.ts";
+import { parseTequilaOS } from "../src/sources/tequila.ts";
+import { parseYaap } from "../src/sources/yaap.ts";
 
 test("a lifecycle statement labels one pair without removing it", () => {
   const dir = mkdtempSync(join(tmpdir(), "unrom-test-"));
@@ -77,4 +84,78 @@ test("a lifecycle statement labels one pair without removing it", () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("a mapped source status field becomes a per-device lifecycle statement", () => {
+  const parse = createParser({
+    id: "example",
+    romName: "Example",
+    file: "example.json",
+    select: selectors.array,
+    lifecycle: {
+      field: "status",
+      sourceUrl: "https://example.com/devices.json",
+      values: {
+        active: { status: "supported", summary: "Active" },
+        inactive: { status: "unsupported", summary: "Inactive" },
+      },
+    },
+  });
+  const records = parse(
+    JSON.stringify([
+      { codename: "one", status: "Active" },
+      { codename: "two", status: "Inactive" },
+      { codename: "three", status: "Unknown" },
+    ]),
+  );
+
+  assert.equal(records[0]?.lifecycle?.status, "supported");
+  assert.equal(records[0]?.lifecycle?.summary, "Active");
+  assert.equal(
+    records[0]?.lifecycle?.sourceUrl,
+    "https://example.com/devices.json",
+  );
+  assert.equal(records[1]?.lifecycle?.status, "unsupported");
+  assert.equal(records[2]?.lifecycle, null);
+});
+
+test("custom parsers record explicit lifecycle fields", () => {
+  const evolution = parseEvolutionX(
+    JSON.stringify([
+      {
+        codename: "Asteroids",
+        currently_maintained: false,
+        sourceUrl:
+          "https://github.com/Evolution-X/OTA/blob/cnb/builds/Asteroids.json",
+      },
+    ]),
+  );
+  assert.equal(evolution[0]?.lifecycle?.status, "unsupported");
+  assert.equal(evolution[0]?.lifecycle?.summary, "not currently maintained");
+
+  const tequila = parseTequilaOS(
+    JSON.stringify({
+      Xiaomi: {
+        vayu: { name: "POCO X3 Pro", discontinued: true },
+        sweet: { name: "Redmi Note 10 Pro", discontinued: false },
+      },
+    }),
+  );
+  assert.deepEqual(
+    tequila.map((record) => record.lifecycle?.status),
+    ["unsupported", "supported"],
+  );
+
+  const yaap = parseYaap(
+    JSON.stringify({
+      files: [
+        {
+          path: "oriole/oriole.json",
+          device: { status: "Active", name: "Pixel 6" },
+        },
+      ],
+    }),
+  );
+  assert.equal(yaap[0]?.lifecycle?.status, "supported");
+  assert.equal(yaap[0]?.lifecycle?.summary, "Active");
 });

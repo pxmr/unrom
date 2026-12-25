@@ -34,7 +34,7 @@ test("Project Blaze flattens brand groups and splits combined codenames", () => 
   assert.equal(records[4]?.reportedCodename, "raven");
 });
 
-test("Tequila OS keeps only devices not marked discontinued", () => {
+test("Tequila OS keeps discontinued devices with an unsupported lifecycle", () => {
   const records = parseTequilaOS(
     JSON.stringify({
       Google: {
@@ -49,8 +49,13 @@ test("Tequila OS keeps only devices not marked discontinued", () => {
 
   assert.deepEqual(
     records.map((record) => record.codename),
-    ["bluejay", "miatoll"],
+    ["barbet", "bluejay", "miatoll"],
+  );
+  assert.deepEqual(
+    records.map((record) => record.lifecycle?.status ?? null),
+    ["unsupported", null, "supported"],
   );
   assert.equal(records[0]?.brand, "Google");
-  assert.equal(records[1]?.name, "Redmi Note 9S");
+  assert.equal(records[1]?.name, "Pixel 6a");
+  assert.equal(records[2]?.name, "Redmi Note 9S");
 });

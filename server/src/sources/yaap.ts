@@ -36,6 +36,7 @@ export function parseYaap(raw: string): NormalizedRomDevice[] {
     const status = str(file.device.status);
     if (status && status.toLowerCase() !== "active") continue;
     seen.add(codename);
+    const referenceUrl = `https://github.com/yaap/device-info/blob/master/${path}`;
 
     records.push(
       buildRecord({
@@ -43,7 +44,15 @@ export function parseYaap(raw: string): NormalizedRomDevice[] {
         romName: ROM_NAME,
         codename,
         name: str(file.device.name),
-        referenceUrl: `https://github.com/yaap/device-info/blob/master/${path}`,
+        referenceUrl,
+        lifecycle:
+          status && status.toLowerCase() === "active"
+            ? {
+                status: "supported",
+                summary: status,
+                sourceUrl: referenceUrl,
+              }
+            : null,
       }),
     );
   }
