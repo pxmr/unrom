@@ -82,3 +82,25 @@ test("AXP.OS reads per-device relock fields from the markdown snapshot", () => {
     'AXP.OS device page lists relockable as "no".',
   );
 });
+
+test("AXP.OS reads the Android version from the device frontmatter", () => {
+  const records = parseAxpOs(
+    JSON.stringify({
+      files: [
+        {
+          path: "content/devices/Google/bluejay.md",
+          text: "---\ncodename: bluejay\nandroid_pro: 13\nandroid_slim:\n---\n",
+        },
+        {
+          path: "content/devices/Fairphone/FP3.md",
+          text: "---\ncodename: FP3\nandroid_pro:\nandroid_slim: 15\n---\n",
+        },
+      ],
+    }),
+  );
+
+  assert.deepEqual(
+    records.map((record) => record.androidVersion),
+    ["13", "15"],
+  );
+});

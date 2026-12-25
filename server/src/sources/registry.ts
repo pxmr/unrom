@@ -23,6 +23,7 @@ import { parseKenvyra } from "./kenvyra.ts";
 import { parseLineageOS } from "./lineageos.ts";
 import { parseLineageOSMicroG } from "./lineageos-microg.ts";
 import { parseNamelessAosp } from "./nameless-aosp.ts";
+import { parsePixelExperience } from "./pixelexperience.ts";
 import { parsePixelOS } from "./pixelos.ts";
 import { parseProjectBlaze } from "./project-blaze.ts";
 import { parseRisingOS } from "./risingos.ts";
@@ -39,9 +40,9 @@ export interface SourceAdapter {
   parse: (raw: string) => NormalizedRomDevice[];
 }
 
-function activeLifecycle(sourceUrl: string): LifecycleConfig {
+function activeLifecycle(sourceUrl: string, field = "active"): LifecycleConfig {
   return {
-    field: "active",
+    field,
     sourceUrl,
     values: {
       true: { status: "supported", summary: "active" },
@@ -100,6 +101,7 @@ export const EXPECTED_FIELDS: Record<
   "aospextended.json": { androidVersion: true },
   "awakenos.json": { lifecycle: true },
   "axionos.json": { lifecycle: true },
+  "axp-os.json": { androidVersion: true, relock: true },
   "baikalos.json": { buildDate: true, buildKind: true },
   "calyxos.html": { buildDate: true },
   "candyroms.json": {
@@ -123,6 +125,7 @@ export const EXPECTED_FIELDS: Record<
   "droidxui.json": { lifecycle: true },
   "eos.json": { lifecycle: true },
   "evolutionx.json": { buildDate: true, lifecycle: true },
+  "genesisos.json": { lifecycle: true },
   "grapheneos.json": { buildDate: true, securityPatch: true },
   "halogenos.html": { buildDate: true },
   "iode.html": { androidVersion: true },
@@ -140,9 +143,10 @@ export const EXPECTED_FIELDS: Record<
     lifecycle: true,
   },
   "matrixx.json": { lifecycle: true },
+  "mistos.json": { lifecycle: true },
   "palladium.json": { lifecycle: true },
   "paranoidandroid.json": { lifecycle: true },
-  "pixelexperience.json": { androidVersion: true },
+  "pixelexperience.json": { androidVersion: true, lifecycle: true },
   "pixelextended.json": {
     buildDate: true,
     androidVersion: true,
@@ -168,6 +172,7 @@ export const EXPECTED_FIELDS: Record<
 export const COMPLETE_FIELDS: Record<string, readonly PublishedFact[]> = {
   "2by2.json": ["androidVersion"],
   "alphadroid.json": ["buildDate"],
+  "axp-os.json": ["androidVersion"],
   "baikalos.json": ["buildDate", "buildKind"],
   "calyxos.html": ["buildDate"],
   "candyroms.json": ["buildDate", "buildKind", "androidVersion"],
@@ -182,7 +187,8 @@ export const COMPLETE_FIELDS: Record<string, readonly PublishedFact[]> = {
   "lineageos.json": ["buildDate", "securityPatch", "androidVersion"],
   "lineageos-microg.html": ["buildDate"],
   "lunaris.json": ["buildDate"],
-  "pixelexperience.json": ["androidVersion"],
+  "mistos.json": ["lifecycle"],
+  "pixelexperience.json": ["androidVersion", "lifecycle"],
   "pixelextended.json": ["buildDate", "androidVersion"],
   "pixelos.json": ["buildDate", "androidVersion"],
   "projectpixelage.json": ["buildDate", "buildKind"],
@@ -211,14 +217,6 @@ export function hasPublishedFact(
 }
 
 const configs: DeviceSource[] = [
-  {
-    id: "pixelexperience",
-    romName: "PixelExperience",
-    file: "pixelexperience.json",
-    select: selectors.array,
-    androidVersion: ["supported_versions[].version_code"],
-    referencePage: "https://download.pixelexperience.org/{codename}",
-  },
   {
     id: "afterlifeos",
     romName: "AfterlifeOS",
@@ -410,11 +408,15 @@ const configs: DeviceSource[] = [
     id: "mistos",
     romName: "MistOS",
     file: "mistos.json",
-    select: selectors.devices("devices", { enabledKey: "enabled" }),
+    select: selectors.devices("devices"),
     name: ["deviceName"],
     brand: ["OEM"],
     referencePage:
       "https://github.com/MistOS-Devices/official_devices/blob/16.2/buildDevices.json",
+    lifecycle: activeLifecycle(
+      "https://github.com/MistOS-Devices/official_devices/blob/16.2/buildDevices.json",
+      "enabled",
+    ),
   },
   {
     id: "paranoidandroid",
@@ -539,10 +541,19 @@ const configs: DeviceSource[] = [
     id: "genesisos",
     romName: "GenesisOS",
     file: "genesisos.json",
-    select: selectors.devices("devices", { enabledKey: "isMaintained" }),
+    select: selectors.devices("devices"),
     name: ["name"],
     referencePage:
       "https://github.com/GenesisOS/Website-Data/blob/v2/devices/DeviceList.json",
+    lifecycle: {
+      field: "isMaintained",
+      sourceUrl:
+        "https://github.com/GenesisOS/Website-Data/blob/v2/devices/DeviceList.json",
+      values: {
+        true: { status: "supported", summary: "maintained" },
+        false: { status: "unsupported", summary: "not maintained" },
+      },
+    },
   },
   {
     id: "etherealos",
@@ -708,6 +719,12 @@ const configs: DeviceSource[] = [
 
 // Sources whose raw shape does not fit the config adapter.
 const specialSources: SourceAdapter[] = [
+  {
+    id: "pixelexperience",
+    romName: "PixelExperience",
+    file: "pixelexperience.json",
+    parse: parsePixelExperience,
+  },
   {
     id: "pixelos",
     romName: "PixelOS",

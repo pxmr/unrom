@@ -36,7 +36,7 @@ test("Project Sakura drops retired entries", () => {
   );
 });
 
-test("GenesisOS skips devices marked unmaintained", () => {
+test("GenesisOS keeps unmaintained devices with an unsupported lifecycle", () => {
   const records = parseSource("genesisos.json", {
     devices: [
       { name: "Poco F5", codename: "marble" },
@@ -46,9 +46,12 @@ test("GenesisOS skips devices marked unmaintained", () => {
 
   assert.deepEqual(
     records.map((record) => record.codename),
-    ["marble"],
+    ["marble", "munch"],
   );
   assert.equal(records[0]?.name, "Poco F5");
+  assert.equal(records[0]?.lifecycle, null);
+  assert.equal(records[1]?.lifecycle?.status, "unsupported");
+  assert.equal(records[1]?.lifecycle?.summary, "not maintained");
 });
 
 test("WitAqua reads the devices wrapper and brand", () => {

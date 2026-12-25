@@ -482,7 +482,12 @@ const LIFECYCLE_CHECKS: Record<
   {
     field: string;
     kind:
-      "active" | "deprecated" | "discontinued" | "status" | "status-in-list";
+      | "active"
+      | "all-deprecated"
+      | "deprecated"
+      | "discontinued"
+      | "status"
+      | "status-in-list";
   }
 > = {
   afterlifeos: { field: "status", kind: "status" },
@@ -492,9 +497,12 @@ const LIFECYCLE_CHECKS: Record<
   clover: { field: "status", kind: "status" },
   droidxui: { field: "active", kind: "active" },
   evolutionx: { field: "currently_maintained", kind: "active" },
+  genesisos: { field: "isMaintained", kind: "active" },
   lunaris: { field: "currently_maintained", kind: "active" },
   matrixx: { field: "active", kind: "active" },
+  mistos: { field: "enabled", kind: "active" },
   paranoidandroid: { field: "active", kind: "active" },
+  pixelexperience: { field: "supported_versions", kind: "all-deprecated" },
   pixelextended: { field: "status", kind: "status" },
   pixelos: { field: "active", kind: "active" },
   pixelstar: { field: "active", kind: "active" },
@@ -933,6 +941,17 @@ export async function verifyLiveSamples(
           let actual: "supported" | "unsupported" | null = null;
           if (spec.kind === "active" && typeof value === "boolean") {
             actual = value ? "supported" : "unsupported";
+          } else if (spec.kind === "all-deprecated" && Array.isArray(value)) {
+            const flags = value.flatMap((item) =>
+              isObject(item) && typeof item.deprecated === "boolean"
+                ? [item.deprecated]
+                : [],
+            );
+            if (flags.length > 0) {
+              actual = flags.every((flag) => flag)
+                ? "unsupported"
+                : "supported";
+            }
           } else if (
             (spec.kind === "deprecated" || spec.kind === "discontinued") &&
             typeof value === "boolean"

@@ -1,6 +1,6 @@
 import { parse as parseYaml } from "yaml";
 
-import { buildRecord } from "./adapter.ts";
+import { androidVersionFromName, buildRecord } from "./adapter.ts";
 import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "axp-os";
@@ -118,6 +118,7 @@ export function parseAxpOs(raw: string): NormalizedRomDevice[] {
     seen.add(codename);
 
     const sourceUrl = `${SITE}/${entry.path}`;
+    const meta = frontmatter(entry.text);
     records.push(
       buildRecord({
         romId: ROM_ID,
@@ -126,7 +127,10 @@ export function parseAxpOs(raw: string): NormalizedRomDevice[] {
         brand: brand.toLowerCase(),
         referenceUrl: sourceUrl,
         referenceKind: "derived",
-        relock: relockStatement(frontmatter(entry.text), sourceUrl),
+        androidVersion: androidVersionFromName(
+          meta.android_pro ?? meta.android_slim,
+        ),
+        relock: relockStatement(meta, sourceUrl),
       }),
     );
   }

@@ -344,15 +344,17 @@ test("cross-vendor collisions resolve to distinct devices", async () => {
       undefined,
       "generic vendor namespace leaked into devices",
     );
-    // Entries retired upstream (`enabled: false`) are not supported devices.
+    // Entries retired upstream (`enabled: false`) remain visible only as
+    // unsupported lifecycle statements, not as current support.
+    const pong = db
+      .prepare(
+        "select lifecycle_status from rom_devices where rom_id = 'mistos' and codename = 'Pong'",
+      )
+      .get() as { lifecycle_status: string | null } | undefined;
     assert.equal(
-      db
-        .prepare(
-          "select 1 from rom_devices where rom_id = 'mistos' and codename = 'Pong'",
-        )
-        .get(),
-      undefined,
-      "a disabled roster entry became a supported device",
+      pong?.lifecycle_status,
+      "unsupported",
+      "a disabled roster entry lost its unsupported lifecycle",
     );
     db.close();
   } finally {

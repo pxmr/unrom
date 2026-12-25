@@ -12,6 +12,7 @@ import {
   selectors,
 } from "../src/sources/adapter.ts";
 import { parseEvolutionX } from "../src/sources/evolutionx.ts";
+import { parsePixelExperience } from "../src/sources/pixelexperience.ts";
 import { parseTequilaOS } from "../src/sources/tequila.ts";
 import { parseYaap } from "../src/sources/yaap.ts";
 
@@ -158,4 +159,46 @@ test("custom parsers record explicit lifecycle fields", () => {
   );
   assert.equal(yaap[0]?.lifecycle?.status, "supported");
   assert.equal(yaap[0]?.lifecycle?.summary, "Active");
+});
+
+test("PixelExperience derives lifecycle from per-version deprecated flags", () => {
+  const records = parsePixelExperience(
+    JSON.stringify([
+      {
+        codename: "DRG",
+        name: "6.1 Plus",
+        brand: "Nokia",
+        supported_versions: [
+          { version_code: "thirteen", deprecated: true },
+          { version_code: "fourteen", deprecated: false },
+        ],
+      },
+      {
+        codename: "NB1",
+        name: "8",
+        brand: "Nokia",
+        supported_versions: [
+          { version_code: "twelve", deprecated: true },
+          { version_code: "thirteen", deprecated: true },
+        ],
+      },
+    ]),
+  );
+
+  assert.equal(records[0]?.androidVersion, "14");
+  assert.equal(records[0]?.lifecycle?.status, "supported");
+  assert.equal(
+    records[0]?.lifecycle?.summary,
+    "at least one listed version is not deprecated",
+  );
+  assert.equal(records[1]?.androidVersion, "13");
+  assert.equal(records[1]?.lifecycle?.status, "unsupported");
+  assert.equal(
+    records[1]?.lifecycle?.summary,
+    "all listed versions are deprecated",
+  );
+  assert.equal(
+    records[0]?.lifecycle?.sourceUrl,
+    "https://github.com/PixelExperience/official_devices/blob/master/devices.json",
+  );
 });
