@@ -15,13 +15,13 @@ the property is absent: see the neutrality rule in
 | -------------------------------------------------------- | ------ |
 | Devices                                                  | 25,009 |
 | ROM projects                                             | 274    |
-| Device–ROM mappings                                      | 3,726  |
-| Mappings with a build date                               | 2,095  |
+| Device–ROM mappings                                      | 3,727  |
+| Mappings with a build date                               | 2,096  |
 | Mappings with an Android version                         | 1,447  |
 | Mappings documenting relock supported                    | 104    |
 | Mappings documenting relock unsupported                  | 317    |
 | Mappings with a verified-boot statement                  | 43     |
-| Mappings with evidence (a date, relock or verified boot) | 2,382  |
+| Mappings with evidence (a date, relock or verified boot) | 2,383  |
 | Mappings whose source states official or unofficial      | 182    |
 | Mappings the source marks legacy/unsupported             | 311    |
 
@@ -37,7 +37,7 @@ build shipped.
 
 | ROM                         | Status       | Devices | Legacy | With a build | Newest build | Roster updated | Last fetch |
 | --------------------------- | ------------ | ------- | ------ | ------------ | ------------ | -------------- | ---------- |
-| LineageOS for microG        | active       | 484     | 0      | 484          | 2026-12-25   | unknown        | 2026-12-25 |
+| LineageOS for microG        | active       | 485     | 0      | 485          | 2026-12-25   | unknown        | 2026-12-25 |
 | LineageOS                   | active       | 393     | 0      | 393          | 2026-12-25   | 2026-12-22     | 2026-12-25 |
 | crDroid                     | active       | 337     | 0      | 337          | 2026-12-25   | 2026-12-25     | 2026-12-25 |
 | /e/OS                       | active       | 264     | 36     | 0            | none         | unknown        | 2026-12-25 |

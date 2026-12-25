@@ -37,8 +37,9 @@ export async function listDevices(): Promise<string | Error> {
 
   const devices: Device[] = [];
 
-  // Step 2: Fetch each device JSON file. Any failure fails the whole source so
-  // a partial snapshot never replaces the last complete one.
+  // Step 2: Fetch each device JSON file. A fetch failure or malformed JSON
+  // fails the whole source so a partial snapshot never replaces the last
+  // complete one. An empty device file carries no build entry and is skipped.
   for (const file of jsonFiles) {
     const deviceResponse = await fetch(file.download_url);
     if (!deviceResponse.ok) {
@@ -48,9 +49,7 @@ export async function listDevices(): Promise<string | Error> {
     }
 
     const text = await deviceResponse.text();
-    if (!text || text.trim() === "") {
-      throw new Error(`empty device file: ${file.name}`);
-    }
+    if (!text || text.trim() === "") continue;
 
     const data = JSON.parse(text);
     if (data.response && data.response.length > 0) {
