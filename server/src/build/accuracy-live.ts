@@ -456,22 +456,34 @@ async function liveCrdroid(
 async function livePixelAge(codename: string): Promise<LiveFacts> {
   const raw = (await fetchJson(
     `https://raw.githubusercontent.com/ProjectPixelage/pixelage_ota/HEAD/devices/${encodeURIComponent(codename)}.json`,
-  )) as { response?: Array<{ datetime?: unknown; romtype?: unknown }> };
+  )) as {
+    response?: Array<{
+      datetime?: unknown;
+      romtype?: unknown;
+      filename?: unknown;
+    }>;
+  };
   const builds = Array.isArray(raw.response) ? raw.response : [];
   if (builds.length === 0)
     throw new Error(`no live Project PixelAge build for ${codename}`);
   const newest = builds.reduce((best, build) =>
     (Number(build.datetime) || 0) > (Number(best.datetime) || 0) ? build : best,
   );
+  const filename = typeof newest.filename === "string" ? newest.filename : "";
+  const androidVersion = androidVersionFromName(
+    filename.match(
+      /^ProjectPixelage-v\d+(?:\.\d+)*-[^-]+-(\d{1,2})\.\d+-/,
+    )?.[1],
+  );
   return {
     date: isoDateFromUnix(newest.datetime),
     securityPatch: null,
-    androidVersion: null,
+    androidVersion,
     buildKind: normalizeBuildKind(newest.romtype),
     supported: {
       date: true,
       securityPatch: false,
-      androidVersion: false,
+      androidVersion: true,
       buildKind: true,
     },
   };

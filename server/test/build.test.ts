@@ -324,6 +324,30 @@ test("a source's version list publishes its newest Android release", () => {
   assert.equal(records[0]?.androidVersion, "14");
 });
 
+test("a release filename pattern can supply the Android version", () => {
+  const parse = createParser({
+    id: "example",
+    romName: "Example",
+    file: "example.json",
+    select: selectors.array,
+    androidVersionFromFilename: {
+      path: ["filename"],
+      pattern: /^Example-v\d+(?:\.\d+)*-[^-]+-(\d{1,2})\.\d+-/,
+    },
+  });
+  const records = parse(
+    JSON.stringify([
+      {
+        codename: "device",
+        filename: "Example-v2.8-device-15.0-OFFICIAL-20250610-1437.zip",
+      },
+      { codename: "other", filename: "Example-unrelated.zip" },
+    ]),
+  );
+  assert.equal(records[0]?.androidVersion, "15");
+  assert.equal(records[1]?.androidVersion, null);
+});
+
 test("combined codenames expand to real devices", () => {
   assert.deepEqual(expandCodename("vayu/bhima"), ["vayu", "bhima"]);
   assert.deepEqual(expandCodename("haydnin/haydn"), ["haydnin", "haydn"]);

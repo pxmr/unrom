@@ -159,11 +159,11 @@ label would describe a fraction of the catalogue as if it were the whole.
       OpenAPI 1.11.0). On 2026-12-25 the survey added the explicit version
       fields in PixelExperience and AOSPExtended (newest supported version),
       PixelOS, SuperiorOS, PixelExtended, DerpFest (`latest.version`), iodéOS's
-      device table, CandyROMs, WitAqua, 2by2 and WaveOS, plus AXP.OS's device
-      frontmatter (`android_pro` / `android_slim`), taking coverage from 19.7%
-      to 34.0% of mappings. Sources that only encode the version in download
-      filenames (EvolutionX, Project PixelAge), whose `version` field is a ROM
-      version (VoltageOS, AlphaDroid, Lunaris), or that list several supported
+      device table, CandyROMs, WitAqua, 2by2 and WaveOS, AXP.OS's device
+      frontmatter (`android_pro` / `android_slim`), and the anchored release
+      filename patterns in Evolution X and Project PixelAge, taking coverage
+      from 19.7% to 38.3% of mappings. Sources whose `version` field is a ROM
+      version (VoltageOS, AlphaDroid, Lunaris) or that list several supported
       Android versions per kernel (Kali NetHunter) stay unset. Counts are in
       [`docs/coverage.md`](./docs/coverage.md).
 - [ ] Define "reach" and instrument it before changing the frontend. The only

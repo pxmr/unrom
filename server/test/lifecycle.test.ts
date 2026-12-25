@@ -125,12 +125,14 @@ test("custom parsers record explicit lifecycle fields", () => {
     JSON.stringify([
       {
         codename: "Asteroids",
+        filename: "EvolutionX-17.0-20261122-Asteroids-12.4-Official.zip",
         currently_maintained: false,
         sourceUrl:
           "https://github.com/Evolution-X/OTA/blob/cnb/builds/Asteroids.json",
       },
     ]),
   );
+  assert.equal(evolution[0]?.androidVersion, "17");
   assert.equal(evolution[0]?.lifecycle?.status, "unsupported");
   assert.equal(evolution[0]?.lifecycle?.summary, "not currently maintained");
 

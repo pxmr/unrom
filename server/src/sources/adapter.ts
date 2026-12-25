@@ -57,6 +57,11 @@ export interface DeviceSource {
   androidSdkLevel?: string[];
   /** Dotted path to an already-normalized Android version (e.g. `androidVersion`). */
   androidVersion?: string[];
+  /** Extract a major Android version from a release filename (group 1). */
+  androidVersionFromFilename?: {
+    path: string[];
+    pattern: RegExp;
+  };
   /** Dotted paths to the source's own official/unofficial statement. */
   buildKind?: string[];
   /** A per-device lifecycle/maintenance statement from an explicit field. */
@@ -415,8 +420,16 @@ export function createParser(
       const securityPatch = normalizeDate(
         pick(entry.device, source.securityPatch),
       );
+      const filenameVersion = source.androidVersionFromFilename
+        ? androidVersionFromName(
+            pick(entry.device, source.androidVersionFromFilename.path)?.match(
+              source.androidVersionFromFilename.pattern,
+            )?.[1],
+          )
+        : null;
       const androidVersion =
         pickAndroidVersion(entry.device, source.androidVersion) ??
+        filenameVersion ??
         androidVersionFromSdk(pick(entry.device, source.androidSdkLevel));
       const buildKind = normalizeBuildKind(
         pick(entry.device, source.buildKind),

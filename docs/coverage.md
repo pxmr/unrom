@@ -17,7 +17,7 @@ the property is absent: see the neutrality rule in
 | ROM projects                                             | 274    |
 | Device–ROM mappings                                      | 3,726  |
 | Mappings with a build date                               | 2,076  |
-| Mappings with an Android version                         | 1,268  |
+| Mappings with an Android version                         | 1,428  |
 | Mappings documenting relock supported                    | 104    |
 | Mappings documenting relock unsupported                  | 317    |
 | Mappings with a verified-boot statement                  | 43     |

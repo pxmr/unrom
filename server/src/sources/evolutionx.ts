@@ -1,4 +1,10 @@
-import { buildRecord, isCitation, normalizeDate, str } from "./adapter.ts";
+import {
+  androidVersionFromName,
+  buildRecord,
+  isCitation,
+  normalizeDate,
+  str,
+} from "./adapter.ts";
 import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "evolutionx";
@@ -33,6 +39,10 @@ export function parseEvolutionX(raw: string): NormalizedRomDevice[] {
         ? fallback
         : null;
     const sourceUrl = str(entry.sourceUrl);
+    const filename = str(entry.filename);
+    const androidVersion = androidVersionFromName(
+      filename?.match(/^EvolutionX-(\d{1,2})(?:\.\d+)?-\d{8}-/)?.[1],
+    );
     const maintained = entry.currently_maintained;
     const lifecycle =
       typeof maintained === "boolean" && sourceUrl
@@ -57,6 +67,7 @@ export function parseEvolutionX(raw: string): NormalizedRomDevice[] {
         referenceUrl,
         referenceKind: derived ? "derived" : "observed",
         buildDate: normalizeDate(entry.timestamp),
+        androidVersion,
         lifecycle,
       }),
     );
