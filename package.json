@@ -27,6 +27,7 @@
     "check:vendor-support": "npm run check:vendor-support --workspace server",
     "check:install-guides": "npm run check:install-guides --workspace server",
     "vendor:support": "npm run vendor:support --workspace server",
+    "roster:updates": "npm run roster:updates --workspace server",
     "check:observed": "npm run check:observed --workspace server",
     "coverage:report": "npm run coverage:report --workspace server",
     "check:coverage": "npm run check:coverage --workspace server",

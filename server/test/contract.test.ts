@@ -29,6 +29,8 @@ test("an extended schema keeps the frozen shape", () => {
     deviceCount: 1,
     tagline: null,
     sourceUrl: null,
+    rosterUpdatedAt: null,
+    rosterUrl: null,
     devices: [],
     build: null,
     sourceHealth: [],

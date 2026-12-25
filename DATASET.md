@@ -154,13 +154,12 @@ Revisit when the blocker changes, not before.
       publishes it, most projects do not, so add the flag when it can be stated
       per project rather than assumed. Blocker: it is a per-project fact with no
       shared source.
-- [ ] Record the last commit per project, completing the freshness picture. The
-      build date is now on every mapping whose roster publishes a timestamp, and
-      an active project whose newest build is over a year old is labelled. The
-      last commit needs a repository URL per project, not just the organisation
-      `rom-sources.ts` holds; GitHub allows 60 unauthenticated API requests an
-      hour, so it needs a token or a committed snapshot. Blocker: that
-      infrastructure.
+- [x] Record the last commit per project, completing the freshness picture.
+      `roster:updates` reads each tracked GitHub roster repository's commit Atom
+      feed (no API rate limit) and commits `server/roster-updates.json`; the
+      build publishes `rosterUpdatedAt` and `rosterUrl` on `RomDetail` (OpenAPI
+      1.12.0), separate from when unrom last fetched the source. Website-only
+      rosters stay null rather than guessing.
 - [ ] Publish a diff between builds: what changed since the last one. The
       content hash already changes; humans cannot see why. Needs build history,
       which the pipeline does not keep today. Blocker: that history.

@@ -114,6 +114,46 @@ test("the build timestamp comes from the snapshot", () => {
   }
 });
 
+test("roster commit dates are published separately from fetch health", () => {
+  const dir = mkdtempSync(join(tmpdir(), "unrom-test-"));
+  const dbPath = join(dir, "unrom.sqlite");
+
+  try {
+    const built = buildDatabase(
+      [],
+      dbPath,
+      [],
+      new Set(),
+      "2026-12-25T00:00:00.000Z",
+      [],
+      [],
+      null,
+      {
+        generatedAt: "2026-12-25T00:00:00.000Z",
+        entries: {
+          pixysos: {
+            repo: "PixysOS/official_devices",
+            url: "https://github.com/PixysOS/official_devices/commits",
+            updatedAt: "2024-09-27",
+            checkedAt: "2026-12-25T00:00:00.000Z",
+          },
+        },
+      },
+    );
+    const api = createApi(dbPath);
+    const rom = api.getRom("pixysos");
+    assert.equal(rom?.rosterUpdatedAt, "2024-09-27");
+    assert.equal(
+      rom?.rosterUrl,
+      "https://github.com/PixysOS/official_devices/commits",
+    );
+    assert.equal(built.aliases.length, 0);
+    api.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("device relock statements are stamped with the source read date", () => {
   const dir = mkdtempSync(join(tmpdir(), "unrom-test-"));
   const dbPath = join(dir, "unrom.sqlite");

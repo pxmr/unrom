@@ -7,6 +7,7 @@ export const SNAPSHOT_PATHS = [
   "data/",
   "server/observed-health.json",
   "server/reference-overrides.json",
+  "server/roster-updates.json",
   "server/source-health.json",
   "server/vendor-support.json",
   // Generated from the snapshots by the refresh. Kept in this list so the

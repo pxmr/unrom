@@ -16,6 +16,9 @@ export const roms = sqliteTable("roms", {
   // The project's own code host, where a reader can check its builds; null when
   // none is recorded.
   sourceUrl: text("source_url"),
+  // Newest commit date in the project's roster repository, when tracked.
+  rosterUpdatedAt: text("roster_updated_at"),
+  rosterUrl: text("roster_url"),
   // JSON array of { file, lastSuccessAt, lastError }: when the pipeline last
   // reached each source behind this ROM. Empty when no source is fetched.
   sourceHealth: text("source_health"),

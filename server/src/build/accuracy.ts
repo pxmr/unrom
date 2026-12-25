@@ -1012,6 +1012,30 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
     );
   }
 
+  // Upstream roster commit dates are optional, but when present their shape is
+  // strict and the date cannot come from the future.
+  {
+    const issues: string[] = [];
+    for (const rom of dataset.roms) {
+      if (rom.rosterUpdatedAt === null && rom.rosterUrl === null) continue;
+      if (rom.rosterUpdatedAt === null) {
+        issues.push(`${rom.id}: rosterUrl is set without rosterUpdatedAt`);
+      } else if (!isIsoDate(rom.rosterUpdatedAt)) {
+        issues.push(
+          `${rom.id}: invalid rosterUpdatedAt ${rom.rosterUpdatedAt}`,
+        );
+      } else if (rom.rosterUpdatedAt > generatedDate) {
+        issues.push(
+          `${rom.id}: rosterUpdatedAt ${rom.rosterUpdatedAt} is after dataset date ${generatedDate}`,
+        );
+      }
+      if (!isHttpUrl(rom.rosterUrl)) {
+        issues.push(`${rom.id}: invalid rosterUrl`);
+      }
+    }
+    checks.push(makeCheck("roster-freshness", dataset.roms.length, issues));
+  }
+
   // Bootloader policies are curated vendor-level statements.
   {
     const issues: string[] = [];

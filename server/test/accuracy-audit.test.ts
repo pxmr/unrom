@@ -47,6 +47,8 @@ function baseInput(): AccuracyInput {
         deviceCount: 1,
         tagline: null,
         sourceUrl: null,
+        rosterUpdatedAt: null,
+        rosterUrl: null,
         devices: [
           {
             vendor: "google",

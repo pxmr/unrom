@@ -61,6 +61,13 @@ function sourceReached(rom: RomDetail): string | null {
   return newest ? `Last source fetch ${formatDate(newest.slice(0, 10))}` : null;
 }
 
+/** The newest commit in the project's roster repository, when tracked. */
+function rosterUpdated(rom: RomDetail): string | null {
+  return rom.rosterUpdatedAt
+    ? `Roster last updated ${formatDate(rom.rosterUpdatedAt)}`
+    : null;
+}
+
 /** The page stays quiet about it, but a search result should say so. */
 function romMetaDescription(rom: RomDetail): string {
   const discontinued =
@@ -143,6 +150,7 @@ export default function RomRoute() {
   const description = romDescription(rom);
   const build = buildSummary(rom);
   const reached = sourceReached(rom);
+  const roster = rosterUpdated(rom);
   const failed = rom.sourceHealth.filter((source) => source.lastError);
   const stale = staleBuildLabel(rom.build?.newest, rom.status);
   const mark = ROM_MARKS[rom.id] ?? ROM_LOGOS[rom.id];
@@ -204,6 +212,26 @@ export default function RomRoute() {
               <span title="A successful fetch means the roster was read, not that the project published a new build.">
                 {reached}
               </span>
+            </>
+          )}
+          {roster && (
+            <>
+              {" · "}
+              {rom.rosterUrl ? (
+                <a
+                  href={rom.rosterUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-medium text-foreground hover:underline"
+                  title="Latest commit in the project's roster repository."
+                >
+                  {roster}
+                </a>
+              ) : (
+                <span title="Latest commit in the project's roster repository.">
+                  {roster}
+                </span>
+              )}
             </>
           )}
           {rom.build?.sourceUrl && (

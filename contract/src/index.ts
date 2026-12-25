@@ -597,6 +597,16 @@ export const romDetailSchema = romSummarySchema.extend({
       "The project's source host (its GitHub/GitLab page); null when none is recorded.",
     ),
   devices: z.array(deviceSummarySchema),
+  rosterUpdatedAt: isoDate
+    .nullable()
+    .describe(
+      "Date of the newest commit in the project's roster repository, `YYYY-MM-DD`; null when no upstream repository is tracked.",
+    ),
+  rosterUrl: uri
+    .nullable()
+    .describe(
+      "The commit history page of the upstream roster repository, when tracked.",
+    ),
   build: romBuildSummarySchema
     .nullable()
     .describe("Null when no device of this ROM reports build metadata."),

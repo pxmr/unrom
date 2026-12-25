@@ -32,6 +32,7 @@ import {
   type BlockedHost,
 } from "../data/reference-blocklist.ts";
 import { referenceFallbackFor } from "../data/reference-fallbacks.ts";
+import type { RosterUpdatesSnapshot } from "../data/roster-repos.ts";
 import { RELOCK_RULES, relockFor } from "../data/relock.ts";
 import { VERIFIED_BOOT_RULES, verifiedBootFor } from "../data/verified-boot.ts";
 import { ROM_SOURCE_URLS } from "../data/rom-sources.ts";
@@ -223,13 +224,15 @@ function contentHash(
   registryRows: RegistryRow[],
   aliasRows: Alias[],
   policies: readonly BootloaderPolicy[],
+  rosterUpdates: RosterUpdatesSnapshot | null,
 ): string {
   const hash = createHash("sha256");
   const key = (vendor: string, codename: string) => `${vendor}\0${codename}`;
 
   for (const [id, rom] of [...romMap].sort(([a], [b]) => a.localeCompare(b))) {
+    const update = rosterUpdates?.entries[id];
     hash.update(
-      `r\0${id}\0${rom.name}\0${rom.status}\0${rom.tagline ?? ""}\0${ROM_SOURCE_URLS[id] ?? ""}\n`,
+      `r\0${id}\0${rom.name}\0${rom.status}\0${rom.tagline ?? ""}\0${ROM_SOURCE_URLS[id] ?? ""}\0${update?.updatedAt ?? ""}\0${update?.url ?? ""}\n`,
     );
   }
   for (const device of [...deviceMap.values()].sort((a, b) =>
@@ -553,6 +556,7 @@ export function buildDatabase(
   blockedHosts: readonly BlockedHost[] = [],
   sourceHealth: readonly SourceHealthEntry[] = [],
   vendorSupport: VendorSupportSnapshot | null = null,
+  rosterUpdates: RosterUpdatesSnapshot | null = null,
 ): BuildResult {
   for (const suffix of ["", "-wal", "-shm"]) {
     rmSync(dbPath + suffix, { force: true });
@@ -1170,6 +1174,7 @@ export function buildDatabase(
         registryRows,
         aliasRows,
         BOOTLOADER_POLICIES,
+        rosterUpdates,
       ),
     ],
   ];
@@ -1177,6 +1182,7 @@ export function buildDatabase(
   // One transaction: all-or-nothing, and far faster than per-row commits.
   db.transaction((tx) => {
     for (const [id, rom] of romMap) {
+      const update = rosterUpdates?.entries[id];
       tx.insert(roms)
         .values({
           id,
@@ -1184,6 +1190,8 @@ export function buildDatabase(
           status: rom.status,
           tagline: rom.tagline ?? null,
           sourceUrl: ROM_SOURCE_URLS[id] ?? null,
+          rosterUpdatedAt: update?.updatedAt ?? null,
+          rosterUrl: update?.url ?? null,
           sourceHealth: healthByRom.has(id)
             ? JSON.stringify(
                 healthByRom

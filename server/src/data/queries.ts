@@ -921,6 +921,8 @@ export function createApi(dbPath: string) {
       status: rom.status as RomStatus,
       tagline: rom.tagline,
       sourceUrl: rom.sourceUrl,
+      rosterUpdatedAt: rom.rosterUpdatedAt,
+      rosterUrl: rom.rosterUrl,
       sourceHealth: romSourceHealth(rom.sourceHealth),
       deviceCount: devices.length,
       devices,

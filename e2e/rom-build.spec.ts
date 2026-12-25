@@ -44,6 +44,16 @@ test("an active project with an old last build is labelled", async ({
   await expect(page.getByText(/^Last build /)).toHaveCount(0);
 });
 
+test("ROM pages distinguish roster commit date from fetch date", async ({
+  page,
+}) => {
+  await page.goto("/roms/pixysos");
+  await expect(
+    page.getByText("Roster last updated 27 Sept 2024"),
+  ).toBeVisible();
+  await expect(page.getByText(/Last source fetch/)).toBeVisible();
+});
+
 test("ROM pages say how many devices report a build", async ({ page }) => {
   await page.goto("/roms/alphadroid");
 

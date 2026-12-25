@@ -118,6 +118,7 @@ export async function renderCoverage(
       "Legacy",
       "With a build",
       "Newest build",
+      "Roster updated",
       "Last fetch",
     ],
     sorted.map((rom) => [
@@ -127,6 +128,7 @@ export async function renderCoverage(
       (legacyByRom.get(rom.id) ?? 0).toLocaleString("en-US"),
       (rom.build?.devicesWithBuild ?? 0).toLocaleString("en-US"),
       rom.build?.newest ?? "none",
+      rom.rosterUpdatedAt ?? "unknown",
       lastFetch(rom),
     ]),
   );
@@ -152,8 +154,9 @@ export async function renderCoverage(
     "`Devices` counts the pairs the source currently lists as supported;",
     "`Legacy` counts pairs the source lists but marks legacy/unsupported, which",
     "still appear in mappings and device pages. `With a build` is how many of the",
-    "ROM's current devices report a build date, out of `Devices`. `Last fetch` is",
-    "when the pipeline last read the source behind the ROM, not when its newest",
+    "ROM's current devices report a build date, out of `Devices`. `Roster updated`",
+    "is the newest commit in the project's tracked roster repository; `Last fetch`",
+    "is when the pipeline last read the source behind the ROM, not when its newest",
     "build shipped.",
     "",
     ...perRom,

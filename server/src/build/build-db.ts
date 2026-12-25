@@ -20,12 +20,14 @@ import {
   REFERENCE_BLOCKLIST_PATH,
   REFERENCE_OVERRIDES_PATH,
   REGISTRY_REPORT_PATH,
+  ROSTER_UPDATES_PATH,
   SCHEMA_SQL_PATH,
   VENDOR_SUPPORT_PATH,
 } from "../paths.ts";
 import { readBlockedHosts } from "../data/reference-blocklist.ts";
 import { readDeadReferences } from "../data/reference-overrides.ts";
 import { readObservedLedger } from "./observed.ts";
+import type { RosterUpdatesSnapshot } from "../data/roster-repos.ts";
 import type { VendorSupportSnapshot } from "../data/vendor-support.ts";
 import { readSourceHealth } from "../ingest/health.ts";
 import { sources } from "../sources/registry.ts";
@@ -74,6 +76,17 @@ try {
   if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
 }
 
+// Optional for the same reason as vendor support: a fresh checkout can build,
+// the ROM pages simply show no upstream roster commit date.
+let rosterUpdates: RosterUpdatesSnapshot | null = null;
+try {
+  rosterUpdates = JSON.parse(
+    await readFile(ROSTER_UPDATES_PATH, "utf8"),
+  ) as RosterUpdatesSnapshot;
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+}
+
 const deadReferences = new Set(readDeadReferences(REFERENCE_OVERRIDES_PATH));
 const observedLedger = await readObservedLedger(OBSERVED_HEALTH_PATH);
 for (const entry of observedLedger.entries) {
@@ -93,6 +106,7 @@ const result = buildDatabase(
   readBlockedHosts(REFERENCE_BLOCKLIST_PATH),
   await readSourceHealth(),
   vendorSupport,
+  rosterUpdates,
 );
 
 // Alias resolution is a generation-time normalization; the resolved mapping is

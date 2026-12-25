@@ -176,8 +176,17 @@ if [ "$vendor_fetch_status" -ne 0 ]; then
   log "vendor support fetch failed; keeping the previous snapshot"
 fi
 
+log "refreshing roster commit dates"
+set +e
+npm run roster:updates
+roster_fetch_status=$?
+set -e
+if [ "$roster_fetch_status" -ne 0 ]; then
+  log "roster update fetch failed; keeping the previous snapshot"
+fi
+
 # Keep the committed reports Prettier-clean for `npm run verify`.
-for report in server/observed-health.json server/reference-overrides.json server/source-health.json server/vendor-support.json; do
+for report in server/observed-health.json server/reference-overrides.json server/roster-updates.json server/source-health.json server/vendor-support.json; do
   if [ -f "$report" ]; then
     npx --no-install prettier --write "$report" >/dev/null
   fi
