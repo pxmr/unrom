@@ -139,14 +139,14 @@ Revisit when the blocker changes, not before.
       for a checkable comparison.
 - [ ] Date the frozen `/e/OS` rosters before their claims can count again.
       `eos-v1-s/a14/a15/a16/v1-t.yml` are committed branch snapshots that
-      `ingest` no longer fetches, and they carry no date. The build drops a
-      claim whose only derived citation has died and which carries no build
-      date, so the seven mappings that rested on these files (PL2, chef,
-      deadpool, wade, DRG, evert, ocean) are not published; the snapshots stay
-      as provenance. `v1-t`/`a14` say which release built them, not when, and
-      the Git commit dates record when this repository was seeded, not when the
-      branch froze. Blocker: the source repository is no longer publicly
-      readable, so there is no dated statement to cite.
+      `ingest` no longer fetches, and they carry no date. They are provenance
+      only: their parser publishes no records, so none of their claims reach the
+      mapping table (including the former PL2, chef, deadpool, wade, DRG, evert
+      and ocean mappings and the frozen-only `sapphire` row); the snapshots
+      stay as raw provenance. `v1-t`/`a14` say which release built them, not
+      when, and the Git commit dates record when this repository was seeded,
+      not when the branch froze. Blocker: the source repository is no longer
+      publicly readable, so there is no dated statement to cite.
 - [ ] Record whether a ROM's builds are reproducible. A source host is recorded
       for 52 of the 274 ROMs (`rom-sources.ts`, shown as "Project source" on the
       ROM page); the rest are mostly projects whose roster is a website.

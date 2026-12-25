@@ -45,7 +45,7 @@ test("an active project with an old last build is labelled", async ({
 });
 
 test("ROM pages say how many devices report a build", async ({ page }) => {
-  await page.goto("/roms/lineageos");
+  await page.goto("/roms/alphadroid");
 
   await expect(
     page.getByText(
@@ -56,5 +56,5 @@ test("ROM pages say how many devices report a build", async ({ page }) => {
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Build feed", exact: true }),
-  ).toHaveAttribute("href", "https://download.lineageos.org/");
+  ).toHaveAttribute("href", "https://alphadroid.org/data/devices.json");
 });

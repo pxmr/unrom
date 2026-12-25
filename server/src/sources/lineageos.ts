@@ -88,6 +88,10 @@ export function parseLineageOS(raw: string): NormalizedRomDevice[] {
       brand: entry.brand,
       referenceUrl: `https://wiki.lineageos.org/devices/${codename}/`,
       referenceKind: "derived",
+      // The wiki keeps historical device pages. A codename with no build from
+      // the OTA host proves the wiki names the device, not that LineageOS
+      // currently builds for it, so it produces no support edge.
+      hasBuild: build !== undefined,
       buildDate: build?.date ?? null,
       securityPatch: build?.securityPatch ?? null,
     });

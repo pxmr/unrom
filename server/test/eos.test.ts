@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { parseEos, parseEosHtml } from "../src/sources/eos.ts";
+import { parseEos, parseEosHtml, parseFrozenEos } from "../src/sources/eos.ts";
 
 test("/e/OS parses the official devices table", () => {
   const records = parseEosHtml(`
@@ -113,4 +113,9 @@ test("/e/OS attaches each device page's relock statement", () => {
     "https://doc.e.foundation/devices/cheetah",
   );
   assert.equal(line("cheetah")?.lifecycle, null);
+});
+
+test("/e/OS frozen branch snapshots stay provenance only", () => {
+  const raw = "build:\n  script:\n    - echo 'DEVICES: \"cheetah ocean\"'\n";
+  assert.deepEqual(parseFrozenEos(raw), []);
 });

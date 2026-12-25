@@ -7,34 +7,14 @@ const ROM_NAME = "/e/OS";
 const DEVICES_URL = "https://doc.e.foundation/devices";
 
 /**
- * /e/OS publishes one GitLab CI file per branch. Each build job lists its
- * devices in a `DEVICES: "..."` variable.
+ * The frozen /e/OS branch snapshots (`eos-v1-s/a14/a15/a16/v1-t.yml`) are
+ * kept as raw provenance only: their repository is no longer readable and the
+ * files carry no date, so a codename they mention is not a publishable support
+ * claim. The parser returns no records so nothing from them reaches the built
+ * dataset; the raw files stay in `data/`.
  */
-export function createEosParser(): (raw: string) => NormalizedRomDevice[] {
-  return (raw: string) => {
-    const records: NormalizedRomDevice[] = [];
-    const seen = new Set<string>();
-
-    for (const match of raw.matchAll(/DEVICES:\s*"([^"]*)"/g)) {
-      for (const rawCodename of match[1].split(/\s+/)) {
-        const codename = rawCodename.trim();
-        if (!codename || seen.has(codename)) continue;
-        seen.add(codename);
-
-        records.push(
-          buildRecord({
-            romId: ROM_ID,
-            romName: ROM_NAME,
-            codename,
-            referenceUrl: `https://doc.e.foundation/devices/${codename}`,
-            referenceKind: "derived",
-          }),
-        );
-      }
-    }
-
-    return records;
-  };
+export function parseFrozenEos(_raw: string): NormalizedRomDevice[] {
+  return [];
 }
 
 function absoluteDeviceUrl(href: string): string | null {

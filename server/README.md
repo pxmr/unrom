@@ -46,9 +46,11 @@ npm run test                         # source coverage + dataset invariants
 `normalize` fails if any source parses to zero records (unless listed in
 `ALLOWED_EMPTY_FILES`), so a changed upstream shape breaks the build instead of
 silently dropping data. The tests apply the same rule per field: every fact
-declared in `EXPECTED_FIELDS` (`buildDate`, `securityPatch`) must still parse
-from its snapshot, so a moved field or reworded sentence fails the run instead of
-turning that column into `null` everywhere.
+declared in `EXPECTED_FIELDS` must still parse from its snapshot, so a moved
+field or reworded sentence fails the run instead of turning that column into
+`null` everywhere. `COMPLETE_FIELDS` goes further for facts a source publishes
+for every built record: one missing build date, patch level, build kind or
+relock statement fails the run instead of quietly publishing a partial row.
 
 `check:references` probes every derived reference URL plus one sample URL per
 host. A 404/410 is recorded as dead and the build drops that citation; blocked

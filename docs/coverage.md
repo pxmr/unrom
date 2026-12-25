@@ -15,7 +15,7 @@ the property is absent: see the neutrality rule in
 | -------------------------------------------------------- | ----- |
 | Devices                                                  | 9,280 |
 | ROM projects                                             | 274   |
-| Device–ROM mappings                                      | 3,987 |
+| Device–ROM mappings                                      | 3,699 |
 | Mappings with a build date                               | 1,827 |
 | Mappings with documented relock                          | 397   |
 | Mappings with a verified-boot statement                  | 19    |
@@ -34,10 +34,10 @@ build shipped.
 
 | ROM                         | Status       | Devices | Legacy | With a build | Newest build | Last fetch |
 | --------------------------- | ------------ | ------- | ------ | ------------ | ------------ | ---------- |
-| LineageOS                   | active       | 681     | 0      | 393          | 2026-12-25   | 2026-12-25 |
 | LineageOS for microG        | active       | 484     | 0      | 484          | 2026-12-25   | 2026-12-25 |
+| LineageOS                   | active       | 393     | 0      | 393          | 2026-12-25   | 2026-12-25 |
 | crDroid                     | active       | 337     | 0      | 337          | 2026-12-25   | 2026-12-25 |
-| /e/OS                       | active       | 266     | 36     | 0            | none         | 2026-12-25 |
+| /e/OS                       | active       | 264     | 36     | 0            | none         | 2026-12-25 |
 | PixelExperience             | discontinued | 164     | 0      | 0            | none         | 2026-12-25 |
 | Evolution X                 | active       | 163     | 0      | 163          | 2026-12-24   | 2026-12-25 |
 | DerpFest                    | active       | 151     | 0      | 151          | 2026-12-24   | 2026-12-25 |

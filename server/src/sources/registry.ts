@@ -11,7 +11,7 @@ import { parseCandyRoms } from "./candyroms.ts";
 import { parseCarbonRom } from "./carbon.ts";
 import { parseCipheros } from "./cipheros.ts";
 import { parseArrowOS } from "./arrowos.ts";
-import { createEosParser, parseEos } from "./eos.ts";
+import { parseEos, parseFrozenEos } from "./eos.ts";
 import { parseEvolutionX } from "./evolutionx.ts";
 import { parseGrapheneOS } from "./grapheneos.ts";
 import { parseHavocOS } from "./havocos.ts";
@@ -39,7 +39,17 @@ export interface SourceAdapter {
 
 // Sources that may legitimately parse to zero records (e.g. a paused project).
 // Everything else failing to parse is treated as breakage.
-export const ALLOWED_EMPTY_FILES = new Set<string>();
+export const ALLOWED_EMPTY_FILES = new Set<string>([
+  // Frozen /e/OS branch snapshots: raw provenance only, never published.
+  "eos-v1-s.yml",
+  "eos-v1-t.yml",
+  "eos-a14.yml",
+  "eos-a15.yml",
+  "eos-a16.yml",
+]);
+
+export type PublishedFact =
+  "buildDate" | "securityPatch" | "buildKind" | "lifecycle" | "relock";
 
 // Facts each snapshot is known to carry. A parser that stops finding one is
 // breakage, not a quiet gap: the source shape changed, or the wording the
@@ -48,12 +58,7 @@ export const ALLOWED_EMPTY_FILES = new Set<string>();
 // publishing a fact is removed here in the same change that accepts the loss.
 export const EXPECTED_FIELDS: Record<
   string,
-  {
-    buildDate?: boolean;
-    securityPatch?: boolean;
-    buildKind?: boolean;
-    lifecycle?: boolean;
-  }
+  Partial<Record<PublishedFact, boolean>>
 > = {
   "alphadroid.json": { buildDate: true, securityPatch: true },
   "calyxos.html": { buildDate: true },
@@ -72,6 +77,32 @@ export const EXPECTED_FIELDS: Record<
   "superioros.json": { buildDate: true },
   "voltageos.json": { buildDate: true },
   "witaqua.json": { buildDate: true },
+};
+
+// Facts each snapshot publishes for every record that has a build. Requiring
+// only "at least one" hides a partial parser or fetch failure; these are the
+// fields where a missing value on any built record is breakage. A record
+// without a build has no build metadata by definition, so it is not checked.
+export const COMPLETE_FIELDS: Record<string, readonly PublishedFact[]> = {
+  "alphadroid.json": ["buildDate"],
+  "calyxos.html": ["buildDate"],
+  "candyroms.json": ["buildDate", "buildKind"],
+  "carbon.html": ["buildDate"],
+  "crdroid.json": ["buildDate"],
+  "derpfest.json": ["buildDate"],
+  "eos.json": ["relock"],
+  "evolutionx.json": ["buildDate"],
+  "grapheneos.json": ["buildDate", "securityPatch"],
+  "iode.html": ["relock"],
+  "lineageos.json": ["buildDate", "securityPatch"],
+  "lineageos-microg.html": ["buildDate"],
+  "lunaris.json": ["buildDate"],
+  "pixelextended.json": ["buildDate"],
+  "pixelos.json": ["buildDate"],
+  "projectpixelage.json": ["buildDate", "buildKind"],
+  "superioros.json": ["buildDate"],
+  "voltageos.json": ["buildDate"],
+  "witaqua.json": ["buildDate"],
 };
 
 const configs: DeviceSource[] = [
@@ -603,31 +634,31 @@ const specialSources: SourceAdapter[] = [
     id: "eos",
     romName: "/e/OS",
     file: "eos-v1-s.yml",
-    parse: createEosParser(),
+    parse: parseFrozenEos,
   },
   {
     id: "eos",
     romName: "/e/OS",
     file: "eos-v1-t.yml",
-    parse: createEosParser(),
+    parse: parseFrozenEos,
   },
   {
     id: "eos",
     romName: "/e/OS",
     file: "eos-a14.yml",
-    parse: createEosParser(),
+    parse: parseFrozenEos,
   },
   {
     id: "eos",
     romName: "/e/OS",
     file: "eos-a15.yml",
-    parse: createEosParser(),
+    parse: parseFrozenEos,
   },
   {
     id: "eos",
     romName: "/e/OS",
     file: "eos-a16.yml",
-    parse: createEosParser(),
+    parse: parseFrozenEos,
   },
   {
     id: "eos",
