@@ -88,6 +88,14 @@ and region, carrier or model variant can change it.
       near-collisions were reviewed and accepted in the duplicate policy. The
       remaining brand tail is below 10 groups per brand.
 
+- [x] Continue the Play catalogue tail (brands with 5-9 groups). Mapped 507
+      brand strings covering 3,356 more groups: 497 new vendors plus eight
+      aliases to existing vendors (MTN, Tecno Mobile, Kruger_Matz,
+      Prestigio_Solutions, LG_Electronics, F150, Intermec and Xolo). This added
+      1,409 catalogue devices. Twenty cross-vendor near-collisions were
+      reviewed and accepted in the duplicate policy. The remaining brand tail
+      is below 5 groups per brand.
+
 - [x] Record verified-boot support per device–ROM pair, with a source. The
       statement is curated per project in `server/src/data/verified-boot.ts`,
       like relock: it applies to every pair of the project, and a device rule
