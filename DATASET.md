@@ -74,6 +74,13 @@ and region, carrier or model variant can change it.
       near-collisions were reviewed and accepted in the duplicate policy. The
       remaining brand tail is below 20 groups per brand.
 
+- [x] Continue the Play catalogue tail (brands with 15-19 groups). Mapped 119
+      brand strings covering 2,322 more groups: 117 new vendors plus SPC
+      Universe→spc and Logic→logicmobility. This added 1,001 catalogue devices
+      (phones, tablets, TVs and 18 handhelds). Fourteen cross-vendor
+      near-collisions were reviewed and accepted in the duplicate policy. The
+      remaining brand tail is below 15 groups per brand.
+
 - [x] Record verified-boot support per device–ROM pair, with a source. The
       statement is curated per project in `server/src/data/verified-boot.ts`,
       like relock: it applies to every pair of the project, and a device rule

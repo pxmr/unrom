@@ -187,6 +187,12 @@
       "reviewedAt": "2026-12-25",
       "note": "Exact name exists in the raw Play catalogue snapshot for idata/iData_50_EEA."
     },
+    "device.catalog|southerntelecom/EM756|": {
+      "claimHash": "4f14d4e86d9787e4",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Exact name exists in the raw Play catalogue snapshot for southerntelecom/EM756."
+    },
     "vendorSupport|nokia/DRD|https://www.nokia.com/phones/en_int/nokia-5-4": {
       "claimHash": "c2642e7ea3ccb2c6",
       "status": "accepted",
