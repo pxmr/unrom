@@ -1,4 +1,4 @@
-import { buildRecord, str } from "./adapter.ts";
+import { androidVersionFromName, buildRecord, str } from "./adapter.ts";
 import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "pixelos";
@@ -11,6 +11,7 @@ interface RawPixelOSDevice {
   model?: unknown;
   download_link?: unknown;
   last_updated?: unknown;
+  version?: unknown;
 }
 
 const MONTHS: Record<string, string> = {
@@ -77,6 +78,9 @@ export function parsePixelOS(raw: string): NormalizedRomDevice[] {
         referenceKind: "derived",
         hasBuild,
         buildDate: hasBuild ? buildDateFor(device) : null,
+        androidVersion: hasBuild
+          ? androidVersionFromName(device.version)
+          : null,
       }),
     );
   }

@@ -7,25 +7,46 @@
  */
 export const ACCEPTED_DUPLICATE_CODENAMES: Record<string, string> = {
   a9_pro: "ODM/rebrand twins: Blackview A9 Pro and UMIDIGI A9 Pro",
+  af9020: "ODM/rebrand twins: benco Y50 and Lava Y50",
+  af9030: "ODM/rebrand twins: benco Y30 and Lava benco Y30",
+  bruno: "Regional white-label TV branding: EKO and JVC",
+  c10_pro: "ODM/rebrand twins: Oukitel C10 Pro and FOXXD C10 Pro",
+  c17_pro: "ODM/rebrand twins: FOSSiBOT C17 Pro and Oukitel C17 Pro",
+  c6_pro: "ODM/rebrand twins: CWOWDEFU C6 Pro and Oukitel C6 Pro",
   diablo_lte: "Carrier/retail brands: Orange Idol S and TCL Idol S",
+  f52a: "Unrelated models sharing a codename: Fujitsu arrows NX9 F-52A and Mobicel F52",
   guandu: "Regional white-label TV branding: Sharp, Thomson and Hyundai",
+  las: "ODM/rebrand twins: Tesla LEAP-S1 and Thomson LEAP-S1",
+  le9920_p: "ODM/rebrand twins: benco v7 and Lava V7",
   martin: "Regional white-label TV branding: JVC, Blaupunkt, Sharp and Thomson",
+  nippori:
+    "Regional white-label TV branding: Haier, Konka, Blaupunkt, EKO and Kogan",
+  note_12: "ODM/rebrand twins: SparX Note 12 and Ulefone Note 12",
   note_15: "ODM/rebrand twins: Hotwav Note 15 and Ulefone Note 15",
   note_8: "ODM/rebrand twins: Cubot Note 8 and Ulefone Note 8",
   nola_fun_3: "Carrier/retail brands: itel and Orange Nola fun 3",
   p10000_pro:
     "ODM/rebrand twins: iHunt Titan P10000 Pro and Blackview P10000 Pro",
   p6_pro: "ODM/rebrand twins: Allview P6 Pro and Symphony P6 Pro",
+  p6t: "ODM/rebrand twins: Anyreal Tab E3 Max and Doogee Tab E3 Max",
   p7_pro: "ODM/rebrand twins: Allview P7 Pro and Symphony P7 Pro",
   p8_pro: "ODM/rebrand twins: Allview P8 Pro and Symphony P8 Pro",
   pilot_2: "ODM/rebrand twins: Blackview Pilot 2 and OSCAL Pilot 2",
+  power_2: "ODM/rebrand twins: Leagoo Power 2 and Ulefone Power 2",
   power_5: "ODM/rebrand twins: Ulefone Power 5 and UMIDIGI Power 5",
   power_5s: "ODM/rebrand twins: Ulefone Power 5S and UMIDIGI Power 5S",
   r1_plus: "ODM/rebrand twins: BLU R1 Plus and MobiCell R1 Plus",
   s2_pro: "ODM/rebrand twins: QMobile S2 Pro and UMIDIGI S2 Pro",
+  s431: "ODM/rebrand twins: Quantum S431 Mini and Positivo S431 Twist Mini",
+  s5_pro: "ODM/rebrand twins: FOSSiBOT S5 Pro and UMIDIGI S5 Pro",
+  sepolia:
+    "Regional white-label TV branding: JVC, Kogan, HP, Kodak, Sansui and Tesla",
   sunrise_can: "Retail brands: 10.or and TCL 60 XE NXTPAPER 5G",
   tab_10: "ODM/rebrand twins: Blackview Tab 10 and Cubot Tab 10",
   tamachi: "Regional white-label TV branding: Blaupunkt and JVC",
+  x10a: "Unrelated models sharing a codename: DragonTouch X10 and Sony Xperia X10",
+  yeongdeungpo:
+    "Regional white-label TV branding: Blaupunkt, EKO, Kogan, Walton, Tesla and Qilive",
 };
 
 export function isAcceptedDuplicateCodename(codename: string): boolean {

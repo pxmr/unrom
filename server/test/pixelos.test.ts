@@ -10,6 +10,7 @@ const raw = JSON.stringify({
       model: "Redmi Note 13 Pro 5G",
       vendor: "Xiaomi",
       active: true,
+      version: "seventeen",
       download_link:
         "https://sourceforge.net/projects/pixelos-releases/files/seventeen/peridot/PixelOS_peridot-17.0-20261115-0503.zip",
     },
@@ -38,6 +39,7 @@ test("PixelOS records a device once it has a build", () => {
   assert.equal(peridot.brand, "Xiaomi");
   // The dated filename is the build date.
   assert.equal(peridot.buildDate, "2026-11-15");
+  assert.equal(peridot.androidVersion, "17");
 });
 
 test("PixelOS keeps a roster entry with no build as name evidence only", () => {
@@ -47,8 +49,9 @@ test("PixelOS keeps a roster entry with no build as name evidence only", () => {
   assert.ok(infiniti, "the roster entry still names the device");
   assert.equal(infiniti.hasBuild, false);
   assert.equal(infiniti.name, "OnePlus 15");
-  // No build, so no build date.
+  // No build, so no build date or version.
   assert.equal(infiniti.buildDate, null);
+  assert.equal(infiniti.androidVersion, null);
 });
 
 test("PixelOS falls back to the published date when the filename has none", () => {

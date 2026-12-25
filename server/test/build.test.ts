@@ -13,6 +13,7 @@ import {
   vendorForBrand,
 } from "../src/data/identity.ts";
 import {
+  androidVersionFromName,
   androidVersionFromSdk,
   buildRecord,
   createParser,
@@ -284,6 +285,43 @@ test("Android API levels translate to public versions only when known", () => {
   assert.equal(androidVersionFromSdk("37"), "17");
   assert.equal(androidVersionFromSdk(99), null);
   assert.equal(androidVersionFromSdk(null), null);
+});
+
+test("Android version names normalize to a major release", () => {
+  assert.equal(androidVersionFromName("17"), "17");
+  assert.equal(androidVersionFromName("v16.2"), "16");
+  assert.equal(androidVersionFromName("Android 11"), "11");
+  assert.equal(androidVersionFromName("Thirteen"), "13");
+  assert.equal(androidVersionFromName("thirteen_plus"), "13");
+  assert.equal(androidVersionFromName("Twelve with GApps"), "12");
+  assert.equal(androidVersionFromName("trece"), "13");
+  assert.equal(androidVersionFromName("15.1"), "15");
+  // A ROM version is not an Android version.
+  assert.equal(androidVersionFromName("6.3"), null);
+  assert.equal(androidVersionFromName("vT5.1"), null);
+});
+
+test("a source's version list publishes its newest Android release", () => {
+  const parse = createParser({
+    id: "example",
+    romName: "Example",
+    file: "example.json",
+    select: selectors.array,
+    androidVersion: ["supported_versions[].version_code"],
+  });
+  const records = parse(
+    JSON.stringify([
+      {
+        codename: "device",
+        supported_versions: [
+          { version_code: "thirteen" },
+          { version_code: "fourteen" },
+          { version_code: "twelve" },
+        ],
+      },
+    ]),
+  );
+  assert.equal(records[0]?.androidVersion, "14");
 });
 
 test("combined codenames expand to real devices", () => {

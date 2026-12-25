@@ -1,4 +1,8 @@
-import { buildRecord, normalizeDate } from "./adapter.ts";
+import {
+  androidVersionFromName,
+  buildRecord,
+  normalizeDate,
+} from "./adapter.ts";
 import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "superioros";
@@ -9,7 +13,11 @@ const BRANCH = "fourteen";
 interface SuperiorDevice {
   file?: string;
   raw?: {
-    response?: Array<{ device_name?: string; datetime?: unknown }>;
+    response?: Array<{
+      device_name?: string;
+      datetime?: unknown;
+      version?: unknown;
+    }>;
   };
 }
 
@@ -34,6 +42,7 @@ export function parseSuperiorOS(raw: string): NormalizedRomDevice[] {
           name: name.trim(),
           referenceUrl: `https://github.com/${REPO}/blob/${BRANCH}/${file}`,
           buildDate: normalizeDate(newest?.datetime),
+          androidVersion: androidVersionFromName(newest?.version),
         }),
       );
     }

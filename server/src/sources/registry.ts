@@ -67,25 +67,36 @@ export const EXPECTED_FIELDS: Record<
   string,
   Partial<Record<PublishedFact, boolean>>
 > = {
+  "2by2.json": { androidVersion: true },
   "alphadroid.json": {
     buildDate: true,
     securityPatch: true,
     androidVersion: true,
   },
+  "aospextended.json": { androidVersion: true },
   "baikalos.json": { buildDate: true, buildKind: true },
   "calyxos.html": { buildDate: true },
-  "candyroms.json": { buildDate: true, buildKind: true },
+  "candyroms.json": {
+    buildDate: true,
+    buildKind: true,
+    androidVersion: true,
+  },
   "carbon.html": { buildDate: true },
   "crdroid.json": {
     buildDate: true,
     securityPatch: true,
     androidVersion: true,
   },
-  "derpfest.json": { buildDate: true, buildKind: true },
+  "derpfest.json": {
+    buildDate: true,
+    buildKind: true,
+    androidVersion: true,
+  },
   "eos.json": { lifecycle: true },
   "evolutionx.json": { buildDate: true },
   "grapheneos.json": { buildDate: true, securityPatch: true },
   "halogenos.html": { buildDate: true },
+  "iode.html": { androidVersion: true },
   "lineageos.json": {
     buildDate: true,
     securityPatch: true,
@@ -96,12 +107,14 @@ export const EXPECTED_FIELDS: Record<
     securityPatch: true,
     androidVersion: true,
   },
-  "pixelextended.json": { buildDate: true },
-  "pixelos.json": { buildDate: true },
+  "pixelexperience.json": { androidVersion: true },
+  "pixelextended.json": { buildDate: true, androidVersion: true },
+  "pixelos.json": { buildDate: true, androidVersion: true },
   "projectpixelage.json": { buildDate: true, buildKind: true },
-  "superioros.json": { buildDate: true },
+  "superioros.json": { buildDate: true, androidVersion: true },
   "voltageos.json": { buildDate: true },
-  "witaqua.json": { buildDate: true },
+  "waveos.json": { androidVersion: true },
+  "witaqua.json": { buildDate: true, androidVersion: true },
 };
 
 // Facts each snapshot publishes for every record that has a build. Requiring
@@ -109,27 +122,30 @@ export const EXPECTED_FIELDS: Record<
 // fields where a missing value on any built record is breakage. A record
 // without a build has no build metadata by definition, so it is not checked.
 export const COMPLETE_FIELDS: Record<string, readonly PublishedFact[]> = {
+  "2by2.json": ["androidVersion"],
   "alphadroid.json": ["buildDate"],
   "baikalos.json": ["buildDate", "buildKind"],
   "calyxos.html": ["buildDate"],
-  "candyroms.json": ["buildDate", "buildKind"],
+  "candyroms.json": ["buildDate", "buildKind", "androidVersion"],
   "carbon.html": ["buildDate"],
   "crdroid.json": ["buildDate"],
-  "derpfest.json": ["buildDate"],
+  "derpfest.json": ["buildDate", "androidVersion"],
   "eos.json": ["relock"],
   "evolutionx.json": ["buildDate"],
   "grapheneos.json": ["buildDate", "securityPatch"],
   "halogenos.html": ["buildDate"],
-  "iode.html": ["relock"],
+  "iode.html": ["relock", "androidVersion"],
   "lineageos.json": ["buildDate", "securityPatch", "androidVersion"],
   "lineageos-microg.html": ["buildDate"],
   "lunaris.json": ["buildDate"],
-  "pixelextended.json": ["buildDate"],
-  "pixelos.json": ["buildDate"],
+  "pixelexperience.json": ["androidVersion"],
+  "pixelextended.json": ["buildDate", "androidVersion"],
+  "pixelos.json": ["buildDate", "androidVersion"],
   "projectpixelage.json": ["buildDate", "buildKind"],
-  "superioros.json": ["buildDate"],
+  "superioros.json": ["buildDate", "androidVersion"],
   "voltageos.json": ["buildDate"],
-  "witaqua.json": ["buildDate"],
+  "waveos.json": ["androidVersion"],
+  "witaqua.json": ["buildDate", "androidVersion"],
 };
 
 /** `buildKind` is a tri-state, so its presence is a known value, not truthiness. */
@@ -156,6 +172,7 @@ const configs: DeviceSource[] = [
     romName: "PixelExperience",
     file: "pixelexperience.json",
     select: selectors.array,
+    androidVersion: ["supported_versions[].version_code"],
     referencePage: "https://download.pixelexperience.org/{codename}",
   },
   {
@@ -175,6 +192,7 @@ const configs: DeviceSource[] = [
     select: selectors.array,
     name: ["name"],
     brand: ["brand"],
+    androidVersion: ["supported_versions[].version_name"],
     referenceUrl: ["supported_versions[].xda_thread"],
     referencePage:
       "https://github.com/AospExtended/official_devices/blob/main/devices.json",
@@ -258,6 +276,8 @@ const configs: DeviceSource[] = [
     referencePage: "https://derpfest.org/devices-index.json",
     referenceKind: "derived",
     buildDate: ["latest.datetime"],
+    // DerpFest's latest version tracks the Android release (`v17`, `16.2`).
+    androidVersion: ["latest.version"],
     // `latest.romtype` is usually `Official`; a few entries carry a flavour
     // (`Gapps`, `Vanilla`) instead, which is no official/unofficial statement.
     buildKind: ["latest.romtype"],
@@ -332,6 +352,7 @@ const configs: DeviceSource[] = [
     name: ["device_name"],
     referenceUrl: ["forum_url", "xda_thread", "sourceUrl"],
     buildDate: ["datetime"],
+    androidVersion: ["version"],
   },
   {
     id: "pixysos",
@@ -368,6 +389,7 @@ const configs: DeviceSource[] = [
     select: selectors.devices("devices"),
     name: ["name"],
     brand: ["manufacturer"],
+    androidVersion: ["version"],
     referencePage:
       "https://github.com/2by2-Project/android_vendor_2by2-ota/blob/main/devices.json",
   },
@@ -400,6 +422,7 @@ const configs: DeviceSource[] = [
     referencePage:
       "https://github.com/WitAqua/WitAquaOTA/blob/main/data/devices.json",
     buildDate: ["datetime"],
+    androidVersion: ["latestAndroidVersion"],
   },
   {
     id: "genesisos",
@@ -533,6 +556,7 @@ const configs: DeviceSource[] = [
     select: selectors.array,
     name: ["name"],
     brand: ["brand"],
+    androidVersion: ["latest_version"],
     referencePage:
       "https://github.com/Wave-Project/website-api/blob/main/devices.json",
   },

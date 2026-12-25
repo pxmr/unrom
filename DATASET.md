@@ -101,7 +101,15 @@ were the whole.
       metadata's `os_sdk_level` for LineageOS, Lunaris AOSP and AlphaDroid, and
       for crDroid from its OTA JSON or the Android version named on its
       downloads index; published as `build.androidVersion` (`BuildInfo`,
-      OpenAPI 1.11.0). Counts are in [`docs/coverage.md`](./docs/coverage.md).
+      OpenAPI 1.11.0). On 2026-12-25 the survey added the explicit version
+      fields in PixelExperience and AOSPExtended (newest supported version),
+      PixelOS, SuperiorOS, PixelExtended, DerpFest (`latest.version`), iodéOS's
+      device table, CandyROMs, WitAqua, 2by2 and WaveOS, taking coverage from
+      19.7% to 33.7% of mappings. Sources that only encode the version in
+      download filenames (EvolutionX, Project PixelAge), whose `version` field
+      is a ROM version (VoltageOS, AlphaDroid, Lunaris), or that list several
+      supported Android versions per kernel (Kali NetHunter) stay unset.
+      Counts are in [`docs/coverage.md`](./docs/coverage.md).
 - [ ] Define "reach" and instrument it before changing the frontend. The only
       figure today is that under 0.1% of visits reach the data page, which
       measures one page rather than how the data is consumed. Record device→ROM

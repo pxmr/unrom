@@ -1,4 +1,4 @@
-import { buildRecord, str } from "./adapter.ts";
+import { androidVersionFromName, buildRecord, str } from "./adapter.ts";
 import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "iode";
@@ -87,6 +87,10 @@ export function parseIodeHtml(raw: string): NormalizedRomDevice[] {
     );
     const brand = cells[0] ?? "";
     const model = cells[1] ?? "";
+    // Column 4 names the Android release, e.g. `8 (LOS 24, Android 17)`.
+    const androidVersion = androidVersionFromName(
+      cells[3]?.match(/\bAndroid\s+(\d{1,2})\b/i)?.[1],
+    );
     // Column 6 is `Bootloader locked?`; the table's own wording is quoted in
     // the summary so the status is auditable.
     const locked = (cells[5] ?? "").toLowerCase();
@@ -111,6 +115,7 @@ export function parseIodeHtml(raw: string): NormalizedRomDevice[] {
         name,
         brand,
         referenceUrl: SUPPORTED_URL,
+        androidVersion,
         relock:
           locked === "yes"
             ? {

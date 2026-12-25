@@ -1,4 +1,5 @@
 import {
+  androidVersionFromName,
   buildRecord,
   normalizeDate,
   normalizeBuildKind,
@@ -20,6 +21,7 @@ interface RawCandyDevice {
   url?: unknown;
   datetime?: unknown;
   romtype?: unknown;
+  version?: unknown;
 }
 
 /**
@@ -81,6 +83,7 @@ export function parseCandyRoms(raw: string): NormalizedRomDevice[] {
 
     const buildDate = normalizeDate(device.datetime);
     const buildKind = normalizeBuildKind(device.romtype);
+    const androidVersion = androidVersionFromName(device.version);
     const existing = byCodename.get(codename);
     // The roster can list one device twice; the newest build describes it.
     if (existing) {
@@ -90,6 +93,7 @@ export function parseCandyRoms(raw: string): NormalizedRomDevice[] {
       ) {
         existing.buildDate = buildDate;
         existing.buildKind = buildKind;
+        existing.androidVersion = androidVersion;
       }
       continue;
     }
@@ -106,6 +110,7 @@ export function parseCandyRoms(raw: string): NormalizedRomDevice[] {
       referenceKind: folder ? "derived" : "observed",
       buildDate,
       buildKind,
+      androidVersion,
     });
 
     byCodename.set(codename, record);

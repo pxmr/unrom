@@ -238,6 +238,65 @@ export function androidVersionFromSdk(value: unknown): string | null {
   return ANDROID_VERSION_BY_SDK[raw] ?? null;
 }
 
+const ANDROID_VERSION_BY_NAME: Record<string, string> = {
+  ten: "10",
+  eleven: "11",
+  twelve: "12",
+  thirteen: "13",
+  fourteen: "14",
+  fifteen: "15",
+  sixteen: "16",
+  seventeen: "17",
+  eighteen: "18",
+  nineteen: "19",
+  twenty: "20",
+  trece: "13",
+};
+
+/**
+ * Normalize an Android version a source states as a number or release name
+ * (`17`, `v16.2`, `Android 11`, `Thirteen`, `thirteen_plus`). Only call this on
+ * fields known to mean the Android version, not on generic ROM version fields.
+ */
+export function androidVersionFromName(value: unknown): string | null {
+  const raw =
+    typeof value === "number"
+      ? String(value)
+      : typeof value === "string"
+        ? value.trim().toLowerCase()
+        : "";
+  if (!raw) return null;
+
+  const numeric = raw.match(/^(?:android\s+)?v?(\d{1,2})(?:\.\d+)*$/i);
+  if (numeric) {
+    const version = Number(numeric[1]);
+    return version >= 8 && version <= 25 ? String(version) : null;
+  }
+
+  const key = raw.replace(/^android\s+/, "").split(/[\s_-]+/)[0] ?? "";
+  return ANDROID_VERSION_BY_NAME[key] ?? null;
+}
+
+function pickAndroidVersion(
+  device: RawDevice,
+  keys: string[] | undefined,
+): string | null {
+  if (!keys) return null;
+  for (const key of keys) {
+    const value = pluck(device, key);
+    const values = Array.isArray(value) ? value : [value];
+    let latest: string | null = null;
+    for (const item of values) {
+      const version = androidVersionFromName(item);
+      if (version && (!latest || Number(version) > Number(latest))) {
+        latest = version;
+      }
+    }
+    if (latest) return latest;
+  }
+  return null;
+}
+
 /**
  * Normalize a date a source publishes. Accepts `YYYY-MM-DD`, an ISO timestamp,
  * or a Unix timestamp in seconds or milliseconds; anything else is null so a
@@ -317,7 +376,7 @@ export function createParser(
         pick(entry.device, source.securityPatch),
       );
       const androidVersion =
-        pick(entry.device, source.androidVersion) ??
+        pickAndroidVersion(entry.device, source.androidVersion) ??
         androidVersionFromSdk(pick(entry.device, source.androidSdkLevel));
       const buildKind = normalizeBuildKind(
         pick(entry.device, source.buildKind),

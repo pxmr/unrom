@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import type { Mapping } from "@unrom/contract";
 
 import {
+  androidVersionFromName,
   androidVersionFromSdk,
   normalizeBuildKind,
 } from "../sources/adapter.ts";
@@ -307,7 +308,11 @@ async function liveDerpfest(codename: string): Promise<LiveFacts> {
   const index = (await derpfestCenter.value) as {
     devices?: Array<{
       codename?: unknown;
-      latest?: { datetime?: unknown; romtype?: unknown } | null;
+      latest?: {
+        datetime?: unknown;
+        romtype?: unknown;
+        version?: unknown;
+      } | null;
     }>;
   };
   const device = (Array.isArray(index.devices) ? index.devices : []).find(
@@ -320,13 +325,52 @@ async function liveDerpfest(codename: string): Promise<LiveFacts> {
   return {
     date: isoDateFromUnix(latest.datetime),
     securityPatch: null,
-    androidVersion: null,
+    androidVersion: androidVersionFromName(latest.version),
     buildKind: normalizeBuildKind(latest.romtype),
     supported: {
       date: true,
       securityPatch: false,
-      androidVersion: false,
+      androidVersion: true,
       buildKind: true,
+    },
+  };
+}
+
+const pixelExperienceCenter: { value: Promise<unknown> | null } = {
+  value: null,
+};
+
+async function livePixelExperience(codename: string): Promise<LiveFacts> {
+  if (!pixelExperienceCenter.value) {
+    pixelExperienceCenter.value = fetchJson(
+      "https://raw.githubusercontent.com/PixelExperience/official_devices/master/devices.json",
+    );
+  }
+  const devices = (await pixelExperienceCenter.value) as Array<{
+    codename?: unknown;
+    supported_versions?: Array<{ version_code?: unknown }>;
+  }>;
+  const device = (Array.isArray(devices) ? devices : []).find(
+    (entry) =>
+      typeof entry.codename === "string" &&
+      entry.codename.toLowerCase() === codename.toLowerCase(),
+  );
+  if (!device)
+    throw new UnverifiedError(`no live PixelExperience device for ${codename}`);
+  const latest = (device.supported_versions ?? [])
+    .map((version) => androidVersionFromName(version.version_code))
+    .filter((version): version is string => version !== null)
+    .sort((a, b) => Number(b) - Number(a))[0];
+  return {
+    date: null,
+    securityPatch: null,
+    androidVersion: latest ?? null,
+    buildKind: null,
+    supported: {
+      date: false,
+      securityPatch: false,
+      androidVersion: true,
+      buildKind: false,
     },
   };
 }
@@ -453,6 +497,7 @@ function liveSourceSamples(
     "crdroid",
     "alphadroid",
     "derpfest",
+    "pixelexperience",
     "lineageos-microg",
     "projectpixelage",
   ]);
@@ -623,6 +668,7 @@ export async function verifyLiveSamples(
       romId === "crdroid" ||
       romId === "alphadroid" ||
       romId === "derpfest" ||
+      romId === "pixelexperience" ||
       romId === "lineageos-microg" ||
       romId === "projectpixelage";
     if (!supported || !sample.field.startsWith("mapping.")) {
@@ -655,6 +701,8 @@ export async function verifyLiveSamples(
               return liveAlphadroid(codename);
             case "derpfest":
               return liveDerpfest(codename);
+            case "pixelexperience":
+              return livePixelExperience(codename);
             case "lineageos-microg":
               return liveMicrog(codename);
             case "projectpixelage":

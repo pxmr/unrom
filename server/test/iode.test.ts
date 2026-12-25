@@ -46,7 +46,7 @@ test("iodéOS reads the bootloader column as a per-device statement", () => {
   <td class="column-1">${brand}</td>
   <td class="column-2">${model}</td>
   <td class="column-3"></td>
-  <td class="column-4">7</td>
+  <td class="column-4">7 (LOS 23, Android 16)</td>
   <td class="column-5">yes</td>
   <td class="column-6">${locked}</td>
   <td class="column-7">yes</td>
@@ -59,6 +59,7 @@ test("iodéOS reads the bootloader column as a per-device statement", () => {
       row("Xiaomi", "Mi 10 Lite (monet)", "no"),
   );
 
+  assert.equal(records[0]?.androidVersion, "16");
   assert.equal(records[0]?.relock?.status, "supported");
   assert.match(records[0]?.relock?.summary ?? "", /Bootloader locked\? yes/);
   assert.equal(
