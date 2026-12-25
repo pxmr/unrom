@@ -52,6 +52,14 @@ and region, carrier or model variant can change it.
       name and form-factor gates kept 628 catalogue devices (557 phones, 25
       tablets, 46 TVs); the remaining rows stay excluded rather than guessed.
 
+- [x] Continue the Play catalogue brand tier. Mapped 85 brand strings covering
+      every excluded brand with at least 25 groups: 83 new vendors plus
+      ACE France/Global→ace and SPC Mobile→spc. This covered 2,440 more
+      brand+codename groups and added 831 catalogue devices (769 phones, 13
+      tablets, 48 TVs, 1 handheld); the remaining tail is below 25 groups per
+      brand. Existing gates and duplicate policy still apply, and the audit
+      reports no issues.
+
 - [x] Record verified-boot support per device–ROM pair, with a source. The
       statement is curated per project in `server/src/data/verified-boot.ts`,
       like relock: it applies to every pair of the project, and a device rule

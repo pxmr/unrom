@@ -65,6 +65,11 @@ test("the brand map recognises Play catalogue manufacturers and aliases", () => 
   assert.equal(vendorForBrand("iQOO"), "vivo");
   assert.equal(vendorForBrand("Onn (Walmart)"), "walmart");
   assert.equal(vendorForBrand("General Mobile"), "gm");
+  assert.equal(vendorForBrand("ACE France"), "ace");
+  assert.equal(vendorForBrand("ACE (Global)"), "ace");
+  assert.equal(vendorForBrand("SPC Mobile"), "spc");
+  assert.equal(vendorForBrand("Hot Pepper"), "hotpepper");
+  assert.equal(vendorForBrand("ViewSonic"), "viewsonic");
   assert.equal(vendorForBrand("NoSuchBrand"), null);
   assert.equal(vendorName("blu"), "BLU");
   assert.equal(vendorName("skydevices"), "Sky Devices");
