@@ -92,6 +92,26 @@ test("a non-vendor citation is not evidence the vendor stated the date", () => {
   assert.equal(matchVendorSupport(snapshot, "google", "Pixel 9"), null);
 });
 
+test("a reviewed variant alias matches the model entry", () => {
+  const withAlias: VendorSupportSnapshot = {
+    ...snapshot,
+    products: {
+      ...snapshot.products,
+      samsung: [
+        {
+          label: "Galaxy S20 FE",
+          eol: "2025-11-04",
+          link: "https://doc.samsungmobile.com/SM-G781B/XEO/doc.html",
+        },
+      ],
+    },
+  };
+  assert.equal(
+    matchVendorSupport(withAlias, "samsung", "Galaxy S20 FE (Exynos)")?.endsAt,
+    "2025-11-04",
+  );
+});
+
 test("Nokia's own product page supports a model match", () => {
   assert.equal(
     matchVendorSupport(snapshot, "nokia", "Nokia C210")?.endsAt,

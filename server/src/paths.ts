@@ -50,6 +50,10 @@ export const SOURCE_HEALTH_PATH = join(SERVER_ROOT, "source-health.json");
 // Vendor support end dates, fetched from endoflife.date and committed. The build
 // matches them to device names offline; a refresh rewrites the snapshot.
 export const VENDOR_SUPPORT_PATH = join(SERVER_ROOT, "vendor-support.json");
+export const VENDOR_SUPPORT_REPORT_PATH = join(
+  DIST_DIR,
+  "vendor-support-report.json",
+);
 // Commit dates of roster repositories, committed so the build stays offline.
 export const ROSTER_UPDATES_PATH = join(SERVER_ROOT, "roster-updates.json");
 // Manually reviewed sample claims, keyed with a hash so a changed claim expires.

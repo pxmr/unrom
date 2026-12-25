@@ -51,6 +51,30 @@ const VENDOR_DOMAINS: Record<string, string[]> = {
 const STOP_WORDS = new Set(["the", "gen", "generation", "phone"]);
 
 /**
+ * Catalogue names that add a variant qualifier in parentheses while naming the
+ * same model the vendor support entry covers. Only exact, reviewed aliases are
+ * listed; an unknown spelling still falls back to no date.
+ */
+export const VENDOR_SUPPORT_ALIASES: Record<string, Record<string, string>> = {
+  samsung: {
+    "s10 snapdragon": "s10",
+    "s10+ snapdragon": "s10+",
+    "s10e snapdragon": "s10e",
+    "s20 4g 5g": "s20",
+    "s20+ 4g 5g": "s20+",
+    "s20 fe exynos": "s20 fe",
+    "s20 fe 5g snapdragon": "s20 fe 5g",
+    "s5 international 3g": "s5",
+    "tab s5e lte": "tab s5e",
+    "tab s5e wi fi": "tab s5e",
+    "tab s7 lte": "tab s7",
+    "tab s7 wi fi": "tab s7",
+    "tab s7+ lte 5g": "tab s7+",
+    "tab s7+ wi fi": "tab s7+",
+  },
+};
+
+/**
  * The catalogue and endoflife.date spell the same model differently. Remove the
  * vendor prefix and words that carry no model identity; keep `5g`, because a
  * 5G and a non-5G model can have different end dates.
@@ -73,7 +97,10 @@ function normalize(value: string, vendor: string): string {
     .join(" ");
 }
 
-function isVendorLink(vendor: string, link: string | null): link is string {
+export function isVendorSupportLink(
+  vendor: string,
+  link: string | null,
+): link is string {
   if (!link) return false;
   try {
     const host = new URL(link).hostname.toLowerCase();
@@ -83,6 +110,18 @@ function isVendorLink(vendor: string, link: string | null): link is string {
   } catch {
     return false;
   }
+}
+
+export function normalizeVendorSupportName(
+  value: string,
+  vendor: string,
+): string {
+  return normalize(value, vendor);
+}
+
+export function vendorSupportLookupKey(value: string, vendor: string): string {
+  const normalized = normalize(value, vendor);
+  return VENDOR_SUPPORT_ALIASES[vendor]?.[normalized] ?? normalized;
 }
 
 /** The vendors whose snapshots the refresh expects to see. */
@@ -180,14 +219,16 @@ export function matchVendorSupport(
     else byLabel.set(key, [entry]);
   }
 
-  const key = normalize(name, vendor);
+  const key = vendorSupportLookupKey(name, vendor);
   const candidates =
     byLabel.get(key) ??
     (key.endsWith(" 5g") ? byLabel.get(key.slice(0, -3)) : undefined);
   if (!candidates) return null;
 
   // Only a vendor page is evidence that the vendor stated the date.
-  const cited = candidates.filter((entry) => isVendorLink(vendor, entry.link));
+  const cited = candidates.filter((entry) =>
+    isVendorSupportLink(vendor, entry.link),
+  );
   if (cited.length === 0) return null;
 
   const dates = new Set(cited.map((entry) => entry.eol));

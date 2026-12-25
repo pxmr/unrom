@@ -32,17 +32,19 @@ stated support end, matched from the committed `server/vendor-support.json`
 (fetched from endoflife.date) to a device name. Only entries whose citation is
 on the vendor's own domain are published; Pixel is absent because its entries
 cite Wikipedia and Google's policy page states a policy duration rather than a
-per-model end date. 816 devices have a date (Samsung 605, Nokia 103, Motorola
+per-model end date. 830 devices have a date (Samsung 619, Nokia 103, Motorola
 95, OnePlus 8, Fairphone 5). A missing date means untracked, not unsupported,
 and region, carrier or model variant can change it.
 `bash scripts/refresh-data.sh` fetches the snapshot, fails when it is older than
 30 days, and exports the dates in `unrom.json`.
 
-- [ ] Emit a vendor-support match report. 816 devices matched; 61 entries had no
-      vendor link and many Samsung and Motorola labels did not match a catalogue
-      name. Record the near misses and the reason, then curate an alias only
-      where the model is the same. Coverage is the blocker for the long-support
-      and legacy groups, not the field.
+- [x] Emit a vendor-support match report. `npm run vendor:report` writes
+      `server/dist/vendor-support-report.json`: 392 of 581 labels matched, 830
+      devices dated; 59 entries have no vendor link and 130 labels do not match
+      a catalogue name (mostly newer Motorola/Samsung models), with near misses
+      and reasons recorded. Fourteen reviewed Samsung variant aliases were
+      curated where the model is the same; unsupported spelling differences
+      stay unmatched.
 
 - [x] Record verified-boot support per device–ROM pair, with a source. The
       statement is curated per project in `server/src/data/verified-boot.ts`,

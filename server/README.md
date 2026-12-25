@@ -40,6 +40,7 @@ npm run build:data                   # normalize + build SQLite + export JSON
 npm run check:references             # record dead derived references
 npm run check:observed               # probe due observed URLs from the ledger
 npm run roster:updates               # read upstream roster commit dates
+npm run vendor:report                # vendor-support match and near-miss report
 npm run check:sources                # fail on a source that stopped refreshing
 npm run accuracy:audit               # provenance checks + review sample manifest
 npm run accuracy:verify              # also verify samples against live APIs

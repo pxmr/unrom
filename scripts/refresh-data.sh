@@ -195,6 +195,9 @@ done
 log "rebuilding the dataset"
 npm run build:data
 
+log "writing vendor support match report"
+npm run vendor:report
+
 log "regenerating the coverage doc"
 npm run coverage:report
 

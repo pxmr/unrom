@@ -17,6 +17,7 @@
     "check:vendor-support": "node --disable-warning=ExperimentalWarning src/build/check-vendor-support.ts",
     "check:install-guides": "node --disable-warning=ExperimentalWarning src/build/check-install-guides.ts",
     "vendor:support": "node --disable-warning=ExperimentalWarning src/build/fetch-vendor-support.ts",
+    "vendor:report": "node --disable-warning=ExperimentalWarning src/build/vendor-support-report.ts",
     "roster:updates": "node --disable-warning=ExperimentalWarning src/build/fetch-roster-updates.ts",
     "registry:suggest": "node --disable-warning=ExperimentalWarning src/build/registry-suggest.ts",
     "export:json": "node --disable-warning=ExperimentalWarning src/build/export-json.ts",
