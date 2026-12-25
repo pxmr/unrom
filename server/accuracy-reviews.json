@@ -181,6 +181,12 @@
       "reviewedAt": "2026-12-25",
       "note": "Exact name exists in the raw Play catalogue snapshot for coolpad/CoolpadCM001."
     },
+    "device.catalog|idata/iData_50_EEA|": {
+      "claimHash": "d7f3c1cfe9a3778c",
+      "status": "accepted",
+      "reviewedAt": "2026-12-25",
+      "note": "Exact name exists in the raw Play catalogue snapshot for idata/iData_50_EEA."
+    },
     "vendorSupport|nokia/DRD|https://www.nokia.com/phones/en_int/nokia-5-4": {
       "claimHash": "c2642e7ea3ccb2c6",
       "status": "accepted",

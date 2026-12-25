@@ -67,6 +67,13 @@ and region, carrier or model variant can change it.
       brand. Existing gates and duplicate policy still apply, and the audit
       reports no issues.
 
+- [x] Continue the Play catalogue tail (brands with 20-24 groups). Mapped 79
+      brand strings covering 1,722 more groups: 77 new vendors plus MLS
+      Innovation/Making Life Simple→mls and MyPhone (PL)→myphone. This added 699
+      catalogue devices (627 phones, 24 tablets, 48 TVs); four cross-vendor
+      near-collisions were reviewed and accepted in the duplicate policy. The
+      remaining brand tail is below 20 groups per brand.
+
 - [x] Record verified-boot support per device–ROM pair, with a source. The
       statement is curated per project in `server/src/data/verified-boot.ts`,
       like relock: it applies to every pair of the project, and a device rule
