@@ -159,12 +159,13 @@ no flag is `unknown`, not "official". AlphaDroid (36 official) and Lunaris AOSP
 (`userdebug`, `gapps`, `vanilla`, flavours) stay unknown. CandyRoms, DerpFest,
 BaikalOS and Project PixelAge state it from their flags too, iodéOS's
 official supported-devices page separates officially supported models from the
-community's unofficial list (61 official), and /e/OS device pages label each
+community's unofficial list (61 official), /e/OS device pages label each
 build version `(official)` or `(community)` (25 official; community is a
-separate build type and stays unknown). That is 276 official mappings and one
-unofficial (`projectpixelage` on `xiaomi/lancelot`); the other 3,464 are
+separate build type and stays unknown), and AxionOS OTA documents state
+`romtype: OFFICIAL` (61 official). That is 337 official mappings and one
+unofficial (`projectpixelage` on `xiaomi/lancelot`); the other 3,403 are
 unknown. Maintenance/status fields, filenames and roster names are not official
-flags. The official-builds group stays blocked because a 7.4% label would
+flags. The official-builds group stays blocked because a 9.0% label would
 describe a fraction of the catalogue as if it were the whole.
 
 - [ ] Add the remaining device groups. Hardened, relock supported, recently
@@ -188,11 +189,20 @@ describe a fraction of the catalogue as if it were the whole.
       device pages add their `Build versions` label (`A16`, `A15`, ...), taking
       coverage to 46.4% (1,736 of 3,741 mappings). LineageOS for microG adds
       the newest build file's release branch (`18.1` through `24.0`) mapped to
-      its Android version, taking coverage to 58.7% (2,195 of 3,741 mappings).
-      Sources whose `version` field is a ROM version (VoltageOS, AlphaDroid,
-      Lunaris) or that list several supported Android versions per kernel (Kali
-      NetHunter) stay unset. Counts are in
+      its Android version, and Project Infinity X's build branch (`17`/`16`)
+      adds its Android version, taking coverage to 61.4% (2,296 of 3,741
+      mappings). Sources whose `version` field is a ROM version (VoltageOS,
+      AlphaDroid, Lunaris) or that list several supported Android versions per
+      kernel (Kali NetHunter) stay unset. Counts are in
       [`docs/coverage.md`](./docs/coverage.md).
+
+Build dates (2026-12-26): AxionOS OTA documents (`datetime`), Black Iron build
+documents (`datetime`), SparkOS device pages (`Latest Release`), Clover device
+pages (`Last build`) and Project Infinity X build documents (`timestamp`) add
+per-device dates, taking coverage to 55.0% (2,057 of 3,741 mappings). The
+remaining zero-date rosters publish no date in their source; Nameless AOSP/CLO
+device folders expose dates only through SourceForge's rate-limited RSS.
+
 - [ ] Define "reach" and instrument it before changing the frontend. The only
       figure today is that under 0.1% of visits reach the data page, which
       measures one page rather than how the data is consumed. Record device→ROM

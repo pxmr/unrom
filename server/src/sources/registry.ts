@@ -11,6 +11,7 @@ import { parseCalyxOS } from "./calyxos.ts";
 import { parseCandyRoms } from "./candyroms.ts";
 import { parseCarbonRom } from "./carbon.ts";
 import { parseCipheros } from "./cipheros.ts";
+import { parseClover } from "./clover.ts";
 import { parseArrowOS } from "./arrowos.ts";
 import { parseEos, parseFrozenEos } from "./eos.ts";
 import { parseEvolutionX } from "./evolutionx.ts";
@@ -26,6 +27,7 @@ import { parseNamelessAosp } from "./nameless-aosp.ts";
 import { parsePixelExperience } from "./pixelexperience.ts";
 import { parsePixelOS } from "./pixelos.ts";
 import { parseProjectBlaze } from "./project-blaze.ts";
+import { parseProjectInfinityX } from "./projectinfinityx.ts";
 import { parseRisingOS } from "./risingos.ts";
 import { parseSparkOS } from "./sparkos.ts";
 import { parseSuperiorOS } from "./superioros.ts";
@@ -100,9 +102,10 @@ export const EXPECTED_FIELDS: Record<
   "afterlifeos.json": { lifecycle: true },
   "aospextended.json": { androidVersion: true },
   "awakenos.json": { lifecycle: true },
-  "axionos.json": { lifecycle: true },
+  "axionos.json": { buildDate: true, buildKind: true, lifecycle: true },
   "axp-os.json": { androidVersion: true, relock: true },
   "baikalos.json": { buildDate: true, buildKind: true },
+  "blackiron.json": { buildDate: true },
   "calyxos.html": { buildDate: true },
   "candyroms.json": {
     buildDate: true,
@@ -112,7 +115,7 @@ export const EXPECTED_FIELDS: Record<
   "carbon.html": { buildDate: true },
   "catalyst.json": { lifecycle: true },
   "cipheros.html": { buildDate: true, androidVersion: true },
-  "clover.json": { lifecycle: true },
+  "clover.json": { buildDate: true, lifecycle: true },
   "crdroid.json": {
     buildDate: true,
     securityPatch: true,
@@ -162,12 +165,13 @@ export const EXPECTED_FIELDS: Record<
   "pixelstar.json": { lifecycle: true },
   "pixysos.json": { lifecycle: true },
   "sakura.json": { lifecycle: true },
+  "projectinfinityx.json": { buildDate: true, androidVersion: true },
   "projectpixelage.json": {
     buildDate: true,
     buildKind: true,
     androidVersion: true,
   },
-  "sparkos.html": { lifecycle: true },
+  "sparkos.html": { buildDate: true, lifecycle: true },
   "superioros.json": { buildDate: true, androidVersion: true },
   "tequila.json": { lifecycle: true },
   "voltageos.json": { buildDate: true },
@@ -294,27 +298,6 @@ const configs: DeviceSource[] = [
     brand: ["brand"],
     referenceUrl: ["downloadUrl"],
     referencePage: "https://cherishos.com/devices/{codename}",
-  },
-  {
-    id: "clover",
-    romName: "Clover",
-    file: "clover.json",
-    select: selectors.array,
-    name: ["name"],
-    brand: ["brand"],
-    referencePage: "https://thecloverproject.com/download/{codename}",
-    lifecycle: {
-      field: "status",
-      sourceUrl:
-        "https://github.com/The-Clover-Project/TheCloverProject.com/blob/main/data/devices.json",
-      values: {
-        stable: { status: "supported", summary: "Stable" },
-        discontinued: { status: "unsupported", summary: "Discontinued" },
-      },
-    },
-    // The roster spells this device `Asteroids`, but the site's route is
-    // lowercase: the capitalized URL 404s and the reference check dropped it.
-    codenameCorrections: { Asteroids: "asteroids" },
   },
   {
     id: "corvusos",
@@ -483,14 +466,6 @@ const configs: DeviceSource[] = [
         deprecated: { status: "unsupported", summary: "deprecated" },
       },
     },
-  },
-  {
-    id: "projectinfinityx",
-    romName: "Project Infinity X",
-    file: "projectinfinityx.json",
-    select: selectors.array,
-    name: ["devicemodel"],
-    referencePage: "https://projectinfinity-x.com/downloads/{codename}",
   },
   {
     id: "projectpixelage",
@@ -784,6 +759,18 @@ const specialSources: SourceAdapter[] = [
     romName: "CalyxOS",
     file: "calyxos.html",
     parse: parseCalyxOS,
+  },
+  {
+    id: "clover",
+    romName: "Clover",
+    file: "clover.json",
+    parse: parseClover,
+  },
+  {
+    id: "projectinfinityx",
+    romName: "Project Infinity X",
+    file: "projectinfinityx.json",
+    parse: parseProjectInfinityX,
   },
   {
     id: "arrowos",

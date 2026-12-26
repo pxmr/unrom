@@ -13,13 +13,60 @@ interface Device {
   status?: unknown;
 }
 
+interface BuildEntry {
+  codename?: unknown;
+  buildDate?: unknown;
+  buildKind?: unknown;
+}
+
 /**
  * `api/downloads.json` is generated from the project's device registry. It
  * carries one entry per device with its own `active`/`inactive` status; only
- * active devices are current official builds.
+ * active devices are current official builds. The fetcher also stores each
+ * active device's newest OTA document metadata (date and build kind).
  */
 export function parseAxionOs(raw: string): NormalizedRomDevice[] {
-  const data = JSON.parse(raw) as { devices?: unknown };
+  const parsed = JSON.parse(raw) as unknown;
+  let data: { devices?: unknown };
+  const builds = new Map<
+    string,
+    {
+      buildDate: string;
+      buildKind: "official" | "unofficial" | "unknown";
+    }
+  >();
+
+  if (
+    parsed &&
+    typeof parsed === "object" &&
+    typeof (parsed as { roster?: unknown }).roster === "string"
+  ) {
+    const snapshot = parsed as { roster: string; builds?: unknown };
+    data = JSON.parse(snapshot.roster) as { devices?: unknown };
+    for (const entry of Array.isArray(snapshot.builds) ? snapshot.builds : []) {
+      if (!entry || typeof entry !== "object") continue;
+      const item = entry as BuildEntry;
+      if (
+        typeof item.codename !== "string" ||
+        typeof item.buildDate !== "string"
+      ) {
+        continue;
+      }
+      const buildKind =
+        item.buildKind === "official" ||
+        item.buildKind === "unofficial" ||
+        item.buildKind === "unknown"
+          ? item.buildKind
+          : "unknown";
+      builds.set(item.codename, {
+        buildDate: item.buildDate,
+        buildKind,
+      });
+    }
+  } else {
+    data = (parsed ?? {}) as { devices?: unknown };
+  }
+
   const devices = Array.isArray(data.devices) ? data.devices : [];
 
   const records: NormalizedRomDevice[] = [];
@@ -39,6 +86,7 @@ export function parseAxionOs(raw: string): NormalizedRomDevice[] {
       summary: "active",
       sourceUrl: ROSTER,
     };
+    const build = builds.get(codename);
 
     records.push(
       buildRecord({
@@ -49,6 +97,8 @@ export function parseAxionOs(raw: string): NormalizedRomDevice[] {
         brand: str(device.brand),
         referenceUrl: `https://www.axionos.org/download/${codename}`,
         referenceKind: "derived",
+        buildDate: build?.buildDate ?? null,
+        buildKind: build?.buildKind ?? "unknown",
         lifecycle,
       }),
     );

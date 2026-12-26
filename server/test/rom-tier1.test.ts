@@ -94,3 +94,24 @@ test("Clover builds the site's lowercase route for Asteroids", () => {
     "https://thecloverproject.com/download/asteroids",
   );
 });
+
+test("Clover attaches the site's last build date", () => {
+  const records = parseSource(
+    "clover.json",
+    JSON.stringify({
+      roster: JSON.stringify([
+        { codename: "cancunf", name: "Moto G54", brand: "Motorola" },
+        { codename: "pong", name: "Nothing Phone 2", brand: "Nothing" },
+      ]),
+      releases: [
+        { codename: "cancunf", release: "10 Jun 2026" },
+        { codename: "pong", release: "20 Sept 2025" },
+      ],
+    }),
+  );
+
+  assert.deepEqual(
+    records.map((record) => record.buildDate),
+    ["2026-06-10", "2025-09-20"],
+  );
+});

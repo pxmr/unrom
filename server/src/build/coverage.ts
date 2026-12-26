@@ -38,7 +38,10 @@ export async function renderCoverage(
 ): Promise<string> {
   const { roms, mappings } = dataset;
 
-  const withDate = mappings.filter((mapping) => mapping.build !== null);
+  const withDate = mappings.filter(
+    (mapping) =>
+      mapping.build?.date !== null && mapping.build?.date !== undefined,
+  );
   const withAndroidVersion = mappings.filter((mapping) =>
     Boolean(mapping.build?.androidVersion),
   );
@@ -53,7 +56,7 @@ export async function renderCoverage(
   );
   const evidence = mappings.filter(
     (mapping) =>
-      mapping.build !== null ||
+      (mapping.build?.date !== null && mapping.build?.date !== undefined) ||
       mapping.relock !== null ||
       mapping.verifiedBoot !== null,
   );

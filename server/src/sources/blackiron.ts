@@ -1,4 +1,4 @@
-import { buildRecord } from "./adapter.ts";
+import { buildRecord, normalizeDate } from "./adapter.ts";
 import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "black-iron-project";
@@ -35,12 +35,19 @@ export function parseBlackIron(raw: string): NormalizedRomDevice[] {
     if (!codename || seen.has(codename)) continue;
     seen.add(codename);
 
+    const rawDatetime = text.match(/"datetime"\s*:\s*"?([^",\s}]+)/)?.[1];
+    const buildDate =
+      rawDatetime && /^\d{8}$/.test(rawDatetime)
+        ? `${rawDatetime.slice(0, 4)}-${rawDatetime.slice(4, 6)}-${rawDatetime.slice(6, 8)}`
+        : normalizeDate(rawDatetime);
+
     records.push(
       buildRecord({
         romId: ROM_ID,
         romName: ROM_NAME,
         codename,
         referenceUrl: `https://github.com/Black-Iron-Project/OTA/blob/z16/${path}`,
+        buildDate,
       }),
     );
   }

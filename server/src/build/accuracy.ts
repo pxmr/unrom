@@ -1124,7 +1124,7 @@ export function auditAccuracy(input: AccuracyInput): AccuracyReport {
     evidence: {
       count: dataset.mappings.filter(
         (mapping) =>
-          mapping.build !== null ||
+          Boolean(mapping.build?.date) ||
           mapping.relock !== null ||
           mapping.verifiedBoot !== null,
       ).length,
