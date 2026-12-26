@@ -1,7 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import { useLoaderData } from "react-router";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ROM_LOGOS, ROM_MARKS } from "@/components/RomPhone";
+import { ROM_COLOR_MARKS, ROM_LOGOS, ROM_MARKS } from "@/components/RomPhone";
 import { RomMark } from "@/components/RomMark";
 import { StatusPill } from "@/components/StatusPill";
 import { Badge } from "@/components/ui/badge";
@@ -192,13 +192,21 @@ export default function RomRoute() {
           </div>
         </div>
 
-        {mark && (
-          <RomMark
-            id={rom.id}
-            src={mark}
-            className="order-last h-24 w-60 self-end sm:absolute sm:top-1/2 sm:right-6 sm:order-none sm:h-24 sm:w-40 sm:-translate-y-1/2 md:h-28 md:w-56"
-          />
-        )}
+        {mark &&
+          (ROM_COLOR_MARKS.has(rom.id) ? (
+            <img
+              src={mark}
+              alt=""
+              aria-hidden="true"
+              className="order-last h-24 w-24 self-end object-contain sm:absolute sm:top-1/2 sm:right-8 sm:order-none sm:-translate-y-1/2 md:h-28 md:w-28"
+            />
+          ) : (
+            <RomMark
+              id={rom.id}
+              src={mark}
+              className="order-last h-24 w-60 self-end sm:absolute sm:top-1/2 sm:right-6 sm:order-none sm:h-24 sm:w-40 sm:-translate-y-1/2 md:h-28 md:w-56"
+            />
+          ))}
       </div>
 
       <div className="-mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">

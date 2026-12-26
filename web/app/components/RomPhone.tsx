@@ -41,6 +41,12 @@ export const ROM_MARKS: Record<string, string> = {
 };
 
 /**
+ * Illustrated marks that lose their identity when reduced to a one-colour
+ * silhouette; the ROM banner keeps them in their published colours.
+ */
+export const ROM_COLOR_MARKS = new Set(["axp-os"]);
+
+/**
  * The phone used by the home hero and ROM pages. Device geometry, not a UI
  * surface, so the radii and shadow sit outside the interface's shape scale.
  */
