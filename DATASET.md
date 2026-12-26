@@ -203,6 +203,13 @@ per-device dates, taking coverage to 55.0% (2,057 of 3,741 mappings). The
 remaining zero-date rosters publish no date in their source; Nameless AOSP/CLO
 device folders expose dates only through SourceForge's rate-limited RSS.
 
+Security patch (2026-12-26): only LineageOS (`os_patch_level`), crDroid
+(`os_patch_level`), Lunaris AOSP (`os_patch_level`), GrapheneOS (release notes)
+and AlphaDroid (`os_patch_level`) publish an explicit patch level; the other
+sources' snapshots and upstream OTA/build documents do not state one. Coverage
+stays 540 of 3,741 mappings (14.4%); a missing patch is not inferred from the
+build date.
+
 - [ ] Define "reach" and instrument it before changing the frontend. The only
       figure today is that under 0.1% of visits reach the data page, which
       measures one page rather than how the data is consumed. Record device→ROM
