@@ -250,14 +250,6 @@ input[type="search"]::-webkit-search-decoration {
     @apply divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card;
   }
 
-  /* The ranking list is long; let the browser skip layout and paint for cards
-     that are off-screen. Browsers without `content-visibility` render them
-     normally, so this is purely an enhancement. */
-  .device-card {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 190px;
-  }
-
   /* Vendor cards keep each brand's hue but take the palette's lightness and
      chroma, so eight brands in a grid still read as one warm surface system.
      The hue is set per vendor below; the fallback is the unrom green. */

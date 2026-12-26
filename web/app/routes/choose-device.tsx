@@ -652,7 +652,7 @@ const DeviceGroupCard = memo(function DeviceGroupCard({
       className={
         visibleRows === 0
           ? "hidden"
-          : "device-card flex flex-col gap-3 rounded-2xl border border-border bg-card p-5"
+          : "flex flex-col gap-3 rounded-2xl border border-border bg-card p-5"
       }
     >
       <Link

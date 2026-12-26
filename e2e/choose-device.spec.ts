@@ -306,6 +306,24 @@ test("the ranking text is at least 14px", async ({ page }) => {
   }
 });
 
+test("the pair list keeps a stable height while scrolling", async ({
+  page,
+}) => {
+  await page.goto("/choose-device");
+  const list = page.getByRole("list", {
+    name: "Devices with documented support",
+  });
+  const before = await list.evaluate(
+    (element) => element.getBoundingClientRect().height,
+  );
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(100);
+  const after = await list.evaluate(
+    (element) => element.getBoundingClientRect().height,
+  );
+  expect(after).toBe(before);
+});
+
 test("the API orders by hardened, then recency, then relock", async ({
   request,
 }) => {
