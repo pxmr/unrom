@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { parseEos, parseEosHtml, parseFrozenEos } from "../src/sources/eos.ts";
+import {
+  eosInstallUnlock,
+  parseEos,
+  parseEosHtml,
+  parseFrozenEos,
+} from "../src/sources/eos.ts";
 
 test("/e/OS parses the official devices table", () => {
   const records = parseEosHtml(`
@@ -113,6 +118,108 @@ test("/e/OS attaches each device page's relock statement", () => {
     "https://doc.e.foundation/devices/cheetah",
   );
   assert.equal(line("cheetah")?.lifecycle, null);
+});
+
+test("/e/OS attaches each install guide's unlock statement", () => {
+  const page = `
+<tr data-device-type=phone>
+  <td class=brand data-label=Brand>Fairphone</td>
+  <td data-label=Name><a href=FP3/>Fairphone 3</a><span class=chip>FP3</span></td>
+</tr>
+<tr data-device-type=phone>
+  <td class=brand data-label=Brand>Asus</td>
+  <td data-label=Name><a href=X00TD/>Zenfone Max Pro M1</a><span class=chip>X00TD</span></td>
+</tr>`;
+
+  const records = parseEos(
+    JSON.stringify({
+      page,
+      relock: [],
+      unlock: [
+        {
+          codename: "FP3",
+          status: "supported",
+          summary:
+            "/e/OS install guide provides bootloader unlock instructions for this device.",
+          sourceUrl: "https://doc.e.foundation/devices/FP3/install",
+          guideUrl: null,
+        },
+        {
+          codename: "X00TD",
+          status: "conditional",
+          summary:
+            "/e/OS install guide warns the ASUS bootloader unlock app service is not functional and the instructions may not work.",
+          sourceUrl: "https://doc.e.foundation/devices/X00TD/install",
+          guideUrl: null,
+        },
+      ],
+    }),
+  );
+
+  const line = (codename: string) =>
+    records.find((record) => record.codename === codename);
+  assert.deepEqual(line("FP3")?.bootloaderUnlock, {
+    status: "supported",
+    summary:
+      "/e/OS install guide provides bootloader unlock instructions for this device.",
+    sourceName: "/e/OS install guide",
+    sourceUrl: "https://doc.e.foundation/devices/FP3/install",
+    guideUrl: null,
+  });
+  assert.equal(line("X00TD")?.bootloaderUnlock?.status, "conditional");
+});
+
+test("/e/OS reads only explicit unlock statements from install guides", () => {
+  const sourceUrl = "https://doc.e.foundation/devices/x/install";
+  const status = (html: string) => eosInstallUnlock(html, sourceUrl)?.status;
+
+  assert.equal(
+    status(
+      "<p>Now type the following command to unlock the bootloader: <code>fastboot flashing unlock</code></p>",
+    ),
+    "supported",
+  );
+  assert.equal(
+    status("<p>Run the Mi Unlock app and follow its instructions.</p>"),
+    "supported",
+  );
+  assert.equal(
+    status(
+      "<p>Please note ASUS bootloader unlock App service are not functional for the past couple of months.</p>",
+    ),
+    "conditional",
+  );
+  assert.equal(
+    status(
+      "<p>Caution: Please note LG has stopped officially supporting the unlocking of its bootloader.</p>",
+    ),
+    "conditional",
+  );
+  assert.equal(
+    status(
+      "<p>An official method of unlocking the bootloader is not available, but there may be some unofficial methods available.</p>",
+    ),
+    "conditional",
+  );
+  assert.equal(
+    status(
+      "<p>Check rooting status - you can only continue if it says Bootloader unlock allowed: Yes.</p>",
+    ),
+    "conditional",
+  );
+  assert.equal(
+    status(
+      "<h2>Unlocking the bootloader</h2><p>Enable OEM unlock in Developer options.</p>",
+    ),
+    undefined,
+  );
+  assert.equal(
+    eosInstallUnlock(
+      "<h2>Unlocking the bootloader</h2><p>Enable OEM unlock in Developer options.</p>",
+      sourceUrl,
+    ),
+    null,
+  );
 });
 
 test("/e/OS frozen branch snapshots stay provenance only", () => {

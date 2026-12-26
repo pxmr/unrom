@@ -1,3 +1,4 @@
+import { eosInstallUnlock } from "../../sources/eos.ts";
 import { fetchText, mapLimit } from "./util.ts";
 
 const BASE_URL = "https://doc.e.foundation/devices";
@@ -10,11 +11,20 @@ interface RelockEntry {
   verifiedAt: string;
 }
 
+interface UnlockEntry {
+  codename: string;
+  status: "supported" | "conditional" | "unsupported" | "unknown";
+  summary: string;
+  sourceUrl: string;
+  guideUrl: string | null;
+}
+
 /**
  * The devices index lists the current roster; each device page states whether
  * its bootloader can be locked again after /e/OS is installed ("Bootloader
- * lockable" / "Bootloader not lockable"). That statement is per device, so it
- * is fetched per device.
+ * lockable" / "Bootloader not lockable"), and each device's install guide has
+ * the device-scoped unlocking steps and caveats. Both statements are per
+ * device, so they are fetched per device.
  */
 export async function listDevices(): Promise<string | Error> {
   try {
@@ -28,35 +38,53 @@ export async function listDevices(): Promise<string | Error> {
       ),
     ];
 
-    const relock = await mapLimit(codenames, 6, async (codename) => {
+    const statements = await mapLimit(codenames, 6, async (codename) => {
       const sourceUrl = `${BASE_URL}/${encodeURIComponent(codename)}`;
-      const html = await fetchText(sourceUrl);
+      const installUrl = `${sourceUrl}/install`;
+      const [html, installHtml] = await Promise.all([
+        fetchText(sourceUrl),
+        fetchText(installUrl).catch(() => null),
+      ]);
       const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+
+      let relock: RelockEntry | null = null;
       if (/Bootloader not lockable/i.test(text)) {
-        return {
+        relock = {
           codename,
           status: "unsupported",
           summary:
             '/e/OS lists the bootloader as "not lockable" for this device.',
           sourceUrl,
           verifiedAt,
-        } satisfies RelockEntry;
-      }
-      if (/Bootloader lockable/i.test(text)) {
-        return {
+        };
+      } else if (/Bootloader lockable/i.test(text)) {
+        relock = {
           codename,
           status: "supported",
           summary: '/e/OS lists the bootloader as "lockable" for this device.',
           sourceUrl,
           verifiedAt,
-        } satisfies RelockEntry;
+        };
       }
-      return null;
+
+      const unlockStatement = installHtml
+        ? eosInstallUnlock(installHtml, installUrl)
+        : null;
+      const unlock: UnlockEntry | null = unlockStatement
+        ? { codename, ...unlockStatement }
+        : null;
+
+      return { relock, unlock };
     });
 
     return JSON.stringify({
       page,
-      relock: relock.filter((entry): entry is RelockEntry => entry !== null),
+      relock: statements
+        .map((entry) => entry.relock)
+        .filter((entry): entry is RelockEntry => entry !== null),
+      unlock: statements
+        .map((entry) => entry.unlock)
+        .filter((entry): entry is UnlockEntry => entry !== null),
     });
   } catch (error) {
     return new Error(

@@ -67,7 +67,7 @@ test("device rows mark a citation the pipeline derived", async ({ page }) => {
 test("device pages say when no bootloader policy is recorded", async ({
   page,
 }) => {
-  await page.goto("/devices/samsung/beyond2lte");
+  await page.goto("/devices/samsung/GT-B9120");
 
   const policy = page.getByRole("region", { name: "Bootloader unlock" });
   await expect(policy).toBeVisible();
@@ -84,7 +84,10 @@ test("device pages show the vendor bootloader policy", async ({ page }) => {
 
   const policy = page.getByRole("region", { name: "Bootloader unlock" });
   await expect(policy).toBeVisible();
-  await expect(policy.getByText("Supported", { exact: true })).toBeVisible();
+  await expect(policy.getByText("Supported", { exact: true })).toHaveCount(2);
+  await expect(
+    policy.getByText("Vendor policy", { exact: true }),
+  ).toBeVisible();
   await expect(policy.getByText("All models", { exact: true })).toBeVisible();
   await expect(
     policy.getByRole("link", { name: "Official source" }),

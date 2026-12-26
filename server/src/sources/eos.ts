@@ -100,6 +100,116 @@ export function parseEosHtml(raw: string): NormalizedRomDevice[] {
   return records;
 }
 
+export interface EosInstallUnlock {
+  status: "supported" | "conditional" | "unsupported" | "unknown";
+  summary: string;
+  sourceUrl: string;
+  guideUrl: string | null;
+}
+
+function installText(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&rsquo;|&#39;/g, "'")
+    .replace(/&ldquo;|&rdquo;|&quot;|&#34;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&ndash;|&mdash;/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * The per-device install guide has its own "Unlocking the bootloader" section
+ * (or equivalent steps) with device-specific instructions, warnings and
+ * commands. Read only what the guide explicitly says: a missing section stays
+ * null, and a caveat such as ASUS's disabled unlock service or LG's ended
+ * official support is conditional, not supported.
+ */
+export function eosInstallUnlock(
+  html: string,
+  sourceUrl: string,
+): EosInstallUnlock | null {
+  const text = installText(html);
+  const statement = (
+    status: EosInstallUnlock["status"],
+    summary: string,
+  ): EosInstallUnlock => ({
+    status,
+    summary,
+    sourceUrl,
+    guideUrl: null,
+  });
+
+  if (/ASUS bootloader unlock App service are not functional/i.test(text)) {
+    return statement(
+      "conditional",
+      "/e/OS install guide warns the ASUS bootloader unlock app service is not functional and the instructions may not work.",
+    );
+  }
+  if (
+    /LG has stopped officially supporting the unlocking of its bootloader/i.test(
+      text,
+    )
+  ) {
+    return statement(
+      "conditional",
+      "/e/OS install guide notes LG has stopped officially supporting bootloader unlocking.",
+    );
+  }
+  if (
+    /An official method of unlocking the bootloader is not available/i.test(
+      text,
+    )
+  ) {
+    return statement(
+      "conditional",
+      "/e/OS install guide states an official bootloader unlock method is not available, though unofficial methods may exist.",
+    );
+  }
+  if (/Bootloader unlock allowed:\s*Yes/i.test(text)) {
+    return statement(
+      "conditional",
+      "/e/OS install guide requires Bootloader unlock allowed: Yes in the service menu.",
+    );
+  }
+  if (
+    /fastboot\s+oem\s+get_unlock_data/i.test(text) ||
+    /Motorola Support to unlock your bootloader/i.test(text)
+  ) {
+    return statement(
+      "conditional",
+      "/e/OS install guide directs to Motorola's bootloader unlock process; some models have a waiting period or are not supported.",
+    );
+  }
+  if (
+    /\bfastboot\s+(?:flashing unlock(?:_critical)?|oem unlock(?:-go)?(?:\s+[^\s<]+)?|flash unlock\s+\S+|oem nubia_unlock\s+\S+)/i.test(
+      text,
+    ) ||
+    /confirm you want to unlock bootloader|warning in "Download mode" to unlock the bootloader|following instructions will unlock the bootloader/i.test(
+      text,
+    )
+  ) {
+    return statement(
+      "supported",
+      "/e/OS install guide provides bootloader unlock instructions for this device.",
+    );
+  }
+  if (/Mi Unlock app|bootloader should be unlocked/i.test(text)) {
+    return statement(
+      "supported",
+      "/e/OS install guide provides the Mi Unlock procedure for this device.",
+    );
+  }
+  if (/Unlock your bootloader by following/i.test(text)) {
+    return statement(
+      "supported",
+      "/e/OS install guide says to unlock the bootloader by following an external guide.",
+    );
+  }
+  return null;
+}
+
 interface RelockEntry {
   codename?: unknown;
   status?: unknown;
@@ -108,13 +218,26 @@ interface RelockEntry {
   verifiedAt?: unknown;
 }
 
+interface UnlockEntry {
+  codename?: unknown;
+  status?: unknown;
+  summary?: unknown;
+  sourceUrl?: unknown;
+  guideUrl?: unknown;
+}
+
 /**
- * The fetcher stores the devices index plus the relock statement each device
- * page makes. An older snapshot is a bare HTML page with no statements.
+ * The fetcher stores the devices index plus the relock and unlock statements
+ * each device's pages make. An older snapshot is a bare HTML page with no
+ * statements.
  */
 export function parseEos(raw: string): NormalizedRomDevice[] {
   const data: unknown = JSON.parse(raw);
-  const snapshot = (data ?? {}) as { page?: unknown; relock?: unknown };
+  const snapshot = (data ?? {}) as {
+    page?: unknown;
+    relock?: unknown;
+    unlock?: unknown;
+  };
   if (typeof snapshot.page !== "string") return [];
 
   const relock = new Map<
@@ -153,10 +276,54 @@ export function parseEos(raw: string): NormalizedRomDevice[] {
     });
   }
 
+  const unlock = new Map<
+    string,
+    {
+      status: "supported" | "conditional" | "unsupported" | "unknown";
+      summary: string;
+      sourceUrl: string;
+      guideUrl: string | null;
+    }
+  >();
+  for (const entry of Array.isArray(snapshot.unlock) ? snapshot.unlock : []) {
+    if (!entry || typeof entry !== "object") continue;
+    const item = entry as UnlockEntry;
+    const codename = typeof item.codename === "string" ? item.codename : null;
+    const status =
+      item.status === "supported" ||
+      item.status === "conditional" ||
+      item.status === "unsupported" ||
+      item.status === "unknown"
+        ? item.status
+        : null;
+    if (
+      !codename ||
+      !status ||
+      typeof item.summary !== "string" ||
+      typeof item.sourceUrl !== "string"
+    ) {
+      continue;
+    }
+    unlock.set(codename, {
+      status,
+      summary: item.summary,
+      sourceUrl: item.sourceUrl,
+      guideUrl: typeof item.guideUrl === "string" ? item.guideUrl : null,
+    });
+  }
+
   return parseEosHtml(snapshot.page).map((record) => {
-    const statement = relock.get(record.codename);
-    return statement
-      ? normalizedRomDeviceSchema.parse({ ...record, relock: statement })
-      : record;
+    const relockStatement = relock.get(record.codename);
+    const unlockStatement = unlock.get(record.codename);
+    return normalizedRomDeviceSchema.parse({
+      ...record,
+      relock: relockStatement ?? record.relock,
+      bootloaderUnlock: unlockStatement
+        ? {
+            ...unlockStatement,
+            sourceName: "/e/OS install guide",
+          }
+        : record.bootloaderUnlock,
+    });
   });
 }

@@ -24,15 +24,14 @@ code (`server/src/ingest/sources.ts` for fetchers,
       `custom_unlock_cmd` for 101 (`supported`, command quoted in the summary),
       `unlock_bootloader_guide` for 16 (`supported`, guide URL published) and
       `no_oem_unlock_switch: true` for 112 (`conditional`, device-specific method
-      may exist). Missing means no source states one, never that the bootloader
-      is locked. Other checked-in snapshots were surveyed: CalyxOS only notes
-      carrier (Verizon Pixel) unlock prohibitions generically, GrapheneOS only
-      gives a carrier-unlock warning, iodéOS's "Bootloader locked?" column is
-      its relock compatibility field, and /e/OS's bootloader text is relock-only.
-      Vendor policies cover eight vendors (fairphone, google, htc, motorola,
-      nothing, oneplus, sony, xiaomi); Samsung and ASUS still publish no usable
-      policy page. Next: add another per-device project source where one states
-      the fact.
+      may exist). /e/OS device install guides add 283 statements (203
+      `supported`, 80 `conditional` for ASUS's disabled unlock app, LG's ended
+      official support, devices without an official method, Sony's service-menu
+      check, and Motorola's waiting period or eligibility). After merging, the
+      dataset holds 498 device statements; missing means no source states one,
+      never that the bootloader is locked. Vendor policies cover eleven vendors
+      (fairphone, google, htc, huawei, motorola, nothing, oneplus, oppo, realme,
+      sony, xiaomi); Samsung and ASUS still publish no usable policy page.
 
 - [x] Survey vendor-level bootloader-unlock policies for additional vendors.
       Added OPPO and realme as `conditional`/`some`: OPPO's official Deep
@@ -43,13 +42,15 @@ code (`server/src/ingest/sources.ts` for fetchers,
       25 July 2018 and it no longer offers codes. Vivo, TECNO/Infinix, ZTE,
       Nokia and LG publish no usable official policy page and stay uncovered.
 
-- [ ] Find additional project sources for per-device bootloader-unlock
-      statements. Surveyed on 2026-12-26: only LineageOS wiki publishes
-      explicit per-device fields. /e/OS and iodéOS publish relock compatibility
-      only, CalyxOS mentions Verizon Pixel unlocking prohibitions generically
-      and recommends relocking, GrapheneOS documents OEM unlocking generically,
-      and crDroid/BaikalOS `bootloader` fields are empty or point at boot
-      images. Keep missing devices null until a project states the device fact.
+- [x] Find additional project sources for per-device bootloader-unlock
+      statements. Surveyed on 2026-12-26 and added /e/OS install guides: each
+      codename's guide carries device-scoped unlocking steps or warnings (283
+      statements; 190 devices gained a statement beyond LineageOS). iodéOS
+      publishes relock compatibility only, CalyxOS mentions Verizon Pixel
+      unlocking prohibitions generically and recommends relocking, GrapheneOS
+      documents OEM unlocking generically, and crDroid/BaikalOS `bootloader`
+      fields are empty or point at boot images. Devices whose guide has no
+      explicit unlocking section stay null.
 
 Vendor support (2026-12-25): `DeviceDetail.vendorSupport` carries the vendor's
 stated support end, matched from the committed `server/vendor-support.json`
