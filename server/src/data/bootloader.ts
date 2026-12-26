@@ -60,6 +60,21 @@ const POLICY_SEEDS: PolicySeed[] = [
     verifiedAt: "2026-12-25",
   },
   {
+    vendor: "huawei",
+    status: "unsupported",
+    scope: "all",
+    summary:
+      "Huawei terminated its bootloader unlock code service on 25 July 2018 and no longer offers unlock codes for its devices.",
+    conditions: [
+      "Huawei states the unlock code application service ended on 25 July 2018.",
+      "Huawei announced the change on its EMUI site in May 2018.",
+      "Huawei says it no longer has the tools to generate an unlock code.",
+    ],
+    sourceUrl:
+      "https://consumer.huawei.com/en/community/details/Bootloader-unlock-code/topicId_149630",
+    verifiedAt: "2026-12-26",
+  },
+  {
     vendor: "motorola",
     status: "conditional",
     scope: "most",
@@ -99,6 +114,35 @@ const POLICY_SEEDS: PolicySeed[] = [
     ],
     sourceUrl: "https://oneplus.com/us/unlock_token",
     verifiedAt: "2026-11-14",
+  },
+  {
+    vendor: "oppo",
+    status: "conditional",
+    scope: "some",
+    summary:
+      "OPPO runs an official Deep Testing programme that allows bootloader unlocking on selected models sold in mainland China; other models and regions are not covered.",
+    conditions: [
+      "Only the models listed in OPPO's Deep Testing announcement are supported.",
+      "The phone must have launched at least 3 months earlier, have no application in the previous 60 days, be within the quota, be a non-enterprise and non-operator model, and be sold in mainland China.",
+      "Unlocking requires the Deep Testing APK, an OPPO account and an approved application, and wipes user data.",
+      "The announcement was last updated in November 2021; later ColorOS versions may not be supported.",
+    ],
+    sourceUrl: "https://www.oppo.cn/shop/thread-402624020-1",
+    verifiedAt: "2026-12-26",
+  },
+  {
+    vendor: "realme",
+    status: "conditional",
+    scope: "some",
+    summary:
+      "realme publishes bootloader unlock tutorials and Deep Testing tools for selected models in its Community; availability varies by model and region.",
+    conditions: [
+      "Only models with a published unlock tool and tutorial in realme's Community collection are covered.",
+      "Unlocking uses the device-specific Deep Testing APK and an application inside the app rather than a general fastboot command.",
+      "Newer models receive separate tutorial posts; check the Community for the model.",
+    ],
+    sourceUrl: "https://c.realme.com/in/post-details/1248075024070344704",
+    verifiedAt: "2026-12-26",
   },
   {
     vendor: "sony",

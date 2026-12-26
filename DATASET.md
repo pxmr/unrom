@@ -34,16 +34,22 @@ code (`server/src/ingest/sources.ts` for fetchers,
       policy page. Next: add another per-device project source where one states
       the fact.
 
-- [ ] Survey vendor-level bootloader-unlock policies for additional vendors.
-      Candidates include Oppo, Vivo, Realme, Tecno/Infinix, ZTE, Nokia, LG and
-      Huawei. Add a policy only where the vendor publishes explicit unlock
-      terms, with status, scope and official source URL; leave vendors without
-      a usable page uncovered.
+- [x] Survey vendor-level bootloader-unlock policies for additional vendors.
+      Added OPPO and realme as `conditional`/`some`: OPPO's official Deep
+      Testing announcement covers selected mainland-China models with account,
+      quota and approval conditions; realme's Community collection publishes
+      model-specific Deep Testing tools and tutorials. Huawei is `unsupported`/
+      `all`: Huawei Service states the unlock code application service ended on
+      25 July 2018 and it no longer offers codes. Vivo, TECNO/Infinix, ZTE,
+      Nokia and LG publish no usable official policy page and stay uncovered.
 
 - [ ] Find additional project sources for per-device bootloader-unlock
-      statements. Only LineageOS wiki currently publishes explicit per-device
-      fields; survey other project documentation for explicit source-backed
-      statements and keep missing devices null.
+      statements. Surveyed on 2026-12-26: only LineageOS wiki publishes
+      explicit per-device fields. /e/OS and iodéOS publish relock compatibility
+      only, CalyxOS mentions Verizon Pixel unlocking prohibitions generically
+      and recommends relocking, GrapheneOS documents OEM unlocking generically,
+      and crDroid/BaikalOS `bootloader` fields are empty or point at boot
+      images. Keep missing devices null until a project states the device fact.
 
 Vendor support (2026-12-25): `DeviceDetail.vendorSupport` carries the vendor's
 stated support end, matched from the committed `server/vendor-support.json`
