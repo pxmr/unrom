@@ -469,19 +469,7 @@ function PairListView({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        <FilterRow selectedMask={selectedMask} onToggle={toggle} />
-        <details className="text-sm text-muted-foreground">
-          <summary className="w-fit cursor-pointer rounded-sm select-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
-            What do these filters mean?
-          </summary>
-          <p className="mt-2 max-w-[62ch] leading-relaxed">
-            Only properties a project documents count. Missing means not
-            published, not absent. Security patches means the project states its
-            builds include Android Security Bulletin patches.
-          </p>
-        </details>
-      </div>
+      <FilterRow selectedMask={selectedMask} onToggle={toggle} />
       <div className="flex flex-col gap-3">
         {visibleCount === 0 ? (
           <div className="flex flex-col items-center gap-2 py-14 text-center">

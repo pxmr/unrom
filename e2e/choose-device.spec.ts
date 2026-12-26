@@ -150,10 +150,6 @@ test("property pills require every selected property", async ({
       name: /^(Relocking|Verified boot|Security patches|Mitigations)$/,
     }),
   ).toHaveCount(4);
-  await page.getByText("What do these filters mean?").click();
-  await expect(
-    page.getByText(/Missing means not published, not absent/),
-  ).toBeVisible();
   await expect(list.locator("> li:visible")).toHaveCount(deviceCount(relock));
   await expect(list.locator("> li ul > li:visible")).toHaveCount(relock.length);
   await expect(page.getByRole("status")).toHaveText(
