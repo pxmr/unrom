@@ -100,6 +100,44 @@ export function parseEosHtml(raw: string): NormalizedRomDevice[] {
   return records;
 }
 
+export interface EosDeviceVersion {
+  androidVersion: string;
+  buildKind: "official" | "unofficial" | "unknown";
+}
+
+/**
+ * The device page lists its current Android builds as `A16 (community)` or
+ * `A15 (official)`. Read the numeric Android version from that label; a label
+ * `(official)` or `(unofficial)` is the source's own build-kind statement,
+ * while `community` and other labels are not official/unofficial verdicts.
+ */
+export function eosDeviceVersion(html: string): EosDeviceVersion | null {
+  const block = html.match(
+    /<dt>\s*Build versions\s*<\/dt>\s*<dd>([\s\S]*?)<\/dd>/i,
+  )?.[1];
+  if (!block) return null;
+
+  let best: { major: number; kind: EosDeviceVersion["buildKind"] } | null =
+    null;
+  for (const item of block.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)) {
+    const label = installText(item[1]!);
+    const match = label.match(/\bA(\d{1,2})\b/i);
+    if (!match) continue;
+    const major = Number(match[1]);
+    if (!Number.isInteger(major)) continue;
+    const kind = /\(official\)/i.test(label)
+      ? "official"
+      : /\(unofficial\)/i.test(label)
+        ? "unofficial"
+        : "unknown";
+    if (!best || major > best.major) best = { major, kind };
+  }
+
+  return best
+    ? { androidVersion: String(best.major), buildKind: best.kind }
+    : null;
+}
+
 export interface EosInstallUnlock {
   status: "supported" | "conditional" | "unsupported" | "unknown";
   summary: string;
@@ -237,6 +275,7 @@ export function parseEos(raw: string): NormalizedRomDevice[] {
     page?: unknown;
     relock?: unknown;
     unlock?: unknown;
+    versions?: unknown;
   };
   if (typeof snapshot.page !== "string") return [];
 
@@ -312,9 +351,40 @@ export function parseEos(raw: string): NormalizedRomDevice[] {
     });
   }
 
+  const versions = new Map<
+    string,
+    { androidVersion: string; buildKind: EosDeviceVersion["buildKind"] }
+  >();
+  for (const entry of Array.isArray(snapshot.versions)
+    ? snapshot.versions
+    : []) {
+    if (!entry || typeof entry !== "object") continue;
+    const item = entry as {
+      codename?: unknown;
+      androidVersion?: unknown;
+      buildKind?: unknown;
+    };
+    const codename = typeof item.codename === "string" ? item.codename : null;
+    const androidVersion =
+      typeof item.androidVersion === "string"
+        ? item.androidVersion
+        : typeof item.androidVersion === "number"
+          ? String(item.androidVersion)
+          : null;
+    const buildKind =
+      item.buildKind === "official" ||
+      item.buildKind === "unofficial" ||
+      item.buildKind === "unknown"
+        ? item.buildKind
+        : null;
+    if (!codename || !androidVersion || !buildKind) continue;
+    versions.set(codename, { androidVersion, buildKind });
+  }
+
   return parseEosHtml(snapshot.page).map((record) => {
     const relockStatement = relock.get(record.codename);
     const unlockStatement = unlock.get(record.codename);
+    const version = versions.get(record.codename);
     return normalizedRomDeviceSchema.parse({
       ...record,
       relock: relockStatement ?? record.relock,
@@ -324,6 +394,8 @@ export function parseEos(raw: string): NormalizedRomDevice[] {
             sourceName: "/e/OS install guide",
           }
         : record.bootloaderUnlock,
+      androidVersion: version?.androidVersion ?? record.androidVersion,
+      buildKind: version?.buildKind ?? record.buildKind,
     });
   });
 }

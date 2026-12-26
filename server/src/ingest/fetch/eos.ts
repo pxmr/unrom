@@ -1,4 +1,4 @@
-import { eosInstallUnlock } from "../../sources/eos.ts";
+import { eosDeviceVersion, eosInstallUnlock } from "../../sources/eos.ts";
 import { fetchText, mapLimit } from "./util.ts";
 
 const BASE_URL = "https://doc.e.foundation/devices";
@@ -17,6 +17,12 @@ interface UnlockEntry {
   summary: string;
   sourceUrl: string;
   guideUrl: string | null;
+}
+
+interface VersionEntry {
+  codename: string;
+  androidVersion: string;
+  buildKind: "official" | "unofficial" | "unknown";
 }
 
 /**
@@ -74,7 +80,12 @@ export async function listDevices(): Promise<string | Error> {
         ? { codename, ...unlockStatement }
         : null;
 
-      return { relock, unlock };
+      const versionStatement = eosDeviceVersion(html);
+      const version: VersionEntry | null = versionStatement
+        ? { codename, ...versionStatement }
+        : null;
+
+      return { relock, unlock, version };
     });
 
     return JSON.stringify({
@@ -85,6 +96,9 @@ export async function listDevices(): Promise<string | Error> {
       unlock: statements
         .map((entry) => entry.unlock)
         .filter((entry): entry is UnlockEntry => entry !== null),
+      versions: statements
+        .map((entry) => entry.version)
+        .filter((entry): entry is VersionEntry => entry !== null),
     });
   } catch (error) {
     return new Error(

@@ -16,13 +16,13 @@ the property is absent: see the neutrality rule in
 | Devices                                                  | 25,009 |
 | ROM projects                                             | 274    |
 | Device–ROM mappings                                      | 3,741  |
-| Mappings with a build date                               | 2,122  |
-| Mappings with an Android version                         | 1,449  |
+| Mappings with a build date                               | 2,409  |
+| Mappings with an Android version                         | 1,736  |
 | Mappings documenting relock supported                    | 104    |
 | Mappings documenting relock unsupported                  | 317    |
 | Mappings with a verified-boot statement                  | 43     |
 | Mappings with evidence (a date, relock or verified boot) | 2,409  |
-| Mappings whose source states official or unofficial      | 252    |
+| Mappings whose source states official or unofficial      | 277    |
 | Mappings the source marks legacy/unsupported             | 311    |
 
 ## Per ROM

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  eosDeviceVersion,
   eosInstallUnlock,
   parseEos,
   parseEosHtml,
@@ -220,6 +221,65 @@ test("/e/OS reads only explicit unlock statements from install guides", () => {
     ),
     null,
   );
+});
+
+test("/e/OS reads the Android version and explicit build kind from device pages", () => {
+  assert.deepEqual(
+    eosDeviceVersion(
+      "<dt>Build versions</dt><dd><ul><li>A16 (community)</li></ul></dd>",
+    ),
+    { androidVersion: "16", buildKind: "unknown" },
+  );
+  assert.deepEqual(
+    eosDeviceVersion(
+      "<dt>Build versions</dt><dd><ul><li>A15 (official)</li></ul></dd>",
+    ),
+    { androidVersion: "15", buildKind: "official" },
+  );
+  assert.deepEqual(
+    eosDeviceVersion(
+      "<dt>Build versions</dt><dd><ul><li>A14 (community)</li><li>A16 (official)</li></ul></dd>",
+    ),
+    { androidVersion: "16", buildKind: "official" },
+  );
+  assert.deepEqual(
+    eosDeviceVersion(
+      "<dt>Build versions</dt><dd><ul><li>A15 (unofficial)</li></ul></dd>",
+    ),
+    { androidVersion: "15", buildKind: "unofficial" },
+  );
+  assert.equal(eosDeviceVersion("<p>no build versions</p>"), null);
+});
+
+test("/e/OS attaches each device page's version and build kind", () => {
+  const page = `
+<tr data-device-type=phone>
+  <td class=brand data-label=Brand>Fairphone</td>
+  <td data-label=Name><a href=FP5/>Fairphone 5</a><span class=chip>FP5</span></td>
+</tr>
+<tr data-device-type=phone>
+  <td class=brand data-label=Brand>Google</td>
+  <td data-label=Name><a href=felix/>Pixel Fold</a><span class=chip>felix</span></td>
+</tr>`;
+
+  const records = parseEos(
+    JSON.stringify({
+      page,
+      relock: [],
+      unlock: [],
+      versions: [
+        { codename: "FP5", androidVersion: "15", buildKind: "official" },
+        { codename: "felix", androidVersion: "16", buildKind: "unknown" },
+      ],
+    }),
+  );
+
+  const line = (codename: string) =>
+    records.find((record) => record.codename === codename);
+  assert.equal(line("FP5")?.androidVersion, "15");
+  assert.equal(line("FP5")?.buildKind, "official");
+  assert.equal(line("felix")?.androidVersion, "16");
+  assert.equal(line("felix")?.buildKind, "unknown");
 });
 
 test("/e/OS frozen branch snapshots stay provenance only", () => {

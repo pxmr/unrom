@@ -157,12 +157,14 @@ build. It is never inferred from a roster or a filename: a source that publishes
 no flag is `unknown`, not "official". AlphaDroid (36 official) and Lunaris AOSP
 (1 official) state it from the explicit `buildtype` field; its other values
 (`userdebug`, `gapps`, `vanilla`, flavours) stay unknown. CandyRoms, DerpFest,
-BaikalOS and Project PixelAge state it from their flags too, and iodéOS's
+BaikalOS and Project PixelAge state it from their flags too, iodéOS's
 official supported-devices page separates officially supported models from the
-community's unofficial list (61 official). That is 251 official mappings and
-one unofficial (`projectpixelage` on `xiaomi/lancelot`); the other 3,489 are
+community's unofficial list (61 official), and /e/OS device pages label each
+build version `(official)` or `(community)` (25 official; community is a
+separate build type and stays unknown). That is 276 official mappings and one
+unofficial (`projectpixelage` on `xiaomi/lancelot`); the other 3,464 are
 unknown. Maintenance/status fields, filenames and roster names are not official
-flags. The official-builds group stays blocked because a 6.7% label would
+flags. The official-builds group stays blocked because a 7.4% label would
 describe a fraction of the catalogue as if it were the whole.
 
 - [ ] Add the remaining device groups. Hardened, relock supported, recently
@@ -182,10 +184,12 @@ describe a fraction of the catalogue as if it were the whole.
       device table, CandyROMs, WitAqua, 2by2 and WaveOS, AXP.OS's device
       frontmatter (`android_pro` / `android_slim`), CipherOS's embedded build
       data, and the anchored release filename patterns in Evolution X and
-      Project PixelAge, taking coverage from 19.7% to 38.8% of mappings.
-      Sources whose `version` field is a ROM version (VoltageOS, AlphaDroid,
-      Lunaris) or that list several supported Android versions per kernel (Kali
-      NetHunter) stay unset. Counts are in [`docs/coverage.md`](./docs/coverage.md).
+      Project PixelAge, taking coverage from 19.7% to 38.8% of mappings. /e/OS
+      device pages add their `Build versions` label (`A16`, `A15`, ...), taking
+      coverage to 46.4% (1,736 of 3,741 mappings). Sources whose `version` field
+      is a ROM version (VoltageOS, AlphaDroid, Lunaris) or that list several
+      supported Android versions per kernel (Kali NetHunter) stay unset. Counts
+      are in [`docs/coverage.md`](./docs/coverage.md).
 - [ ] Define "reach" and instrument it before changing the frontend. The only
       figure today is that under 0.1% of visits reach the data page, which
       measures one page rather than how the data is consumed. Record device→ROM
