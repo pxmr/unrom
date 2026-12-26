@@ -36,7 +36,7 @@ type PropertyFilter = "relocking" | "verified-boot" | "patches" | "mitigations";
 const PROPERTY_LABELS: Record<PropertyFilter, string> = {
   relocking: "Relocking",
   "verified-boot": "Verified boot",
-  patches: "Patches",
+  patches: "ASB patches",
   mitigations: "Mitigations",
 };
 
@@ -469,7 +469,13 @@ function PairListView({
 
   return (
     <div className="flex flex-col gap-4">
-      <FilterRow selectedMask={selectedMask} onToggle={toggle} />
+      <div className="flex flex-col gap-2">
+        <FilterRow selectedMask={selectedMask} onToggle={toggle} />
+        <p id="property-filter-note" className="text-sm text-muted-foreground">
+          Every selected property must be documented by the project. Missing
+          means not published, not absent.
+        </p>
+      </div>
       <div className="flex flex-col gap-3">
         {visibleCount === 0 ? (
           <div className="flex flex-col items-center gap-2 py-14 text-center">
@@ -505,6 +511,7 @@ function FilterRow({
     <div
       role="group"
       aria-label="Filter by documented property"
+      aria-describedby="property-filter-note"
       className="flex flex-wrap items-center gap-2"
     >
       {PROPERTY_FILTERS.map((property) => (
