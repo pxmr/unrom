@@ -38,7 +38,7 @@ import { VERIFIED_BOOT_RULES, verifiedBootFor } from "../data/verified-boot.ts";
 import { ROM_SOURCE_URLS } from "../data/rom-sources.ts";
 import { ROMS } from "../data/roms.ts";
 import type { RomCatalogEntry } from "../data/roms.ts";
-import { matchVendorSupport } from "../data/vendor-support.ts";
+import { matchVendorSupportForNames } from "../data/vendor-support.ts";
 import type { VendorSupportSnapshot } from "../data/vendor-support.ts";
 import type { SourceHealthEntry } from "../ingest/health.ts";
 import { generateDdl } from "../db/ddl.ts";
@@ -1236,7 +1236,10 @@ export function buildDatabase(
     }
     for (const device of deviceMap.values()) {
       const support = vendorSupport
-        ? matchVendorSupport(vendorSupport, device.vendor, device.name)
+        ? (matchVendorSupportForNames(vendorSupport, device.vendor, [
+            device.name,
+            ...(device.names ?? []),
+          ])?.support ?? null)
         : null;
       tx.insert(devices)
         .values({

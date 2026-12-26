@@ -3,9 +3,8 @@ import { readFile, writeFile } from "node:fs/promises";
 import {
   VENDOR_SUPPORT_VENDORS,
   isVendorSupportLink,
-  matchVendorSupport,
+  matchVendorSupportForNames,
   normalizeVendorSupportName,
-  vendorSupportLookupKey,
   type VendorSupportEntry,
   type VendorSupportSnapshot,
 } from "../data/vendor-support.ts";
@@ -19,6 +18,7 @@ interface DeviceRow {
   vendor: string;
   codename: string;
   name: string | null;
+  names?: string[] | null;
 }
 
 interface NearMiss {
@@ -140,24 +140,12 @@ for (const vendor of VENDOR_SUPPORT_VENDORS) {
   let matchedDevices = 0;
   for (const device of devices) {
     if (!device.name) continue;
-    const match = matchVendorSupport(snapshot, vendor, device.name);
+    const match = matchVendorSupportForNames(snapshot, vendor, [
+      device.name,
+      ...(device.names ?? []),
+    ]);
     if (!match) continue;
-    const key = vendorSupportLookupKey(device.name, vendor);
-    const candidates = byLabel.has(key)
-      ? [key]
-      : key.endsWith(" 5g") && byLabel.has(key.slice(0, -3))
-        ? [key.slice(0, -3)]
-        : [];
-    const label = candidates.find((candidate) =>
-      (byLabel.get(candidate) ?? []).some(
-        (entry) =>
-          isVendorSupportLink(vendor, entry.link) &&
-          entry.eol === match.endsAt &&
-          entry.link === match.sourceUrl,
-      ),
-    );
-    if (!label) continue;
-    matchedLabels.add(label);
+    matchedLabels.add(match.labelKey);
     matchedDevices++;
   }
 

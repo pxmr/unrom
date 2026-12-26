@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   matchVendorSupport,
+  matchVendorSupportForNames,
   auditVendorSupport,
 } from "../src/data/vendor-support.ts";
 import type { VendorSupportSnapshot } from "../src/data/vendor-support.ts";
@@ -116,6 +117,66 @@ test("Nokia's own product page supports a model match", () => {
   assert.equal(
     matchVendorSupport(snapshot, "nokia", "Nokia C210")?.endsAt,
     "2025-09-14",
+  );
+});
+
+test("a device alias can match when its names agree on the date", () => {
+  const withAlias: VendorSupportSnapshot = {
+    ...snapshot,
+    products: {
+      ...snapshot.products,
+      motorola: [
+        {
+          label: "Moto G77 power",
+          eol: "2029-04-30",
+          link: "https://en-us.support.motorola.com/g77-power",
+        },
+        {
+          label: "Moto G34 5G",
+          eol: "2027-01-31",
+          link: "https://en-us.support.motorola.com/g34",
+        },
+        {
+          label: "Moto G45 5G",
+          eol: "2026-09-30",
+          link: "https://en-us.support.motorola.com/g45",
+        },
+      ],
+    },
+  };
+  assert.equal(
+    matchVendorSupportForNames(withAlias, "motorola", [
+      "moto g37j",
+      "moto g77 power",
+    ])?.support.endsAt,
+    "2029-04-30",
+  );
+  assert.equal(
+    matchVendorSupportForNames(withAlias, "motorola", [
+      "Moto G34 5G / G45 5G",
+      "Moto G45 5G",
+    ]),
+    null,
+  );
+});
+
+test("Nokia 9 matches the Nokia 9 Pureview entry", () => {
+  const withNokia: VendorSupportSnapshot = {
+    ...snapshot,
+    products: {
+      ...snapshot.products,
+      nokia: [
+        {
+          label: "Nokia 9 Pureview",
+          eol: "2022-03-01",
+          link: "https://www.nokia.com/phones/en_int/nokia-9-pureview",
+        },
+      ],
+    },
+  };
+  assert.equal(
+    matchVendorSupport(withNokia, "nokia", "Nokia 9")?.endsAt,
+    "2022-03-01",
   );
 });
 

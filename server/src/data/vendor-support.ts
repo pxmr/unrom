@@ -56,6 +56,9 @@ const STOP_WORDS = new Set(["the", "gen", "generation", "phone"]);
  * listed; an unknown spelling still falls back to no date.
  */
 export const VENDOR_SUPPORT_ALIASES: Record<string, Record<string, string>> = {
+  nokia: {
+    "9": "9 pureview",
+  },
   samsung: {
     "s10 snapdragon": "s10",
     "s10+ snapdragon": "s10+",
@@ -194,15 +197,16 @@ export function auditVendorSupport(
   return { ageDays, problems };
 }
 
-/**
- * The matched entry, or null when the name does not match exactly, no entry
- * cites the vendor, or two entries disagree about the date.
- */
-export function matchVendorSupport(
+interface VendorSupportMatch {
+  support: VendorSupport;
+  labelKey: string;
+}
+
+function matchVendorSupportEntry(
   snapshot: VendorSupportSnapshot,
   vendor: string,
   name: string | null,
-): VendorSupport | null {
+): VendorSupportMatch | null {
   if (!name) return null;
   // A name in a non-Latin script is stripped to its digits by the normalizer,
   // which would match the wrong model. Leave it unrecorded.
@@ -220,10 +224,13 @@ export function matchVendorSupport(
   }
 
   const key = vendorSupportLookupKey(name, vendor);
-  const candidates =
-    byLabel.get(key) ??
-    (key.endsWith(" 5g") ? byLabel.get(key.slice(0, -3)) : undefined);
-  if (!candidates) return null;
+  const labelKey = byLabel.has(key)
+    ? key
+    : key.endsWith(" 5g") && byLabel.has(key.slice(0, -3))
+      ? key.slice(0, -3)
+      : null;
+  const candidates = labelKey ? byLabel.get(labelKey) : undefined;
+  if (!candidates || !labelKey) return null;
 
   // Only a vendor page is evidence that the vendor stated the date.
   const cited = candidates.filter((entry) =>
@@ -235,8 +242,59 @@ export function matchVendorSupport(
   if (dates.size !== 1) return null;
 
   return {
-    endsAt: cited[0]!.eol,
-    sourceUrl: cited[0]!.link!,
-    checkedAt: snapshot.fetchedAt.slice(0, 10),
+    labelKey,
+    support: {
+      endsAt: cited[0]!.eol,
+      sourceUrl: cited[0]!.link!,
+      checkedAt: snapshot.fetchedAt.slice(0, 10),
+    },
   };
+}
+
+/**
+ * The matched entry, or null when the name does not match exactly, no entry
+ * cites the vendor, or two entries disagree about the date.
+ */
+export function matchVendorSupport(
+  snapshot: VendorSupportSnapshot,
+  vendor: string,
+  name: string | null,
+): VendorSupport | null {
+  return matchVendorSupportEntry(snapshot, vendor, name)?.support ?? null;
+}
+
+/**
+ * A device can carry several reported model names for one codename (regional
+ * rebrands or a combined `A / B` name). Try each name and accept the match
+ * only when every matching name agrees on the date; a conflict stays null.
+ */
+export function matchVendorSupportForNames(
+  snapshot: VendorSupportSnapshot,
+  vendor: string,
+  names: readonly (string | null | undefined)[],
+): VendorSupportMatch | null {
+  const primary = names[0] ?? null;
+  const primaryMatch = matchVendorSupportEntry(snapshot, vendor, primary);
+  if (primaryMatch) return primaryMatch;
+
+  const candidates = new Set<string>();
+  for (const name of names) {
+    if (!name) continue;
+    candidates.add(name);
+    for (const part of name.split(/\s*[/,]\s*/)) {
+      if (part) candidates.add(part);
+    }
+  }
+  candidates.delete(primary ?? "");
+
+  const matches: VendorSupportMatch[] = [];
+  for (const candidate of candidates) {
+    const match = matchVendorSupportEntry(snapshot, vendor, candidate);
+    if (match) matches.push(match);
+  }
+  if (matches.length === 0) return null;
+
+  const dates = new Set(matches.map((match) => match.support.endsAt));
+  if (dates.size !== 1) return null;
+  return matches[0]!;
 }

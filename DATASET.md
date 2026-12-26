@@ -52,24 +52,25 @@ code (`server/src/ingest/sources.ts` for fetchers,
       fields are empty or point at boot images. Devices whose guide has no
       explicit unlocking section stay null.
 
-Vendor support (2026-12-25): `DeviceDetail.vendorSupport` carries the vendor's
+Vendor support (2026-12-26): `DeviceDetail.vendorSupport` carries the vendor's
 stated support end, matched from the committed `server/vendor-support.json`
 (fetched from endoflife.date) to a device name. Only entries whose citation is
 on the vendor's own domain are published; Pixel is absent because its entries
 cite Wikipedia and Google's policy page states a policy duration rather than a
-per-model end date. 830 devices have a date (Samsung 619, Nokia 103, Motorola
-95, OnePlus 8, Fairphone 5). A missing date means untracked, not unsupported,
+per-model end date. 843 devices have a date (Samsung 622, Nokia 105, Motorola
+103, OnePlus 8, Fairphone 5). A missing date means untracked, not unsupported,
 and region, carrier or model variant can change it.
 `bash scripts/refresh-data.sh` fetches the snapshot, fails when it is older than
 30 days, and exports the dates in `unrom.json`.
 
 - [x] Emit a vendor-support match report. `npm run vendor:report` writes
-      `server/dist/vendor-support-report.json`: 392 of 581 labels matched, 830
-      devices dated; 59 entries have no vendor link and 130 labels do not match
+      `server/dist/vendor-support-report.json`: 402 of 581 labels matched, 843
+      devices dated; 59 entries have no vendor link and 120 labels do not match
       a catalogue name (mostly newer Motorola/Samsung models), with near misses
-      and reasons recorded. Fourteen reviewed Samsung variant aliases were
-      curated where the model is the same; unsupported spelling differences
-      stay unmatched.
+      and reasons recorded. Fourteen reviewed Samsung variant aliases and
+      Nokia 9 → Nokia 9 Pureview were curated where the model is the same;
+      device aliases match only when every matching name agrees on the date,
+      and unsupported spelling differences stay unmatched.
 
 - [x] Add the next Play catalogue brand tier. Mapped 52 brand strings (49 new
       vendors plus iQOO→vivo, Onn (Walmart)→walmart and General Mobile→gm),
