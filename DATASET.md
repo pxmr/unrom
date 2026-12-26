@@ -150,17 +150,19 @@ patches, hardened malloc, a hardened kernel and WebView, so AXP.OS joins
 GrapheneOS in `HARDENED_ROMS`. Null still means no project statement covers the
 pair, not that the capability is absent.
 
-Build kind (2026-12-25): a pair carries the source's own official/unofficial
+Build kind (2026-12-26): a pair carries the source's own official/unofficial
 statement, and the device, compatibility and pair surfaces label an unofficial
 build. It is never inferred from a roster or a filename: a source that publishes
-no flag is `unknown`, not "official". AlphaDroid (27 official) and Lunaris AOSP
-(1 official) were added from the explicit `buildtype` field; its other values
+no flag is `unknown`, not "official". AlphaDroid (36 official) and Lunaris AOSP
+(1 official) state it from the explicit `buildtype` field; its other values
 (`userdebug`, `gapps`, `vanilla`, flavours) stay unknown. CandyRoms, DerpFest,
-BaikalOS and Project PixelAge state it from their flags too — 181 official
-mappings and one unofficial (`projectpixelage` on `xiaomi/lancelot`); the other
-3,507 are unknown. Maintenance/status fields, filenames and roster names are
-not official flags. The official-builds group stays blocked because a 4.9%
-label would describe a fraction of the catalogue as if it were the whole.
+BaikalOS and Project PixelAge state it from their flags too, and iodéOS's
+official supported-devices page separates officially supported models from the
+community's unofficial list (61 official). That is 251 official mappings and
+one unofficial (`projectpixelage` on `xiaomi/lancelot`); the other 3,489 are
+unknown. Maintenance/status fields, filenames and roster names are not official
+flags. The official-builds group stays blocked because a 6.7% label would
+describe a fraction of the catalogue as if it were the whole.
 
 - [ ] Add the remaining device groups. Hardened, relock supported, recently
       updated and with ROMs have dedicated pages under `/device-groups`, and

@@ -38,6 +38,7 @@ test("iodéOS parses the official supported-devices table", () => {
         "https://iode.tech/iodeos-official-supported-devices",
     ),
   );
+  assert.ok(records.every((record) => record.buildKind === "official"));
 });
 
 test("iodéOS reads the bootloader column as a per-device statement", () => {

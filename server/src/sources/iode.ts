@@ -71,7 +71,9 @@ function decode(value: string): string {
 /**
  * The official supported-devices page is a TablePress table: one row per
  * device, with the codename in the last parenthetical of the model cell. The
- * generic GSI row is not a device.
+ * generic GSI row is not a device. The page explicitly separates these
+ * officially supported models from the community's unofficial list, so every
+ * row in this table states an official build.
  *
  * The GitLab release tree only carries the devices with a current build, so
  * this page is the authoritative roster (and the tree remains a fallback for
@@ -115,6 +117,7 @@ export function parseIodeHtml(raw: string): NormalizedRomDevice[] {
         name,
         brand,
         referenceUrl: SUPPORTED_URL,
+        buildKind: "official",
         androidVersion,
         relock:
           locked === "yes"

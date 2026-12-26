@@ -22,7 +22,7 @@ the property is absent: see the neutrality rule in
 | Mappings documenting relock unsupported                  | 317    |
 | Mappings with a verified-boot statement                  | 43     |
 | Mappings with evidence (a date, relock or verified boot) | 2,409  |
-| Mappings whose source states official or unofficial      | 191    |
+| Mappings whose source states official or unofficial      | 252    |
 | Mappings the source marks legacy/unsupported             | 311    |
 
 ## Per ROM

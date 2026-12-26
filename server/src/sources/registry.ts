@@ -129,7 +129,7 @@ export const EXPECTED_FIELDS: Record<
   "genesisos.json": { lifecycle: true },
   "grapheneos.json": { buildDate: true, securityPatch: true },
   "halogenos.html": { buildDate: true },
-  "iode.html": { androidVersion: true },
+  "iode.html": { buildKind: true, androidVersion: true },
   "kraken.json": { lifecycle: true },
   "lineageos.json": {
     buildDate: true,
@@ -190,7 +190,7 @@ export const COMPLETE_FIELDS: Record<string, readonly PublishedFact[]> = {
   "evolutionx.json": ["buildDate", "androidVersion"],
   "grapheneos.json": ["buildDate", "securityPatch"],
   "halogenos.html": ["buildDate"],
-  "iode.html": ["relock", "androidVersion"],
+  "iode.html": ["relock", "buildKind", "androidVersion"],
   "lineageos.json": ["buildDate", "securityPatch", "androidVersion"],
   "lineageos-microg.html": ["buildDate"],
   "lunaris.json": ["buildDate"],
