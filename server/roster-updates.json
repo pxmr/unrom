@@ -1,341 +1,341 @@
 {
-  "generatedAt": "2026-12-25T23:18:17.733Z",
+  "generatedAt": "2026-12-26T13:23:34.060Z",
   "entries": {
     "2by2-project": {
       "repo": "2by2-Project/android_vendor_2by2-ota",
       "url": "https://github.com/2by2-Project/android_vendor_2by2-ota/commits",
       "updatedAt": "2026-06-16",
-      "checkedAt": "2026-12-25T23:18:14.649Z"
+      "checkedAt": "2026-12-26T13:23:30.428Z"
     },
     "afterlifeos": {
       "repo": "AfterlifeOS/device_afterlife_ota",
       "url": "https://github.com/AfterlifeOS/device_afterlife_ota/commits",
       "updatedAt": "2026-05-03",
-      "checkedAt": "2026-12-25T23:18:14.691Z"
+      "checkedAt": "2026-12-26T13:23:30.555Z"
     },
     "aicp": {
       "repo": "AICP/vendor_jenkins",
       "url": "https://github.com/AICP/vendor_jenkins/commits",
       "updatedAt": "2025-11-23",
-      "checkedAt": "2026-12-25T23:18:14.658Z"
+      "checkedAt": "2026-12-26T13:23:30.544Z"
     },
     "aim-rom": {
       "repo": "AIMROM/aimrom.github.io",
       "url": "https://github.com/AIMROM/aimrom.github.io/commits",
       "updatedAt": "2020-04-13",
-      "checkedAt": "2026-12-25T23:18:14.749Z"
+      "checkedAt": "2026-12-26T13:23:30.496Z"
     },
     "alphadroid": {
       "repo": "AlphaDroid-devices/official_devices",
       "url": "https://github.com/AlphaDroid-devices/official_devices/commits",
       "updatedAt": "2026-09-20",
-      "checkedAt": "2026-12-25T23:18:14.679Z"
+      "checkedAt": "2026-12-26T13:23:30.560Z"
     },
     "aosip": {
       "repo": "AOSiP/api",
       "url": "https://github.com/AOSiP/api/commits",
       "updatedAt": "2022-04-04",
-      "checkedAt": "2026-12-25T23:18:14.671Z"
+      "checkedAt": "2026-12-26T13:23:30.520Z"
     },
     "aospextended": {
       "repo": "AospExtended/official_devices",
       "url": "https://github.com/AospExtended/official_devices/commits",
       "updatedAt": "2022-05-18",
-      "checkedAt": "2026-12-25T23:18:14.964Z"
+      "checkedAt": "2026-12-26T13:23:30.813Z"
     },
     "arrowos": {
       "repo": "ArrowOS/arrow_infrastructure_devices",
       "url": "https://github.com/ArrowOS/arrow_infrastructure_devices/commits",
       "updatedAt": "2024-03-28",
-      "checkedAt": "2026-12-25T23:18:14.999Z"
+      "checkedAt": "2026-12-26T13:23:30.919Z"
     },
     "awakenos": {
       "repo": "Project-Awaken/official_devices",
       "url": "https://github.com/Project-Awaken/official_devices/commits",
       "updatedAt": "2024-06-16",
-      "checkedAt": "2026-12-25T23:18:14.992Z"
+      "checkedAt": "2026-12-26T13:23:30.892Z"
     },
     "axionaosp": {
       "repo": "AxionAOSP/official_devices",
       "url": "https://github.com/AxionAOSP/official_devices/commits",
       "updatedAt": "2026-12-25",
-      "checkedAt": "2026-12-25T23:18:14.959Z"
+      "checkedAt": "2026-12-26T13:23:30.923Z"
     },
     "axp-os": {
       "repo": "AXP-OS/axpos-org",
       "url": "https://github.com/AXP-OS/axpos-org/commits",
       "updatedAt": "2026-05-27",
-      "checkedAt": "2026-12-25T23:18:14.967Z"
+      "checkedAt": "2026-12-26T13:23:30.908Z"
     },
     "baikalos": {
       "repo": "BaikalOS/android_vendor_BaikalOTA",
       "url": "https://github.com/BaikalOS/android_vendor_BaikalOTA/commits",
       "updatedAt": "2025-11-07",
-      "checkedAt": "2026-12-25T23:18:15.080Z"
+      "checkedAt": "2026-12-26T13:23:30.959Z"
     },
     "black-iron-project": {
       "repo": "Black-Iron-Project/OTA",
       "url": "https://github.com/Black-Iron-Project/OTA/commits",
       "updatedAt": "2026-05-18",
-      "checkedAt": "2026-12-25T23:18:15.356Z"
+      "checkedAt": "2026-12-26T13:23:31.173Z"
     },
     "blissroms": {
       "repo": "BlissRoms-Devices/official-devices",
       "url": "https://github.com/BlissRoms-Devices/official-devices/commits",
       "updatedAt": "2026-11-18",
-      "checkedAt": "2026-12-25T23:18:15.359Z"
+      "checkedAt": "2026-12-26T13:23:31.315Z"
     },
     "candyroms": {
       "repo": "CandyRoms/official_devices",
       "url": "https://github.com/CandyRoms/official_devices/commits",
       "updatedAt": "2021-10-21",
-      "checkedAt": "2026-12-25T23:18:15.364Z"
+      "checkedAt": "2026-12-26T13:23:31.356Z"
     },
     "catalystos": {
       "repo": "catalyst-android/OTA",
       "url": "https://github.com/catalyst-android/OTA/commits",
       "updatedAt": "2023-04-25",
-      "checkedAt": "2026-12-25T23:18:15.368Z"
+      "checkedAt": "2026-12-26T13:23:31.406Z"
     },
     "clover": {
       "repo": "The-Clover-Project/TheCloverProject.com",
       "url": "https://github.com/The-Clover-Project/TheCloverProject.com/commits",
       "updatedAt": "2026-09-15",
-      "checkedAt": "2026-12-25T23:18:15.365Z"
+      "checkedAt": "2026-12-26T13:23:31.362Z"
     },
     "corvusos": {
       "repo": "CorvusRom-Devices/jenkins",
       "url": "https://github.com/CorvusRom-Devices/jenkins/commits",
       "updatedAt": "2022-11-27",
-      "checkedAt": "2026-12-25T23:18:15.380Z"
+      "checkedAt": "2026-12-26T13:23:31.365Z"
     },
     "crdroid": {
       "repo": "crdroidandroid/android_vendor_crDroidOTA",
       "url": "https://github.com/crdroidandroid/android_vendor_crDroidOTA/commits",
       "updatedAt": "2026-12-25",
-      "checkedAt": "2026-12-25T23:18:15.668Z"
+      "checkedAt": "2026-12-26T13:23:31.658Z"
     },
     "derpfest": {
       "repo": "DerpFest-AOSP/Updater-Stuff",
       "url": "https://github.com/DerpFest-AOSP/Updater-Stuff/commits",
       "updatedAt": "2026-12-24",
-      "checkedAt": "2026-12-25T23:18:15.682Z"
+      "checkedAt": "2026-12-26T13:23:31.684Z"
     },
     "dotos": {
       "repo": "DotOS/official_devices",
       "url": "https://github.com/DotOS/official_devices/commits",
       "updatedAt": "2022-09-18",
-      "checkedAt": "2026-12-25T23:18:15.675Z"
+      "checkedAt": "2026-12-26T13:23:31.775Z"
     },
     "droidxui": {
       "repo": "DroidX-UI-Devices/vendor_droidxOTA",
       "url": "https://github.com/DroidX-UI-Devices/vendor_droidxOTA/commits",
       "updatedAt": "2025-07-14",
-      "checkedAt": "2026-12-25T23:18:15.694Z"
+      "checkedAt": "2026-12-26T13:23:31.779Z"
     },
     "etherealos": {
       "repo": "Ethereal-OS/Ethereal-Devices",
       "url": "https://github.com/Ethereal-OS/Ethereal-Devices/commits",
       "updatedAt": "2025-10-21",
-      "checkedAt": "2026-12-25T23:18:15.696Z"
+      "checkedAt": "2026-12-26T13:23:31.746Z"
     },
     "evolutionx": {
       "repo": "Evolution-X/OTA",
       "url": "https://github.com/Evolution-X/OTA/commits",
-      "updatedAt": "2026-12-25",
-      "checkedAt": "2026-12-25T23:18:15.664Z"
+      "updatedAt": "2026-12-26",
+      "checkedAt": "2026-12-26T13:23:31.730Z"
     },
     "freaky-os": {
       "repo": "FreakyOS/ota_config",
       "url": "https://github.com/FreakyOS/ota_config/commits",
       "updatedAt": "2020-10-29",
-      "checkedAt": "2026-12-25T23:18:16.081Z"
+      "checkedAt": "2026-12-26T13:23:32.207Z"
     },
     "genesisos": {
       "repo": "GenesisOS/Website-Data",
       "url": "https://github.com/GenesisOS/Website-Data/commits",
       "updatedAt": "2025-06-24",
-      "checkedAt": "2026-12-25T23:18:16.082Z"
+      "checkedAt": "2026-12-26T13:23:32.130Z"
     },
     "havocos": {
       "repo": "Havoc-OS/Devices",
       "url": "https://github.com/Havoc-OS/Devices/commits",
       "updatedAt": "2023-07-24",
-      "checkedAt": "2026-12-25T23:18:16.073Z"
+      "checkedAt": "2026-12-26T13:23:32.102Z"
     },
     "kenvyra": {
       "repo": "Kenvyra/website",
       "url": "https://github.com/Kenvyra/website/commits",
       "updatedAt": "2024-02-23",
-      "checkedAt": "2026-12-25T23:18:16.093Z"
+      "checkedAt": "2026-12-26T13:23:32.203Z"
     },
     "lineageos": {
       "repo": "LineageOS/lineage_wiki",
       "url": "https://github.com/LineageOS/lineage_wiki/commits/main/_data/devices",
       "updatedAt": "2026-12-22",
-      "checkedAt": "2026-12-25T23:18:16.091Z"
+      "checkedAt": "2026-12-26T13:23:32.122Z"
     },
     "lunaris": {
       "repo": "Lunaris-AOSP/OTA",
       "url": "https://github.com/Lunaris-AOSP/OTA/commits",
-      "updatedAt": "2026-12-22",
-      "checkedAt": "2026-12-25T23:18:16.095Z"
+      "updatedAt": "2026-12-26",
+      "checkedAt": "2026-12-26T13:23:32.096Z"
     },
     "matrixx": {
       "repo": "Matrixx-Devices/official_devices",
       "url": "https://github.com/Matrixx-Devices/official_devices/commits",
       "updatedAt": "2026-06-29",
-      "checkedAt": "2026-12-25T23:18:16.446Z"
+      "checkedAt": "2026-12-26T13:23:32.599Z"
     },
     "mistos": {
       "repo": "MistOS-Devices/official_devices",
       "url": "https://github.com/MistOS-Devices/official_devices/commits",
       "updatedAt": "2026-12-25",
-      "checkedAt": "2026-12-25T23:18:16.423Z"
+      "checkedAt": "2026-12-26T13:23:32.517Z"
     },
     "palladiumos": {
       "repo": "Palladium-OS/official_devices",
       "url": "https://github.com/Palladium-OS/official_devices/commits",
       "updatedAt": "2022-03-31",
-      "checkedAt": "2026-12-25T23:18:16.426Z"
+      "checkedAt": "2026-12-26T13:23:32.526Z"
     },
     "paranoidandroid": {
       "repo": "AOSPA/ota",
       "url": "https://github.com/AOSPA/ota/commits",
       "updatedAt": "2024-09-14",
-      "checkedAt": "2026-12-25T23:18:16.393Z"
+      "checkedAt": "2026-12-26T13:23:32.510Z"
     },
     "pixelexperience": {
       "repo": "PixelExperience/official_devices",
       "url": "https://github.com/PixelExperience/official_devices/commits",
       "updatedAt": "2024-03-25",
-      "checkedAt": "2026-12-25T23:18:16.361Z"
+      "checkedAt": "2026-12-26T13:23:32.563Z"
     },
     "pixelextended": {
       "repo": "PixelExtended/OTA",
       "url": "https://github.com/PixelExtended/OTA/commits",
       "updatedAt": "2026-12-21",
-      "checkedAt": "2026-12-25T23:18:16.396Z"
+      "checkedAt": "2026-12-26T13:23:32.549Z"
     },
     "pixelos": {
       "repo": "PixelOS-AOSP/official_devices",
       "url": "https://github.com/PixelOS-AOSP/official_devices/commits",
       "updatedAt": "2026-12-25",
-      "checkedAt": "2026-12-25T23:18:16.693Z"
+      "checkedAt": "2026-12-26T13:23:32.898Z"
     },
     "pixelstar": {
       "repo": "Project-PixelStar/official_devices",
       "url": "https://github.com/Project-PixelStar/official_devices/commits",
       "updatedAt": "2025-01-05",
-      "checkedAt": "2026-12-25T23:18:16.721Z"
+      "checkedAt": "2026-12-26T13:23:32.880Z"
     },
     "pixysos": {
       "repo": "PixysOS/official_devices",
       "url": "https://github.com/PixysOS/official_devices/commits",
       "updatedAt": "2024-09-27",
-      "checkedAt": "2026-12-25T23:18:16.742Z"
+      "checkedAt": "2026-12-26T13:23:32.912Z"
     },
     "project-blaze": {
       "repo": "ProjectBlaze/official_devices",
       "url": "https://github.com/ProjectBlaze/official_devices/commits",
       "updatedAt": "2025-01-12",
-      "checkedAt": "2026-12-25T23:18:16.754Z"
+      "checkedAt": "2026-12-26T13:23:32.976Z"
     },
     "project-lighthouse": {
       "repo": "lighthouse-os/official_devices",
       "url": "https://github.com/lighthouse-os/official_devices/commits",
       "updatedAt": "2022-05-13",
-      "checkedAt": "2026-12-25T23:18:16.769Z"
+      "checkedAt": "2026-12-26T13:23:33.086Z"
     },
     "project-sakura": {
       "repo": "ProjectSakura/OTA",
       "url": "https://github.com/ProjectSakura/OTA/commits",
       "updatedAt": "2026-09-30",
-      "checkedAt": "2026-12-25T23:18:17.024Z"
+      "checkedAt": "2026-12-26T13:23:33.279Z"
     },
     "projectinfinityx": {
       "repo": "ProjectInfinity-X/official_devices",
       "url": "https://github.com/ProjectInfinity-X/official_devices/commits",
       "updatedAt": "2026-12-25",
-      "checkedAt": "2026-12-25T23:18:16.847Z"
+      "checkedAt": "2026-12-26T13:23:32.885Z"
     },
     "projectpixelage": {
       "repo": "ProjectPixelage/pixelage_ota",
       "url": "https://github.com/ProjectPixelage/pixelage_ota/commits",
       "updatedAt": "2025-06-11",
-      "checkedAt": "2026-12-25T23:18:17.009Z"
+      "checkedAt": "2026-12-26T13:23:33.295Z"
     },
     "reloadedos": {
       "repo": "ReloadedOS/official_devices",
       "url": "https://github.com/ReloadedOS/official_devices/commits",
       "updatedAt": "2021-10-01",
-      "checkedAt": "2026-12-25T23:18:17.044Z"
+      "checkedAt": "2026-12-26T13:23:33.319Z"
     },
     "risingos": {
       "repo": "RisingOS-Revived/official_devices",
       "url": "https://github.com/RisingOS-Revived/official_devices/commits",
       "updatedAt": "2026-12-24",
-      "checkedAt": "2026-12-25T23:18:17.110Z"
+      "checkedAt": "2026-12-26T13:23:33.301Z"
     },
     "slimroms": {
       "repo": "slimroms/slimroms.github.io",
       "url": "https://github.com/slimroms/slimroms.github.io/commits",
       "updatedAt": "2019-04-01",
-      "checkedAt": "2026-12-25T23:18:17.126Z"
+      "checkedAt": "2026-12-26T13:23:33.361Z"
     },
     "somethingos": {
       "repo": "SomethingOS/website_devices",
       "url": "https://github.com/SomethingOS/website_devices/commits",
       "updatedAt": "2024-07-25",
-      "checkedAt": "2026-12-25T23:18:17.119Z"
+      "checkedAt": "2026-12-26T13:23:33.475Z"
     },
     "superioros": {
       "repo": "SuperiorOS-Devices/official_devices",
       "url": "https://github.com/SuperiorOS-Devices/official_devices/commits",
       "updatedAt": "2024-12-26",
-      "checkedAt": "2026-12-25T23:18:17.405Z"
+      "checkedAt": "2026-12-26T13:23:33.588Z"
     },
     "tequila-os": {
       "repo": "tequilaOS/tequila_ota",
       "url": "https://github.com/tequilaOS/tequila_ota/commits",
       "updatedAt": "2024-03-22",
-      "checkedAt": "2026-12-25T23:18:17.407Z"
+      "checkedAt": "2026-12-26T13:23:33.670Z"
     },
     "the-kraken-project": {
       "repo": "AOSPK/official_devices",
       "url": "https://github.com/AOSPK/official_devices/commits",
       "updatedAt": "2022-03-02",
-      "checkedAt": "2026-12-25T23:18:17.409Z"
+      "checkedAt": "2026-12-26T13:23:33.741Z"
     },
     "voltageos": {
       "repo": "VoltageOS/android_vendor_voltageota",
       "url": "https://github.com/VoltageOS/android_vendor_voltageota/commits",
       "updatedAt": "2026-12-24",
-      "checkedAt": "2026-12-25T23:18:17.417Z"
+      "checkedAt": "2026-12-26T13:23:33.723Z"
     },
     "waveos": {
       "repo": "Wave-Project/website-api",
       "url": "https://github.com/Wave-Project/website-api/commits",
       "updatedAt": "2021-06-16",
-      "checkedAt": "2026-12-25T23:18:17.470Z"
+      "checkedAt": "2026-12-26T13:23:33.760Z"
     },
     "witaqua": {
       "repo": "WitAqua/WitAquaOTA",
       "url": "https://github.com/WitAqua/WitAquaOTA/commits",
       "updatedAt": "2025-03-07",
-      "checkedAt": "2026-12-25T23:18:17.473Z"
+      "checkedAt": "2026-12-26T13:23:33.815Z"
     },
     "yaap-aosp": {
       "repo": "yaap/device-info",
       "url": "https://github.com/yaap/device-info/commits",
       "updatedAt": "2026-11-01",
-      "checkedAt": "2026-12-25T23:18:17.720Z"
+      "checkedAt": "2026-12-26T13:23:33.967Z"
     },
     "zeusos": {
       "repo": "Zeus-OS/website_data",
       "url": "https://github.com/Zeus-OS/website_data/commits",
       "updatedAt": "2021-07-06",
-      "checkedAt": "2026-12-25T23:18:17.709Z"
+      "checkedAt": "2026-12-26T13:23:34.049Z"
     }
   }
 }

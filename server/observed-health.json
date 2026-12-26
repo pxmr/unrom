@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-25T23:18:09.331Z",
+  "generatedAt": "2026-12-26T13:23:20.039Z",
   "entries": [
     {
       "url": "https://cipheros.org.in/devices/beryllium",
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://cipheros.org.in/devices/cactus",
@@ -33,9 +33,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://cipheros.org.in/devices/G",
@@ -123,9 +123,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://cipheros.org.in/devices/RMX2185",
@@ -168,9 +168,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://cipheros.org.in/devices/X00TD",
@@ -357,9 +357,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/aston/13",
@@ -501,9 +501,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/beyondx/12",
@@ -672,9 +672,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/coral/10",
@@ -789,9 +789,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/d851/6",
@@ -942,9 +942,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/erhai/13",
@@ -1059,9 +1059,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/frankel/13",
@@ -1086,9 +1086,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/g3ds/6",
@@ -1113,18 +1113,18 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/gemstone/13",
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/ginkgo/11",
@@ -1221,9 +1221,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/hanoip/10",
@@ -1284,9 +1284,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/hlte/7",
@@ -1410,9 +1410,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/j7xelte/6",
@@ -1437,9 +1437,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/jfltexx/7",
@@ -1554,9 +1554,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/lavender/13",
@@ -1617,9 +1617,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/ls990/7",
@@ -1707,9 +1707,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/m8/6",
@@ -1752,9 +1752,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/marble/13",
@@ -2022,9 +2022,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/peridot/13",
@@ -2076,9 +2076,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/pipa/12",
@@ -2121,9 +2121,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/Pong/12",
@@ -2256,9 +2256,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/river/11",
@@ -2445,9 +2445,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/salaa/12",
@@ -2544,9 +2544,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/spaced/12",
@@ -2742,9 +2742,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/twolip/7",
@@ -2760,9 +2760,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/vayu/13",
@@ -2778,9 +2778,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/veux/10",
@@ -2796,9 +2796,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/vince/8",
@@ -2841,9 +2841,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/wayne/7",
@@ -2868,9 +2868,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/X00QD/9",
@@ -2913,9 +2913,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://crdroid.net/X2/7",
@@ -3228,9 +3228,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/bardockpro/",
@@ -3273,9 +3273,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/berlna/",
@@ -3381,9 +3381,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/bronco/",
@@ -3426,9 +3426,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/casuarina/",
@@ -3480,9 +3480,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/chiron/",
@@ -3588,9 +3588,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/davinci/",
@@ -3606,9 +3606,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/devon/",
@@ -3651,9 +3651,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/dre/",
@@ -3705,9 +3705,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/emerald/",
@@ -3795,9 +3795,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/fogos/",
@@ -3840,9 +3840,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/fuxi/",
@@ -3885,9 +3885,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/gauguin/",
@@ -4002,9 +4002,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/gts4lv/",
@@ -4038,9 +4038,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/guacamole/",
@@ -4101,9 +4101,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/h870/",
@@ -4227,9 +4227,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/instantnoodle/",
@@ -4290,9 +4290,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/kebab/",
@@ -4317,9 +4317,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/komodo/",
@@ -4389,9 +4389,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/lemonades/",
@@ -4425,18 +4425,18 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/lmi/",
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/ls997/",
@@ -4524,9 +4524,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/merlinx/",
@@ -4578,9 +4578,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/miami/",
@@ -4776,9 +4776,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/one/",
@@ -4803,9 +4803,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/oscaro/",
@@ -4884,9 +4884,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/pdx223/",
@@ -5019,9 +5019,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/r8s/",
@@ -5055,9 +5055,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/renoir/",
@@ -5073,9 +5073,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/rhodep/",
@@ -5100,9 +5100,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/rs988/",
@@ -5199,18 +5199,18 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/Spacewar/",
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/star2lte/",
@@ -5235,9 +5235,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/sunfish/",
@@ -5343,9 +5343,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/tucana/",
@@ -5469,9 +5469,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/vs995/",
@@ -5532,9 +5532,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://doc.e.foundation/devices/y2s/",
@@ -5847,9 +5847,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://get.carbonrom.org/device-hotdog.html",
@@ -5910,9 +5910,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://get.carbonrom.org/device-kenzo.html",
@@ -5964,9 +5964,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://get.carbonrom.org/device-mata.html",
@@ -6045,9 +6045,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://get.carbonrom.org/device-shamu.html",
@@ -6072,9 +6072,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://get.carbonrom.org/device-starlte.html",
@@ -6099,9 +6099,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://get.carbonrom.org/device-tissot.html",
@@ -6180,18 +6180,18 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/2by2-Project/vendor_2by2-ota/blob/main/devices.json",
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/AfterlifeOS/device_afterlife_ota/blob/16.2/devices.json",
@@ -6216,9 +6216,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/AlphaDroid-devices/official_devices/blob/main/devices.md",
@@ -6306,9 +6306,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/Black-Iron-Project/OTA/blob/z16/builds/garnet.json",
@@ -6513,9 +6513,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/Lunaris-AOSP/OTA/blob/16.2/builds/beryllium.json",
@@ -6540,9 +6540,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/Lunaris-AOSP/OTA/blob/16.2/builds/duchamp.json",
@@ -6558,9 +6558,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/Lunaris-AOSP/OTA/blob/16.2/builds/giulia.json",
@@ -6675,9 +6675,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/Lunaris-AOSP/OTA/blob/16.2/builds/Pacman.json",
@@ -6792,9 +6792,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/Lunaris-AOSP/OTA/blob/16.2/builds/tegu.json",
@@ -6810,9 +6810,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/Lunaris-AOSP/OTA/blob/16.2/builds/tokay.json",
@@ -6837,9 +6837,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/Lunaris-AOSP/OTA/blob/16.2/builds/whyred.json",
@@ -6936,9 +6936,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/PixelExtended/OTA/blob/main/builds/d2x.json",
@@ -6981,9 +6981,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/ProjectBlaze/official_devices/blob/14/devices.json",
@@ -6999,9 +6999,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/ReloadedOS/official_devices/blob/master/device.json",
@@ -7206,9 +7206,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/SuperiorOS-Devices/official_devices/blob/fourteen/RMX3461.json",
@@ -7278,18 +7278,18 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/VoltageOS/android_vendor_voltageota/blob/17/marble.json",
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/VoltageOS/android_vendor_voltageota/blob/17/miatoll.json",
@@ -7386,9 +7386,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:04:22.359Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:04:22.359Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/yaap/device-info/blob/master/cancunf/cancunf.json",
@@ -7431,9 +7431,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/yaap/device-info/blob/master/guacamoles/guacamoles.json",
@@ -7476,9 +7476,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/yaap/device-info/blob/master/sunny/sunny.json",
@@ -7503,9 +7503,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://github.com/Zeus-OS/website_data/blob/main/devices.json",
@@ -7566,9 +7566,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://sourceforge.net/projects/nameless-aosp/files/avicii/",
@@ -7656,9 +7656,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://sourceforge.net/projects/nameless-aosp/files/instantnoodlep/",
@@ -7674,9 +7674,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-26T13:23:20.039Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-02T13:23:20.039Z"
     },
     {
       "url": "https://sourceforge.net/projects/nameless-aosp/files/lemonade/",
