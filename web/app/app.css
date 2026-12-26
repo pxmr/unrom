@@ -250,15 +250,22 @@ input[type="search"]::-webkit-search-decoration {
     @apply divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card;
   }
 
-  /* Vendor cards keep each brand's hue but take the palette's lightness and
-     chroma, so eight brands in a grid still read as one warm surface system.
-     The hue is set per vendor below; the fallback is the unrom green. */
+  .hero-panel {
+    background-image: radial-gradient(
+      ellipse at 84% 12%,
+      color-mix(in oklab, var(--panel) 76%, var(--panel-foreground) 8%),
+      transparent 56%
+    );
+    box-shadow: inset 0 0 0 1px
+      color-mix(in oklab, var(--panel-foreground) 7%, transparent);
+  }
+
+  /* Vendor cards stay neutral; the mark carries the brand colour. */
   .brand-card {
     --brand-hue: 152;
     --brand-tint: oklch(0.955 0.024 var(--brand-hue));
     --brand-mark: oklch(0.47 0.115 var(--brand-hue));
-    @apply flex min-h-[64px] flex-col justify-center gap-3 rounded-2xl border border-border p-4 outline-none;
-    background: var(--brand-tint);
+    @apply flex min-h-[64px] flex-col justify-center gap-3 rounded-2xl border border-border bg-card p-4 outline-none;
   }
   .dark .brand-card {
     --brand-tint: oklch(0.265 0.022 var(--brand-hue));
@@ -269,10 +276,11 @@ input[type="search"]::-webkit-search-decoration {
     }
   }
   .brand-card:hover {
-    border-color: oklch(0.78 0.035 var(--brand-hue));
+    border-color: color-mix(in oklab, var(--brand-mark) 35%, var(--border));
+    background: color-mix(in oklab, var(--brand-tint) 35%, var(--card));
   }
   .dark .brand-card:hover {
-    border-color: oklch(0.45 0.04 var(--brand-hue));
+    border-color: color-mix(in oklab, var(--brand-mark) 35%, var(--border));
   }
   .brand-card:focus-visible {
     @apply ring-3 ring-ring/50;
@@ -322,11 +330,10 @@ input[type="search"]::-webkit-search-decoration {
     --brand-hue: 150;
   }
 
-  /* A ROM card is a single flat field: the project's hue fills the surface and
-     the mark sits cropped at the top corner. No fade, no gradient, no seam. */
+  /* ROM cards stay neutral; the project mark carries the colour. */
   .rom-card {
     --rom-tint: oklch(0.955 calc(var(--rom-chroma) * 0.75) var(--rom-hue));
-    background: var(--rom-tint);
+    background: var(--card);
   }
   .dark .rom-card {
     --rom-tint: oklch(0.265 calc(var(--rom-chroma) * 0.5) var(--rom-hue));
@@ -334,23 +341,7 @@ input[type="search"]::-webkit-search-decoration {
   .rom-card-all {
     --rom-hue: 152;
     --rom-chroma: 0.03;
-  }
-  .rom-card-watermark {
-    position: absolute;
-    top: -26px;
-    right: -16px;
-    z-index: 0;
-    width: 150px;
-    height: 150px;
-    object-fit: contain;
-    pointer-events: none;
-    opacity: 0.14;
-    filter: grayscale(1) brightness(0);
-    transform: rotate(-8deg);
-  }
-  .dark .rom-card-watermark {
-    opacity: 0.18;
-    filter: grayscale(1) brightness(0) invert(1);
+    --rom-accent: #2f6b4a;
   }
   .rom-card-status {
     position: absolute;
@@ -375,12 +366,6 @@ input[type="search"]::-webkit-search-decoration {
     background-color: var(--card);
   }
   @media (max-width: 639px) {
-    .rom-card-watermark {
-      top: -18px;
-      right: -12px;
-      width: 110px;
-      height: 110px;
-    }
     .rom-card-body {
       gap: 6px;
       padding: 0 14px 14px;
@@ -549,6 +534,7 @@ input[type="search"]::-webkit-search-decoration {
    outside any layer to win over `border-border`. */
 .rom-card:hover {
   border-color: color-mix(in oklab, var(--rom-accent) 50%, var(--border));
+  background: color-mix(in oklab, var(--rom-tint) 35%, var(--card));
 }
 .dark .rom-card:hover {
   border-color: color-mix(in oklab, var(--rom-accent) 40%, var(--border));
