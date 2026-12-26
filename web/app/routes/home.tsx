@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, LayoutGrid, ShieldCheck } from "lucide-react";
+import { ArrowRight, Clock, LayoutGrid, ShieldCheck } from "lucide-react";
 import { Link, useLoaderData } from "react-router";
 import BrandGrid from "@/components/BrandGrid";
 import DeviceSearch from "@/components/DeviceSearch";
@@ -15,6 +15,7 @@ import {
   fetchRomSummaries,
   fetchSummary,
 } from "@/lib/data";
+import { formatDate } from "@/lib/dates";
 import { brandedDeviceName } from "@/lib/devices";
 import {
   errorMeta,
@@ -474,7 +475,7 @@ function MostSupportedSection({
             <Link
               to={`/devices/${device.vendor}/${device.codename}`}
               prefetch="intent"
-              className="group flex h-full min-h-[56px] items-center rounded-2xl border border-border bg-card px-4 outline-none transition-colors hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="group flex h-full min-h-[56px] items-center rounded-2xl border border-border bg-card px-4 py-2.5 outline-none transition-colors hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="truncate text-[14.5px] font-[650]">
@@ -496,6 +497,17 @@ function MostSupportedSection({
                   {formatNumber(device.updated90)} current{" "}
                   {device.updated90 === 1 ? "ROM" : "ROMs"}
                 </span>
+                {device.newestBuild && (
+                  <span className="inline-flex items-center gap-1 text-[14px] text-muted-foreground">
+                    <Clock className="size-3.5" aria-hidden="true" />
+                    <span>
+                      Newest build{" "}
+                      <time dateTime={device.newestBuild}>
+                        {formatDate(device.newestBuild)}
+                      </time>
+                    </span>
+                  </span>
+                )}
               </span>
             </Link>
           </li>

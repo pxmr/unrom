@@ -31,6 +31,9 @@ test("the most supported path leads, then the device finder", async ({
   await expect(
     page.getByRole("link", { name: /All [\d,]+ brands/ }).first(),
   ).toHaveAttribute("href", "/brands");
+  await expect(
+    page.locator("section[aria-labelledby='most-supported']").first(),
+  ).toContainText(/Newest build \d{1,2} \w+ \d{4}/);
 });
 
 test("recent builds list a device and its ROM", async ({ page }) => {
