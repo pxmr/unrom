@@ -140,6 +140,7 @@ export const EXPECTED_FIELDS: Record<
     securityPatch: true,
     androidVersion: true,
   },
+  "lineageos-microg.html": { buildDate: true, androidVersion: true },
   "lunaris.json": {
     buildDate: true,
     securityPatch: true,

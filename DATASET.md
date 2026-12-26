@@ -186,10 +186,13 @@ describe a fraction of the catalogue as if it were the whole.
       data, and the anchored release filename patterns in Evolution X and
       Project PixelAge, taking coverage from 19.7% to 38.8% of mappings. /e/OS
       device pages add their `Build versions` label (`A16`, `A15`, ...), taking
-      coverage to 46.4% (1,736 of 3,741 mappings). Sources whose `version` field
-      is a ROM version (VoltageOS, AlphaDroid, Lunaris) or that list several
-      supported Android versions per kernel (Kali NetHunter) stay unset. Counts
-      are in [`docs/coverage.md`](./docs/coverage.md).
+      coverage to 46.4% (1,736 of 3,741 mappings). LineageOS for microG adds
+      the newest build file's release branch (`18.1` through `24.0`) mapped to
+      its Android version, taking coverage to 58.7% (2,195 of 3,741 mappings).
+      Sources whose `version` field is a ROM version (VoltageOS, AlphaDroid,
+      Lunaris) or that list several supported Android versions per kernel (Kali
+      NetHunter) stay unset. Counts are in
+      [`docs/coverage.md`](./docs/coverage.md).
 - [ ] Define "reach" and instrument it before changing the frontend. The only
       figure today is that under 0.1% of visits reach the data page, which
       measures one page rather than how the data is consumed. Record device→ROM
