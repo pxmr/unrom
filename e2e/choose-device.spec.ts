@@ -139,14 +139,21 @@ test("property pills require every selected property", async ({
 
   // Relocking is the only property required on open.
   await expect(pill("Relocking")).toHaveAttribute("aria-pressed", "true");
-  await expect(pill("ASB patches")).toHaveAttribute("aria-pressed", "false");
+  await expect(pill("Security patches")).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
   await expect(pill("Mitigations")).toHaveAttribute("aria-pressed", "false");
   await expect(pill("Verified boot")).toHaveAttribute("aria-pressed", "false");
   await expect(
     page.getByRole("button", {
-      name: /^(Relocking|Verified boot|ASB patches|Mitigations)$/,
+      name: /^(Relocking|Verified boot|Security patches|Mitigations)$/,
     }),
   ).toHaveCount(4);
+  await page.getByText("What do these filters mean?").click();
+  await expect(
+    page.getByText(/Missing means not published, not absent/),
+  ).toBeVisible();
   await expect(list.locator("> li:visible")).toHaveCount(deviceCount(relock));
   await expect(list.locator("> li ul > li:visible")).toHaveCount(relock.length);
   await expect(page.getByRole("status")).toHaveText(
@@ -156,7 +163,7 @@ test("property pills require every selected property", async ({
   // Requiring the two hardening properties on top leaves the hardened options:
   // a pair carries both bits only through its hardening claim, so an OR
   // reading would have kept the relock-only pairs.
-  await pill("ASB patches").click();
+  await pill("Security patches").click();
   await pill("Mitigations").click();
   await expect(list.locator("> li:visible")).toHaveCount(deviceCount(hardened));
   await expect(list.locator("> li ul > li:visible")).toHaveCount(

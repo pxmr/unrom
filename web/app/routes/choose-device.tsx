@@ -36,7 +36,7 @@ type PropertyFilter = "relocking" | "verified-boot" | "patches" | "mitigations";
 const PROPERTY_LABELS: Record<PropertyFilter, string> = {
   relocking: "Relocking",
   "verified-boot": "Verified boot",
-  patches: "ASB patches",
+  patches: "Security patches",
   mitigations: "Mitigations",
 };
 
@@ -471,10 +471,16 @@ function PairListView({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <FilterRow selectedMask={selectedMask} onToggle={toggle} />
-        <p id="property-filter-note" className="text-sm text-muted-foreground">
-          Every selected property must be documented by the project. Missing
-          means not published, not absent.
-        </p>
+        <details className="text-sm text-muted-foreground">
+          <summary className="w-fit cursor-pointer rounded-sm select-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+            What do these filters mean?
+          </summary>
+          <p className="mt-2 max-w-[62ch] leading-relaxed">
+            Only properties a project documents count. Missing means not
+            published, not absent. Security patches means the project states its
+            builds include Android Security Bulletin patches.
+          </p>
+        </details>
       </div>
       <div className="flex flex-col gap-3">
         {visibleCount === 0 ? (
@@ -511,7 +517,6 @@ function FilterRow({
     <div
       role="group"
       aria-label="Filter by documented property"
-      aria-describedby="property-filter-note"
       className="flex flex-wrap items-center gap-2"
     >
       {PROPERTY_FILTERS.map((property) => (
