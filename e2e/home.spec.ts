@@ -47,6 +47,32 @@ test("recent builds list a device and its ROM", async ({ page }) => {
   ).toHaveAttribute("href", "/device-groups/recently-updated");
 });
 
+test("the phone home keeps the brand tile and ROM grid compact", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const allBrands = page
+    .getByRole("link", { name: /All [\d,]+ brands/ })
+    .first();
+  const label = allBrands.locator("span").last();
+  expect(
+    await label.evaluate(
+      (element) => element.scrollWidth <= element.clientWidth + 1,
+    ),
+  ).toBe(true);
+
+  const cards = page.locator("section[aria-labelledby='browse-roms'] li");
+  const first = await cards.nth(0).boundingBox();
+  const second = await cards.nth(1).boundingBox();
+  expect(first).not.toBeNull();
+  expect(second).not.toBeNull();
+  if (!first || !second) return;
+  expect(Math.abs(first.y - second.y)).toBeLessThan(2);
+  expect(second.x).toBeGreaterThan(first.x);
+});
+
 // One type floor for the home page: nothing a reader has to read drops below
 // 14px, at either layout.
 test("home text is at least 14px", async ({ page }) => {

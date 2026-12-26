@@ -277,14 +277,14 @@ export default function Home() {
       {roms.length > 0 && (
         <section aria-labelledby="browse-roms" className="flex flex-col gap-5">
           <SectionHeader id="browse-roms" title="Custom ROMs" />
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
             {roms.map((rom) => (
               <li key={rom.id}>
                 <Link
                   to={`/roms/${rom.id}`}
                   prefetch="intent"
                   data-rom={rom.id}
-                  className="rom-card group relative flex h-full min-h-[178px] flex-col overflow-hidden rounded-2xl border border-border outline-none transition-colors hover:border-brand/40 focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="rom-card group relative flex h-full min-h-[150px] flex-col overflow-hidden rounded-2xl border border-border outline-none transition-colors hover:border-brand/40 focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-[178px]"
                 >
                   {ROM_LOGOS[rom.id] && (
                     <img
@@ -319,12 +319,12 @@ export default function Home() {
               <Link
                 to="/roms"
                 prefetch="intent"
-                className="rom-card rom-card-all group relative flex h-full min-h-[178px] flex-col overflow-hidden rounded-2xl border border-border outline-none transition-colors hover:border-brand/40 focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="rom-card rom-card-all group relative flex h-full min-h-[150px] flex-col overflow-hidden rounded-2xl border border-border outline-none transition-colors hover:border-brand/40 focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-[178px]"
               >
                 <span className="rom-card-body">
                   <span
                     aria-hidden="true"
-                    className="rom-card-mark flex size-[42px] shrink-0 items-center justify-center rounded-full bg-card text-foreground ring-1 ring-border ring-inset"
+                    className="rom-card-mark flex size-9 shrink-0 items-center justify-center rounded-full bg-card text-foreground ring-1 ring-border ring-inset sm:size-[42px]"
                   >
                     <LayoutGrid className="size-4" />
                   </span>
@@ -433,10 +433,10 @@ function RomIcon({ rom }: { rom: RomSummary }) {
   return (
     <span
       aria-hidden="true"
-      className="rom-card-mark flex size-[42px] shrink-0 items-center justify-center rounded-full ring-1 ring-border ring-inset"
+      className="rom-card-mark flex size-9 shrink-0 items-center justify-center rounded-full ring-1 ring-border ring-inset sm:size-[42px]"
     >
       {ROM_LOGOS[rom.id] ? (
-        <RomLogo id={rom.id} className="size-[21px]" />
+        <RomLogo id={rom.id} className="size-[18px] sm:size-[21px]" />
       ) : (
         <span className="text-sm font-bold">{rom.name.charAt(0)}</span>
       )}

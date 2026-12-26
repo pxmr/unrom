@@ -48,7 +48,7 @@ export default function BrandGrid({
         <Link
           to="/brands"
           prefetch="intent"
-          className="group flex h-full min-h-[64px] flex-col justify-center gap-3 rounded-2xl border border-border bg-card p-4 outline-none transition-colors hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="group flex h-full min-h-[64px] flex-col justify-center gap-3 rounded-2xl border border-border bg-card p-3 outline-none transition-colors hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-4"
         >
           <span className="flex min-w-0 items-center gap-2">
             <span
@@ -57,7 +57,7 @@ export default function BrandGrid({
             >
               <ArrowRight className="size-4" />
             </span>
-            <span className="truncate text-[14.5px] font-[650]">
+            <span className="text-balance text-[14.5px] leading-tight font-[650]">
               All {formatNumber(allBrands)} brands
             </span>
           </span>
