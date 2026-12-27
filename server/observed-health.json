@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:23:20.039Z",
+  "generatedAt": "2026-12-27T11:11:10.693Z",
   "entries": [
     {
       "url": "https://cipheros.org.in/devices/beryllium",
@@ -87,9 +87,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://cipheros.org.in/devices/r1",
@@ -330,9 +330,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://crdroid.net/amber/11",
@@ -384,9 +384,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://crdroid.net/aurora/10",
@@ -582,9 +582,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://crdroid.net/camellia/10",
@@ -1158,9 +1158,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://crdroid.net/gta4xlwifi/10",
@@ -1464,9 +1464,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://crdroid.net/kebab/13",
@@ -2940,9 +2940,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://crdroid.net/xueying/13",
@@ -2958,9 +2958,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://crdroid.net/ysl/7",
@@ -3237,9 +3237,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://doc.e.foundation/devices/bathena/",
@@ -4245,9 +4245,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://doc.e.foundation/devices/joan/",
@@ -4596,9 +4596,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://doc.e.foundation/devices/milanf/",
@@ -4839,9 +4839,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://doc.e.foundation/devices/payton/",
@@ -5280,9 +5280,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://doc.e.foundation/devices/tetris/",
@@ -5636,6 +5636,15 @@
       "nextCheckAt": "2026-12-24T17:00:44.930Z"
     },
     {
+      "url": "https://forum.xda-developers.com/t/paranoid-android-topaz-beta-1-google-pixel-7.4520781/",
+      "state": "blocked",
+      "httpStatus": 403,
+      "error": null,
+      "checkedAt": "2026-12-27T11:11:10.693Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-28T11:11:10.693Z"
+    },
+    {
       "url": "https://forum.xda-developers.com/t/paranoid-android-topaz-beta-1-pixel-7a.4590601/",
       "state": "blocked",
       "httpStatus": 403,
@@ -5643,6 +5652,15 @@
       "checkedAt": "2026-12-25T18:24:23.444Z",
       "attempts": 1,
       "nextCheckAt": "2026-12-26T18:24:23.444Z"
+    },
+    {
+      "url": "https://forum.xda-developers.com/t/pixysos-lavender-official.4458555/",
+      "state": "blocked",
+      "httpStatus": 403,
+      "error": null,
+      "checkedAt": "2026-12-27T11:11:10.693Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-28T11:11:10.693Z"
     },
     {
       "url": "https://forum.xda-developers.com/t/pixysos-v4-0-5-official-r-android-11-0-for-zuk-z2-plus.4167355/",
@@ -5706,6 +5724,15 @@
       "checkedAt": "2026-12-25T18:24:23.444Z",
       "attempts": 1,
       "nextCheckAt": "2026-12-26T18:24:23.444Z"
+    },
+    {
+      "url": "https://forum.xda-developers.com/t/rom-official-pixysos-v5-0-2-android-12-14-02-2022.4402513",
+      "state": "blocked",
+      "httpStatus": 403,
+      "error": null,
+      "checkedAt": "2026-12-27T11:11:10.693Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-28T11:11:10.693Z"
     },
     {
       "url": "https://forum.xda-developers.com/t/rom-rom-11-0-official-pixysos-phoenix-poco-x2-redmi-k30.4110111/",
@@ -6342,9 +6369,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://github.com/Black-Iron-Project/OTA/blob/z16/builds/marble.json",
@@ -6486,9 +6513,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://github.com/Lunaris-AOSP/OTA/blob/16.2/builds/annibale.json",
@@ -6747,9 +6774,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://github.com/Lunaris-AOSP/OTA/blob/16.2/builds/sapphire.json",
@@ -7134,9 +7161,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://github.com/SuperiorOS-Devices/official_devices/blob/fourteen/merlinx.json",
@@ -7935,9 +7962,9 @@
       "state": "ok",
       "httpStatus": 200,
       "error": null,
-      "checkedAt": "2026-12-19T11:21:15.232Z",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
       "attempts": 1,
-      "nextCheckAt": "2026-12-26T11:21:15.232Z"
+      "nextCheckAt": "2027-01-03T11:11:10.693Z"
     },
     {
       "url": "https://spark-os.tech/download",
@@ -7967,6 +7994,15 @@
       "nextCheckAt": "2026-12-26T18:24:23.444Z"
     },
     {
+      "url": "https://xdaforums.com/t/paranoid-android-uvite-beta-1-redmi-note-10.4590321/",
+      "state": "unreachable",
+      "httpStatus": null,
+      "error": "The operation was aborted due to timeout",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
+      "attempts": 2,
+      "nextCheckAt": "2026-12-27T17:11:10.693Z"
+    },
+    {
       "url": "https://xdaforums.com/t/paranoid-android-uvite-motorola-edge-30.4680646/",
       "state": "blocked",
       "httpStatus": 403,
@@ -7974,6 +8010,15 @@
       "checkedAt": "2026-12-25T18:24:23.444Z",
       "attempts": 1,
       "nextCheckAt": "2026-12-26T18:24:23.444Z"
+    },
+    {
+      "url": "https://xdaforums.com/t/paranoid-android-uvite-nothing-phone-2.4657416/",
+      "state": "unreachable",
+      "httpStatus": null,
+      "error": "The operation was aborted due to timeout",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
+      "attempts": 2,
+      "nextCheckAt": "2026-12-27T17:11:10.693Z"
     },
     {
       "url": "https://xdaforums.com/t/paranoid-android-uvite-realme-gt-2.4616375/",
@@ -8048,6 +8093,24 @@
       "nextCheckAt": "2026-12-24T17:00:44.930Z"
     },
     {
+      "url": "https://xdaforums.com/t/rom-official-paranoid-android-topaz-uvite-poco-f3-redmi-k40-mi-11x-alioth-aliothin.4649526/",
+      "state": "blocked",
+      "httpStatus": 403,
+      "error": null,
+      "checkedAt": "2026-12-27T11:11:10.693Z",
+      "attempts": 1,
+      "nextCheckAt": "2026-12-28T11:11:10.693Z"
+    },
+    {
+      "url": "https://xdaforums.com/t/rom-official-pixel-extended-mi-a2-jasmine_sprout.4550155/",
+      "state": "unreachable",
+      "httpStatus": null,
+      "error": "The operation was aborted due to timeout",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
+      "attempts": 2,
+      "nextCheckAt": "2026-12-27T17:11:10.693Z"
+    },
+    {
       "url": "https://xdaforums.com/t/rom-stone-official-evolution-xyz-9-3-08-21-2024.4688036/",
       "state": "blocked",
       "httpStatus": 403,
@@ -8063,16 +8126,16 @@
       "state": "blocked",
       "httpStatus": 403,
       "error": null,
-      "checkedAt": "2026-12-25T18:24:23.444Z",
-      "nextCheckAt": "2026-12-26T18:24:23.444Z"
+      "checkedAt": "2026-12-27T11:11:10.693Z",
+      "nextCheckAt": "2026-12-28T11:11:10.693Z"
     },
     {
       "host": "xdaforums.com",
-      "state": "blocked",
-      "httpStatus": 403,
-      "error": null,
-      "checkedAt": "2026-12-25T18:24:23.444Z",
-      "nextCheckAt": "2026-12-26T18:24:23.444Z"
+      "state": "unreachable",
+      "httpStatus": null,
+      "error": "The operation was aborted due to timeout",
+      "checkedAt": "2026-12-27T11:11:10.693Z",
+      "nextCheckAt": "2026-12-27T17:11:10.693Z"
     }
   ]
 }
