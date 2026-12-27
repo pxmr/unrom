@@ -2,7 +2,7 @@
 
 Find the custom Android ROMs that run on your device.
 
-unrom is a searchable index of 9,000+ devices and 270+ custom ROMs, and every
+unrom is a searchable index of 25,000+ devices and 270+ custom ROMs, and every
 mapping links the page it came from, so an answer can be checked. The data
 itself is open: JSON, SQLite and an API.
 
