@@ -15,7 +15,7 @@ test("the home page opens both jobs", async ({ page }) => {
   ).toHaveAttribute("href", "/choose-device");
 });
 
-test("a device page renders its support table", async ({ page }) => {
+test("a device page renders its ROM result list", async ({ page }) => {
   await page.goto("/devices/google/cheetah");
 
   await expect(
@@ -25,7 +25,10 @@ test("a device page renders its support table", async ({ page }) => {
     }),
   ).toBeVisible();
   await expect(
-    page.locator("tbody tr").filter({ hasText: "GrapheneOS" }).first(),
+    page
+      .locator('main li[id^="rom-"]')
+      .filter({ hasText: "GrapheneOS" })
+      .first(),
   ).toBeVisible();
 });
 
