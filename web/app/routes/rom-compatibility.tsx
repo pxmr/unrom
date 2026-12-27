@@ -1,5 +1,7 @@
 import { Link, useLoaderData } from "react-router";
+import { AnswerCard } from "@/components/AnswerCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHeader } from "@/components/PageHeader";
 import {
   DirectoryPager,
@@ -118,10 +120,10 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
     ...pageMeta({
       title: filters.q
         ? `ROM compatibility for “${filters.q}” | unrom`
-        : "Android ROM compatibility: which ROMs work on which devices | unrom",
+        : "Custom ROM compatibility checker: which ROMs work with which devices | unrom",
       description: filters.q
         ? `${formatNumber(total)} device–ROM options match “${filters.q}”, each with its build, bootloader relocking and source.`
-        : "Browse device–ROM compatibility by device, ROM, build recency, bootloader relocking and documented hardening. Every match links its source.",
+        : "Check which custom ROMs support your Android device, with the source behind every match. Search by model or codename for LineageOS, crDroid, GrapheneOS and more.",
       path: "/rom-compatibility",
     }),
     ...modifiedMeta(updatedAtFromMatches(matches)),
@@ -141,7 +143,7 @@ function Chip({
   ariaLabel?: string;
 }) {
   const className =
-    "rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground";
+    "rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground";
   if (!href) {
     return (
       <span title={title} className={className}>
@@ -275,8 +277,129 @@ export default function RomCompatibilityRoute() {
       />
 
       <PageHeader
-        title="ROM compatibility"
-        description="Which custom ROMs work on which devices, with the source behind every match."
+        title="Custom ROM compatibility checker"
+        description="Which custom ROMs work on which devices, with the source behind every match. Search by device name or codename."
+      />
+
+      <AnswerCard title="How to use the compatibility checker">
+        <p>
+          Search by model name or codename, then narrow by documented support
+          facts. Each result is a recorded device–ROM option with a source link,
+          so you can check the claim before installing anything.
+        </p>
+        <p>
+          unrom records what projects publish; it does not test builds, host ROM
+          files or track banking-app status.
+        </p>
+      </AnswerCard>
+
+      <div className="flex flex-col gap-4">
+        <section
+          aria-labelledby="how-to-check"
+          className="flex max-w-[72ch] flex-col gap-2 text-sm leading-relaxed text-muted-foreground"
+        >
+          <h2
+            id="how-to-check"
+            className="font-heading text-xl font-bold tracking-tight text-foreground"
+          >
+            How to check custom ROM compatibility
+          </h2>
+          <p>
+            Search by the marketing name on your phone or by its codename. Use
+            the filters to narrow results to documented hardening, bootloader
+            relocking, recent builds or recent security patches, then open the
+            device and ROM pages for the full source list.
+          </p>
+        </section>
+
+        <section
+          aria-labelledby="results-mean"
+          className="flex max-w-[72ch] flex-col gap-2 text-sm leading-relaxed text-muted-foreground"
+        >
+          <h2
+            id="results-mean"
+            className="font-heading text-xl font-bold tracking-tight text-foreground"
+          >
+            What the results mean
+          </h2>
+          <p>
+            Status, build dates, relocking, hardening and verified boot are
+            documented facts, not unrom ratings. Missing data means the recorded
+            sources do not state it, not that the property is absent. A build
+            date is a source claim, so check the project page for your exact
+            model variant.
+          </p>
+        </section>
+
+        <section
+          aria-labelledby="sources-limits"
+          className="flex max-w-[72ch] flex-col gap-2 text-sm leading-relaxed text-muted-foreground"
+        >
+          <h2
+            id="sources-limits"
+            className="font-heading text-xl font-bold tracking-tight text-foreground"
+          >
+            Sources and limits
+          </h2>
+          <p>
+            Every match links the page it came from. unrom does not host ROMs or
+            publish flashing instructions; read{" "}
+            <Link to="/methodology" className="underline hover:text-foreground">
+              the methodology
+            </Link>
+            ,{" "}
+            <Link to="/install" className="underline hover:text-foreground">
+              how install guides work
+            </Link>{" "}
+            and{" "}
+            <Link to="/data" className="underline hover:text-foreground">
+              the open data
+            </Link>
+            .
+          </p>
+        </section>
+      </div>
+
+      <FaqSection
+        id="compatibility-faq"
+        items={[
+          {
+            question: "How do I check if a custom ROM supports my phone?",
+            answer: (
+              <>
+                Search this page by model name or codename, or open your device
+                page from{" "}
+                <Link to="/devices" className="underline hover:text-foreground">
+                  the device directory
+                </Link>
+                . Each match links the project source behind it.
+              </>
+            ),
+          },
+          {
+            question: "What if my device is not listed?",
+            answer:
+              "Try its codename, search the device directory, or check the project's own device list. Absence from unrom is not proof that no custom ROM exists.",
+          },
+          {
+            question: "Does a listed ROM mean it will work on my exact model?",
+            answer:
+              "Builds target a codename, and variants can differ. Open the project's source or install guide and confirm your exact model before flashing.",
+          },
+          {
+            question: "Does unrom host ROM downloads or install instructions?",
+            answer: (
+              <>
+                No. unrom links project sources and install guides where
+                published. See{" "}
+                <Link to="/install" className="underline hover:text-foreground">
+                  how install guides work
+                </Link>
+                .
+              </>
+            ),
+          },
+        ]}
       />
 
       <DirectorySearch

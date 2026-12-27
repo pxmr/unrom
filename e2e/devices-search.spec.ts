@@ -6,9 +6,12 @@ import { expect, test } from "@playwright/test";
 test("a query turns the directory into a results page", async ({ page }) => {
   await page.goto("/devices?q=pixel");
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Find your device",
-  );
+  await expect(
+    page.getByRole("heading", {
+      name: "Find custom ROMs for your device",
+      level: 1,
+    }),
+  ).toHaveText("Find custom ROMs for your device");
   await expect(
     page.getByRole("heading", { level: 2, name: "Results for “pixel”" }),
   ).toBeVisible();
@@ -20,9 +23,12 @@ test("a query turns the directory into a results page", async ({ page }) => {
 test("the unfiltered directory says what it is for", async ({ page }) => {
   await page.goto("/devices");
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Find your device",
-  );
+  await expect(
+    page.getByRole("heading", {
+      name: "Find custom ROMs for your device",
+      level: 1,
+    }),
+  ).toHaveText("Find custom ROMs for your device");
   await expect(
     page.getByText("See which custom ROMs support your device"),
   ).toBeVisible();

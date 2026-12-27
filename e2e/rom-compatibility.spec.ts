@@ -6,7 +6,10 @@ test("the compatibility index lists device and ROM options", async ({
   await page.goto("/rom-compatibility");
 
   await expect(
-    page.getByRole("heading", { name: "ROM compatibility", level: 1 }),
+    page.getByRole("heading", {
+      name: "Custom ROM compatibility checker",
+      level: 1,
+    }),
   ).toBeVisible();
   await expect(page.getByRole("status").first()).toContainText("options");
 

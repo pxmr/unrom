@@ -19,7 +19,10 @@ test("a device page renders its support table", async ({ page }) => {
   await page.goto("/devices/google/cheetah");
 
   await expect(
-    page.getByRole("heading", { name: "Pixel 7 Pro", level: 1 }),
+    page.getByRole("heading", {
+      name: "Pixel 7 Pro custom ROMs",
+      level: 1,
+    }),
   ).toBeVisible();
   await expect(
     page.locator("tbody tr").filter({ hasText: "GrapheneOS" }).first(),
@@ -30,7 +33,10 @@ test("the support ranking lists combinations", async ({ page }) => {
   await page.goto("/choose-device");
 
   await expect(
-    page.getByRole("heading", { name: "Most supported devices", level: 1 }),
+    page.getByRole("heading", {
+      name: "Best devices for custom ROM support",
+      level: 1,
+    }),
   ).toBeVisible();
   await expect(
     page.getByRole("list", { name: "Devices with documented support" }),

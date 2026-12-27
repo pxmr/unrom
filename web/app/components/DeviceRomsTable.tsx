@@ -21,6 +21,7 @@ import { SearchInput } from "@/components/SearchInput";
 import { StatusPill } from "@/components/StatusPill";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatMonth } from "@/lib/dates";
+import { installLink } from "@/lib/install";
 import { bySortKey, referenceLabel } from "@/lib/sort";
 import { useTableUrlState } from "@/lib/use-table-url-state";
 import { pairPath } from "@/lib/pairs";
@@ -218,7 +219,7 @@ export default function DeviceRomsTable({
                 <Link
                   to="/methodology"
                   aria-label="Derived link: how this works"
-                  className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-[0.65rem] font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   derived
                 </Link>
@@ -375,8 +376,22 @@ function SupportCell({ rom }: { rom: RomSupport }) {
     relock?.scope === "rom"
       ? " (the statement covers every device it builds)"
       : "";
+  const install = installLink(rom);
   return (
     <span className="flex flex-wrap items-center gap-1.5">
+      {install && (
+        <a
+          href={install.url}
+          target="_blank"
+          rel="noopener"
+          title={`${install.label} for ${rom.name}`}
+          aria-label={`${install.label} for ${rom.name}`}
+          className="inline-flex items-center gap-1 text-xs text-muted-foreground underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          {install.label}
+          <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
+        </a>
+      )}
       {rom.lifecycle && (
         <a
           href={rom.lifecycle.sourceUrl}
@@ -384,7 +399,7 @@ function SupportCell({ rom }: { rom: RomSupport }) {
           rel="noopener"
           title={rom.lifecycle.summary}
           aria-label={`Lifecycle source for ${rom.name}`}
-          className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {rom.lifecycle.summary}
         </a>
@@ -392,7 +407,7 @@ function SupportCell({ rom }: { rom: RomSupport }) {
       {rom.buildKind === "unofficial" && (
         <span
           title="The source lists this as an unofficial build"
-          className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
+          className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground"
         >
           unofficial
         </span>
@@ -405,14 +420,14 @@ function SupportCell({ rom }: { rom: RomSupport }) {
             rel="noopener"
             title={`${rom.hardening.patches.summary} ${rom.hardening.mitigations.summary}`}
             aria-label={`Hardening source for ${rom.name}`}
-            className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             hardened
           </a>
         ) : (
           <span
             title="The project documents security updates and exploit protections"
-            className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
+            className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground"
           >
             hardened
           </span>
@@ -424,7 +439,7 @@ function SupportCell({ rom }: { rom: RomSupport }) {
           rel="noopener"
           title={`${relock.summary}${scope}`}
           aria-label={`Bootloader relocking source for ${rom.name}`}
-          className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           relocking
         </a>
@@ -440,7 +455,7 @@ function SupportCell({ rom }: { rom: RomSupport }) {
               : ""
           }`}
           aria-label={`Verified boot source for ${rom.name}`}
-          className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           verified boot
         </a>

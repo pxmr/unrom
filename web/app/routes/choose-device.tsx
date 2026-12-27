@@ -9,10 +9,18 @@ import {
   LockKeyhole,
   ShieldCheck,
 } from "lucide-react";
-import { Link, redirect, useLoaderData } from "react-router";
+import {
+  Link,
+  redirect,
+  useLoaderData,
+  useRouteLoaderData,
+} from "react-router";
+import { AnswerCard } from "@/components/AnswerCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHeader } from "@/components/PageHeader";
 import { RomLogo } from "@/components/RomLogo";
+import { dataCheckedLabel, datasetDate } from "@/lib/content";
 import { fetchAllSupportRanking, fetchQualityPairs } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
 import { brandedDeviceName } from "@/lib/devices";
@@ -134,10 +142,10 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
 
   return [
     ...pageMeta({
-      title: "Devices with the most documented custom ROM support | unrom",
+      title: "Best devices for custom ROM support (documented facts) | unrom",
       description:
         view === "all"
-          ? "Every device with a current custom ROM build, ordered by documented support: hardening, then bootloader relocking, then recent builds. Support facts, not a phone review: price, hardware and availability are not covered."
+          ? "Every device with a current custom ROM build, ranked by documented hardening, then bootloader relocking and recent builds. Support facts, not a phone review: price, hardware and availability are not covered."
           : "The best-supported device–ROM combinations, not every ROM: each pair has a project that documents hardening or bootloader relocking. Support facts, not a phone review: price, hardware and availability are not covered.",
       path: "/choose-device",
     }),
@@ -393,6 +401,9 @@ function SectionHeading({
 export default function ChooseDeviceRoute() {
   const { view, pairs, hardened, relockOnly, rest, restTotal, total } =
     useLoaderData<typeof loader>();
+  const root = useRouteLoaderData("root") as { updatedAt?: string } | undefined;
+  const checked = dataCheckedLabel(root?.updatedAt);
+  const checkedDate = datasetDate(root?.updatedAt);
 
   return (
     <div
@@ -403,18 +414,71 @@ export default function ChooseDeviceRoute() {
       <Breadcrumbs
         items={[
           { label: "Home", to: "/" },
-          { label: "Most supported devices" },
+          { label: "Best devices for custom ROM support" },
         ]}
       />
 
       <PageHeader
-        title="Most supported devices"
+        title="Best devices for custom ROM support"
         description={
           view === "all"
-            ? "Every device with a current build, ordered by documented support. This is the comparison behind the best-supported combinations."
-            : "Devices with a current build, ordered by documented hardening, then bootloader relocking and recent builds."
+            ? "Every device with a current custom ROM build, ranked by documented hardening, bootloader relocking and recent builds."
+            : "The best-supported device–ROM combinations, ranked by documented hardening, bootloader relocking and recent builds."
         }
       />
+
+      <AnswerCard title="What “best custom ROM support” means here">
+        <p>
+          Devices with a current build, ordered by documented hardening, then
+          bootloader relocking and recent builds.
+        </p>
+        <p>
+          Support here means a current project publishes a build for the device
+          and documents the listed properties. It is not a judgement of quality,
+          safety or performance. unrom has no price, hardware, camera or
+          availability data.
+        </p>
+        {checked && (
+          <p>
+            {checkedDate ? (
+              <time dateTime={checkedDate}>{checked}</time>
+            ) : (
+              checked
+            )}
+            . Read{" "}
+            <Link to="/methodology" className="underline hover:text-foreground">
+              the methodology
+            </Link>{" "}
+            for how facts and sources are checked.
+          </p>
+        )}
+        <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          <li>
+            <Link
+              to="/best-custom-roms"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              Best custom ROMs by coverage
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/best-custom-roms-for-privacy"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              ROMs with documented hardening
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/custom-roms-with-relockable-bootloader"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              ROMs with relockable bootloaders
+            </Link>
+          </li>
+        </ul>
+      </AnswerCard>
 
       {view === "all" ? (
         <RankingView
@@ -427,6 +491,82 @@ export default function ChooseDeviceRoute() {
       ) : (
         <PairListView pairs={pairs} />
       )}
+
+      <FaqSection
+        id="choose-device-faq"
+        items={[
+          {
+            question: "What does “best custom ROM support” mean on this page?",
+            answer:
+              "It means a device has a current build from a project that documents more of the listed facts: security patches, exploit mitigations, bootloader relocking and recent builds. The order is computed from those documented facts, not from an unrom opinion about quality or safety.",
+          },
+          {
+            question: "Why are Google Pixels at the top?",
+            answer: (
+              <>
+                Google Pixel devices often have current projects, such as{" "}
+                <Link
+                  to="/roms/grapheneos"
+                  className="underline hover:text-foreground"
+                >
+                  GrapheneOS
+                </Link>
+                , that document hardening, relocking and verified boot. The
+                ranking reflects those sourced facts. See{" "}
+                <Link
+                  to="/device-groups/hardened"
+                  className="underline hover:text-foreground"
+                >
+                  devices with hardened ROMs
+                </Link>
+                .
+              </>
+            ),
+          },
+          {
+            question: "Which non-Pixel devices have good documented support?",
+            answer: (
+              <>
+                The full comparison shows every device with documented hardening
+                or relocking, including non-Pixel models.{" "}
+                <Link
+                  to="/choose-device?view=all"
+                  className="underline hover:text-foreground"
+                >
+                  Open the full device list
+                </Link>{" "}
+                or browse{" "}
+                <Link to="/devices" className="underline hover:text-foreground">
+                  all devices
+                </Link>
+                .
+              </>
+            ),
+          },
+          {
+            question:
+              "Does this ranking include price, hardware or availability?",
+            answer: (
+              <>
+                No. unrom records custom ROM support facts only. Price,
+                hardware, cameras and availability are outside the dataset; see{" "}
+                <Link
+                  to="/methodology"
+                  className="underline hover:text-foreground"
+                >
+                  the methodology
+                </Link>
+                .
+              </>
+            ),
+          },
+          {
+            question: "Is “supported” the same as “safe” or “best quality”?",
+            answer:
+              "No. Supported means a project publishes a build for the device. Hardened, relock and verified-boot flags are documented claims with sources; they are not an unrom rating or guarantee.",
+          },
+        ]}
+      />
     </div>
   );
 }

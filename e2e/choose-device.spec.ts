@@ -66,7 +66,10 @@ test("choose a device opens on the relocking pairs", async ({
   await page.goto("/choose-device");
 
   await expect(
-    page.getByRole("heading", { name: "Most supported devices", level: 1 }),
+    page.getByRole("heading", {
+      name: "Best devices for custom ROM support",
+      level: 1,
+    }),
   ).toBeVisible();
   await expect(
     page.getByText(

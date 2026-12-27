@@ -23,10 +23,19 @@ test("registry-only devices are pages with no ROM data", async ({ page }) => {
   await page.goto("/devices/huawei/madrid");
 
   await expect(
-    page.getByRole("heading", { name: "Huawei Y6 (2019)" }),
+    page.getByRole("heading", {
+      name: "Huawei Y6 (2019) custom ROMs",
+      level: 1,
+    }),
   ).toBeVisible();
-  await expect(page.getByText("No custom ROM data yet")).toBeVisible();
-  await expect(page.getByText("No ROM data yet")).toBeVisible();
+  await expect(
+    page.getByText(
+      /unrom has no listed custom ROM matches for Huawei Y6 \(2019\) \(madrid\) yet/,
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Frequently asked questions" }),
+  ).toBeVisible();
 });
 
 test("device pages say when every ROM is discontinued", async ({ page }) => {

@@ -18,6 +18,14 @@ const PAGES = [
   "/roms",
   "/roms/projectinfinityx",
   "/devices/samsung/a52sxq",
+  "/best-custom-roms",
+  "/best-custom-roms-for-privacy",
+  "/custom-roms-with-relockable-bootloader",
+  "/best-custom-roms-for-old-phones",
+  "/best-custom-roms-for-tablets",
+  "/compare/lineageos-vs-crdroid",
+  "/compare/grapheneos-vs-calyxos",
+  "/compare/lineageos-vs-pixel-experience",
 ];
 
 test("indexable pages expose complete metadata", async ({ page }) => {
@@ -189,12 +197,22 @@ test("section sitemaps list only canonical, indexable pages", async ({
   expect(pageXml).toContain("<loc>https://unrom.com/choose-device</loc>");
   expect(pageXml).toContain("<loc>https://unrom.com/install</loc>");
   expect(pageXml).toContain("<loc>https://unrom.com/browse</loc>");
+  expect(pageXml).toContain("<loc>https://unrom.com/best-custom-roms</loc>");
+  expect(pageXml).toContain(
+    "<loc>https://unrom.com/compare/lineageos-vs-crdroid</loc>",
+  );
+  expect(pageXml).toContain(
+    "<loc>https://unrom.com/best-custom-roms-for-privacy</loc>",
+  );
   expect(pageXml).not.toContain("<loc>https://unrom.com/devices?letter=");
   expect(pageXml).not.toContain("<loc>https://unrom.com/registry</loc>");
 
   const deviceXml = await devices.text();
   expect(deviceXml).toContain(
     "<loc>https://unrom.com/devices/xiaomi/sweet</loc>",
+  );
+  expect(deviceXml).toMatch(
+    /<url><loc>https:\/\/unrom\.com\/devices\/xiaomi\/sweet<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><\/url>/,
   );
   expect(deviceXml).not.toContain(
     "<loc>https://unrom.com/devices/huawei/madrid</loc>",
@@ -205,12 +223,18 @@ test("section sitemaps list only canonical, indexable pages", async ({
 
   const romXml = await roms.text();
   expect(romXml).toContain("<loc>https://unrom.com/roms/lineageos</loc>");
+  expect(romXml).toMatch(
+    /<url><loc>https:\/\/unrom\.com\/roms\/lineageos<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><\/url>/,
+  );
   expect(romXml).toContain("<loc>https://unrom.com/roms/alphadroid</loc>");
   expect(romXml).not.toContain("<loc>https://unrom.com/roms/aokp</loc>");
 
   const pairXml = await pairs.text();
   expect(pairXml).toContain(
     "<loc>https://unrom.com/devices/google/cheetah/grapheneos</loc>",
+  );
+  expect(pairXml).toMatch(
+    /<url><loc>https:\/\/unrom\.com\/devices\/google\/cheetah\/grapheneos<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><\/url>/,
   );
   // Reference-only pairs are reachable but not indexable.
   expect(pairXml).not.toContain(
@@ -220,7 +244,9 @@ test("section sitemaps list only canonical, indexable pages", async ({
 
 test("index titles name the search intent", async ({ page }) => {
   await page.goto("/devices");
-  await expect(page).toHaveTitle("Android devices and ROM support | unrom");
+  await expect(page).toHaveTitle(
+    "Find custom ROMs for your device by name or codename | unrom",
+  );
 
   await page.goto("/brands");
   await expect(page).toHaveTitle("Android brands and ROM coverage | unrom");
@@ -233,12 +259,12 @@ test("index titles name the search intent", async ({ page }) => {
 
   await page.goto("/rom-compatibility");
   await expect(page).toHaveTitle(
-    "Android ROM compatibility: which ROMs work on which devices | unrom",
+    "Custom ROM compatibility checker: which ROMs work with which devices | unrom",
   );
 
   await page.goto("/choose-device");
   await expect(page).toHaveTitle(
-    "Devices with the most documented custom ROM support | unrom",
+    "Best devices for custom ROM support (documented facts) | unrom",
   );
 
   await page.goto("/browse");

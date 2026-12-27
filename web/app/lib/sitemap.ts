@@ -10,6 +10,18 @@ function lastmod(meta: Meta): string | undefined {
     : generatedAt.toISOString();
 }
 
+function validLastmod(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  if (
+    !/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?)?$/.test(
+      value,
+    )
+  ) {
+    return undefined;
+  }
+  return Number.isNaN(new Date(value).getTime()) ? undefined : value;
+}
+
 function xmlResponse(
   body: string,
   meta: Meta,
@@ -33,16 +45,18 @@ export function sitemapResponse(
   paths: readonly string[],
   meta: Meta,
   key: string,
+  options?: { lastmodByPath?: ReadonlyMap<string, string> },
 ): Response {
   const generatedAt = new Date(meta.generatedAt);
   const modified = lastmod(meta);
+  const perPath = options?.lastmodByPath;
   const urls = paths
-    .map(
-      (path) =>
-        `  <url><loc>${SITE_URL}${path}</loc>${
-          modified ? `<lastmod>${modified}</lastmod>` : ""
-        }</url>`,
-    )
+    .map((path) => {
+      const value = perPath ? validLastmod(perPath.get(path)) : modified;
+      return `  <url><loc>${SITE_URL}${path}</loc>${
+        value ? `<lastmod>${value}</lastmod>` : ""
+      }</url>`;
+    })
     .join("\n");
 
   return xmlResponse(

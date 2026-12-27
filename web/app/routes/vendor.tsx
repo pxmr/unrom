@@ -1,7 +1,9 @@
 import { Link, redirect, useLoaderData } from "react-router";
+import { AnswerCard } from "@/components/AnswerCard";
 import { BootloaderPolicyCard } from "@/components/BootloaderPolicyCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import DeviceDirectoryList from "@/components/DeviceDirectoryList";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHeader } from "@/components/PageHeader";
 import {
   BrandPicker,
@@ -126,6 +128,8 @@ async function load(vendorParam: string, request: URL) {
   return {
     vendor: brand.vendor,
     vendorName: brand.vendorName,
+    brandDeviceCount: brand.deviceCount,
+    brandWithRoms: brand.withRoms,
     brands: brands.toSorted(
       (a, b) => bySortKey(a.vendorName, b.vendorName) || 0,
     ),
@@ -162,6 +166,8 @@ export default function VendorRoute() {
   const {
     vendor,
     vendorName,
+    brandDeviceCount,
+    brandWithRoms,
     brands,
     q,
     roms,
@@ -186,6 +192,42 @@ export default function VendorRoute() {
         title={vendorName}
         description={`${formatNumber(total)} ${vendorName} device${total === 1 ? "" : "s"}. Search within the brand or show only devices with ROM data.`}
       />
+
+      <AnswerCard title={`About ${vendorName} custom ROM support`}>
+        <p>
+          {formatNumber(brandDeviceCount)} {vendorName}{" "}
+          {brandDeviceCount === 1 ? "device is" : "devices are"} tracked in the
+          directory, and {formatNumber(brandWithRoms)} have at least one
+          recorded custom ROM build. The list is ordered by documented ROM
+          coverage.
+        </p>
+        <p className="flex flex-wrap gap-x-4 gap-y-1">
+          <Link
+            to="/roms"
+            className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+          >
+            Browse custom ROMs
+          </Link>
+          <Link
+            to="/choose-device"
+            className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+          >
+            Best-supported devices
+          </Link>
+          <Link
+            to="/rom-compatibility"
+            className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+          >
+            Compatibility checker
+          </Link>
+          <Link
+            to="/data"
+            className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+          >
+            Open data & API
+          </Link>
+        </p>
+      </AnswerCard>
 
       {bootloaderPolicy && <BootloaderPolicyCard policy={bootloaderPolicy} />}
 
@@ -244,6 +286,34 @@ export default function VendorRoute() {
         hrefForPage={(target) =>
           vendorHref(vendor, { q: q || undefined, roms, page: target })
         }
+      />
+
+      <FaqSection
+        id="vendor-faq"
+        items={[
+          {
+            question: `How do I find custom ROMs for a ${vendorName} model?`,
+            answer: (
+              <>
+                Search this page by model name or codename, open the device
+                page, or use the{" "}
+                <Link
+                  to="/rom-compatibility"
+                  className="underline hover:text-foreground"
+                >
+                  compatibility checker
+                </Link>{" "}
+                for a cross-device view.
+              </>
+            ),
+          },
+          {
+            question: `Are all ${vendorName} devices supported?`,
+            answer: `No. unrom tracks ${formatNumber(brandDeviceCount)} ${vendorName} ${
+              brandDeviceCount === 1 ? "device" : "devices"
+            }; ${formatNumber(brandWithRoms)} have a recorded custom ROM build. The device page lists the actual matches and sources.`,
+          },
+        ]}
       />
     </div>
   );

@@ -2,6 +2,24 @@ import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
 export default [
   index("routes/home.tsx"),
+  route("best-custom-roms", "routes/best-custom-roms.tsx"),
+  route(
+    "best-custom-roms-for-privacy",
+    "routes/best-custom-roms-for-privacy.tsx",
+  ),
+  route(
+    "custom-roms-with-relockable-bootloader",
+    "routes/custom-roms-with-relockable-bootloader.tsx",
+  ),
+  route(
+    "best-custom-roms-for-old-phones",
+    "routes/best-custom-roms-for-old-phones.tsx",
+  ),
+  route(
+    "best-custom-roms-for-tablets",
+    "routes/best-custom-roms-for-tablets.tsx",
+  ),
+  route("compare/:pair", "routes/compare.tsx"),
   route("browse", "routes/browse.tsx"),
   route("data", "routes/data.tsx"),
   route("legal", "routes/legal.tsx"),

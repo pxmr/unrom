@@ -1,4 +1,5 @@
 import { Link, useLoaderData } from "react-router";
+import { AnswerCard } from "@/components/AnswerCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import DeviceDirectoryList from "@/components/DeviceDirectoryList";
 import { DirectoryChips } from "@/components/DirectoryChips";
@@ -110,6 +111,76 @@ export default function DeviceGroupRoute() {
       />
 
       <PageHeader title={group.heading} description={group.description} />
+
+      <AnswerCard title={`What the ${group.name} group means`}>
+        <p>
+          {group.summary} Group membership is a documented property of a
+          device–ROM pair, not a rating of the device or project. Read{" "}
+          <Link to="/methodology" className="underline hover:text-foreground">
+            the methodology
+          </Link>{" "}
+          for how facts are sourced, and use the{" "}
+          <Link
+            to="/rom-compatibility"
+            className="underline hover:text-foreground"
+          >
+            compatibility checker
+          </Link>{" "}
+          to search every option.
+        </p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          {group.id === "hardened" && (
+            <>
+              <li>
+                <Link
+                  to="/best-custom-roms-for-privacy"
+                  className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+                >
+                  ROMs with documented hardening
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/choose-device"
+                  className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+                >
+                  Best-supported devices
+                </Link>
+              </li>
+            </>
+          )}
+          {group.id === "relock-supported" && (
+            <li>
+              <Link
+                to="/custom-roms-with-relockable-bootloader"
+                className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+              >
+                Custom ROMs with relockable bootloaders
+              </Link>
+            </li>
+          )}
+          {(group.id === "recently-updated" || group.id === "with-roms") && (
+            <>
+              <li>
+                <Link
+                  to="/best-custom-roms"
+                  className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+                >
+                  Best custom ROMs by coverage
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/best-custom-roms-for-old-phones"
+                  className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+                >
+                  Custom ROMs for old phones
+                </Link>
+              </li>
+            </>
+          )}
+        </ul>
+      </AnswerCard>
 
       <div className="flex flex-col gap-4">
         <DirectorySearch action={group.path} q={q} />

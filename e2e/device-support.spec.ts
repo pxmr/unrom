@@ -4,7 +4,7 @@ test("a device page shows the support facts for each ROM", async ({ page }) => {
   await page.goto("/devices/google/cheetah");
 
   await expect(
-    page.getByRole("heading", { name: "Pixel 7 Pro", level: 1 }),
+    page.getByRole("heading", { name: "Pixel 7 Pro custom ROMs", level: 1 }),
   ).toBeVisible();
   const summary = page.locator("p").filter({ hasText: "can relock" }).first();
   await expect(summary).toContainText("hardened");

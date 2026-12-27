@@ -102,6 +102,12 @@
   --radius-4xl: 2.75rem;
 }
 
+/* Keep the smallest type utility at 13px: no text should fall below the
+   site's readability floor. */
+@theme {
+  --text-xs: 0.8125rem;
+}
+
 /* The mega menu is the one surface that moves: a short entrance and exit, not
    a hover effect. Everything else stays still. The duration needs `!important`
    to survive the global animation reset below; the class out-ranks the

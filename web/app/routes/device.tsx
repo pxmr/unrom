@@ -1,13 +1,22 @@
-import { Link, redirect, useLoaderData } from "react-router";
+import {
+  Link,
+  redirect,
+  useLoaderData,
+  useRouteLoaderData,
+} from "react-router";
 import { ExternalLink } from "lucide-react";
+import { AnswerCard } from "@/components/AnswerCard";
 import { BootloaderPolicyCard } from "@/components/BootloaderPolicyCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import DeviceRomsTable from "@/components/DeviceRomsTable";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHeader } from "@/components/PageHeader";
 import { Badge } from "@/components/ui/badge";
+import { dataCheckedLabel, datasetDate, latestBuildDate } from "@/lib/content";
 import { fetchBootloaderPolicy, fetchDevice } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
 import { brandedDeviceName } from "@/lib/devices";
+import { isIndexableDevice } from "@/lib/indexing";
 import {
   SITE_URL,
   errorMeta,
@@ -67,12 +76,13 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
 
   const updatedAt = updatedAtFromMatches(matches);
   const name = brandedDeviceName(device);
+  const indexable = isIndexableDevice(device);
   const current = currentRoms(device.roms);
   const discontinued = allRomsDiscontinued(current);
   const count = current.length;
   const description =
     device.roms.length === 0
-      ? `The ${name} (${device.codename}). unrom tracks this device but holds no custom ROM build data for it yet.`
+      ? `unrom tracks ${name} (${device.codename}) but has no listed custom ROM matches for it yet. See the compatibility checker and source policy.`
       : count === 0
         ? `The ${name} (${device.codename}) is listed only as legacy or unsupported by the recorded ROM projects.`
         : discontinued
@@ -88,15 +98,13 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
     ...pageMeta({
       title:
         device.roms.length === 0
-          ? `${name} (${device.codename}) | unrom`
+          ? `Does ${name} support custom ROMs? | unrom`
           : `${name} (${device.codename}) custom ROMs | unrom`,
       description,
       path: `/devices/${device.vendor}/${device.codename}`,
     }),
     ...modifiedMeta(updatedAt),
-    ...(device.roms.length === 0
-      ? [{ name: "robots", content: "noindex" }]
-      : []),
+    ...(indexable ? [] : [{ name: "robots", content: "noindex" }]),
     {
       "script:ld+json": {
         "@context": "https://schema.org",
@@ -128,19 +136,110 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
 export default function DeviceRoute() {
   const { device, bootloaderPolicy, recentCutoff } =
     useLoaderData<typeof loader>();
+  const root = useRouteLoaderData("root") as { updatedAt?: string } | undefined;
+  const name = device.name ?? device.codename;
   const current = currentRoms(device.roms);
   const discontinued = allRomsDiscontinued(current);
   const count = current.length;
-  const description =
-    device.roms.length === 0
-      ? "No custom ROM data yet."
-      : count === 0
-        ? "Listed only as legacy or unsupported by the recorded ROM projects."
-        : discontinued
-          ? count === 1
-            ? "The only custom ROM listed is marked discontinued upstream."
-            : `Supported by ${count} custom ROMs, all marked discontinued upstream.`
-          : `Supported by ${count} custom ${count === 1 ? "ROM" : "ROMs"}.`;
+  const hasRoms = device.roms.length > 0;
+  const description = !hasRoms
+    ? "No listed custom ROM matches yet."
+    : count === 0
+      ? "Listed only as legacy or unsupported by the recorded ROM projects."
+      : discontinued
+        ? count === 1
+          ? "The only custom ROM listed is marked discontinued upstream."
+          : `Supported by ${count} custom ROMs, all marked discontinued upstream.`
+        : `Supported by ${count} custom ${count === 1 ? "ROM" : "ROMs"}.`;
+  const answerSummary = !hasRoms
+    ? `unrom has no listed custom ROM matches for ${name} (${device.codename}) yet. That is not proof no ROM exists anywhere: unrom records sourced project build data.`
+    : count === 0
+      ? `No current custom ROM is listed for ${name}: every recorded entry is marked legacy or unsupported by its project.`
+      : discontinued
+        ? count === 1
+          ? "The only listed build is marked discontinued upstream."
+          : `All ${count} listed custom ROMs are marked discontinued upstream.`
+        : `Supported by ${count} current custom ${count === 1 ? "ROM" : "ROMs"}.`;
+  const newest = latestBuildDate(device.roms);
+  const hardened = device.roms.filter((rom) => rom.hardened).length;
+  const relock = device.roms.filter(
+    (rom) => rom.relock?.status === "supported",
+  ).length;
+  const verifiedBoot = device.roms.filter(
+    (rom) => rom.verifiedBoot?.status === "supported",
+  ).length;
+  const checked = dataCheckedLabel(root?.updatedAt);
+  const checkedDate = datasetDate(root?.updatedAt);
+  const unlockStatus = device.bootloaderUnlock
+    ? device.bootloaderUnlock.status
+    : (bootloaderPolicy?.status ?? "unknown");
+
+  const faq = [
+    {
+      question: `Does ${name} support custom ROMs?`,
+      answer: !hasRoms
+        ? `unrom has no listed custom ROM matches for ${name} yet. That is not proof no custom ROM exists anywhere; check the project sources and the compatibility checker.`
+        : count === 0
+          ? `No current build is listed for ${name}. ${device.roms.length} recorded ${
+              device.roms.length === 1 ? "entry is" : "entries are"
+            } marked legacy or unsupported by the project.`
+          : discontinued
+            ? `unrom lists ${count} custom ${
+                count === 1 ? "ROM" : "ROMs"
+              } for ${name}, all marked discontinued upstream by their projects.`
+            : `Yes. unrom lists ${count} current custom ${
+                count === 1 ? "ROM" : "ROMs"
+              } for ${name}, each with the source of the build claim.`,
+    },
+    {
+      question: `How many custom ROMs support ${name}?`,
+      answer: hasRoms
+        ? `${count} current ${
+            count === 1 ? "ROM is" : "ROMs are"
+          } listed. See the ROM table for each build and source.`
+        : "0 listed matches in unrom so far. Browse the compatibility checker to search by model or codename.",
+    },
+    {
+      question: `What is the newest custom ROM build for ${name}?`,
+      answer: newest
+        ? `The newest build date the recorded sources publish is ${formatDate(newest)}. Check the source link for the exact build.`
+        : "The recorded sources do not publish a build date for this device.",
+    },
+    {
+      question: `Can the ${name} bootloader be unlocked or relocked?`,
+      answer: (
+        <>
+          The recorded bootloader unlock status is {unlockStatus}. See the
+          Bootloader unlock section and its official source; carrier, region and
+          model variant can differ. unrom does not publish unlock instructions;
+          read the{" "}
+          <Link to="/methodology" className="underline hover:text-foreground">
+            methodology
+          </Link>
+          .
+        </>
+      ),
+    },
+    {
+      question: "Does unrom provide install instructions or ROM downloads?",
+      answer: (
+        <>
+          No. unrom links each project&apos;s source pages and install guides
+          where published; it does not host ROM files or publish flashing steps.
+          See{" "}
+          <Link to="/install" className="underline hover:text-foreground">
+            how install guides work
+          </Link>
+          .
+        </>
+      ),
+    },
+    {
+      question: `Will banking apps or Play Integrity work on ${name} after installing a ROM?`,
+      answer:
+        "unrom does not track banking-app or Play Integrity status. It depends on the ROM, device and setup and is not guaranteed; check the project and community documentation.",
+    },
+  ];
 
   return (
     <div className="flex flex-col gap-8">
@@ -155,7 +254,7 @@ export default function DeviceRoute() {
         />
 
         <PageHeader
-          title={device.name ?? device.codename}
+          title={`${name} custom ROMs`}
           badge={
             <Badge
               variant="outline"
@@ -167,6 +266,70 @@ export default function DeviceRoute() {
           description={description}
         />
       </div>
+
+      <AnswerCard title={`Quick answer: custom ROMs for ${name}`}>
+        <p>
+          <strong className="font-semibold text-foreground">
+            {answerSummary}
+          </strong>
+        </p>
+        <p>
+          <strong className="font-semibold text-foreground">
+            Newest build:
+          </strong>{" "}
+          {newest ? (
+            <>
+              <time dateTime={newest}>{formatDate(newest)}</time>.
+            </>
+          ) : (
+            "not published by the recorded sources."
+          )}
+        </p>
+        {hasRoms && (
+          <p>
+            Recorded support facts: {hardened} hardened · {relock} can relock ·{" "}
+            {verifiedBoot} verified boot.
+          </p>
+        )}
+        {checked && (
+          <p>
+            {checkedDate ? (
+              <time dateTime={checkedDate}>{checked}</time>
+            ) : (
+              checked
+            )}
+            .
+          </p>
+        )}
+        <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          {hasRoms && (
+            <li>
+              <a
+                href="#roms"
+                className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+              >
+                Skip to the ROM table
+              </a>
+            </li>
+          )}
+          <li>
+            <Link
+              to="/rom-compatibility"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              Check another device
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/install"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              How install guides work
+            </Link>
+          </li>
+        </ul>
+      </AnswerCard>
 
       <BootloaderPolicyCard
         policy={bootloaderPolicy}
@@ -188,15 +351,57 @@ export default function DeviceRoute() {
         <VendorSupportCard support={device.vendorSupport} />
       )}
 
-      <div className="flex flex-col gap-4">
-        <SupportSummary roms={device.roms} />
-        <DeviceRomsTable
-          roms={device.roms}
-          vendor={device.vendor}
-          codename={device.codename}
-          recentCutoff={recentCutoff}
-        />
-      </div>
+      {hasRoms && (
+        <section aria-labelledby="roms" className="flex flex-col gap-4">
+          <h2
+            id="roms"
+            className="font-heading text-2xl font-bold tracking-tight"
+          >
+            Custom ROMs for {name}
+          </h2>
+          <SupportSummary roms={device.roms} />
+          <DeviceRomsTable
+            roms={device.roms}
+            vendor={device.vendor}
+            codename={device.codename}
+            recentCutoff={recentCutoff}
+          />
+        </section>
+      )}
+
+      <section aria-labelledby="choose-rom" className="flex flex-col gap-3">
+        <h2
+          id="choose-rom"
+          className="font-heading text-2xl font-bold tracking-tight"
+        >
+          How to choose a ROM for {name}
+        </h2>
+        <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+          <li>
+            Active or discontinued status comes from the project itself; check
+            the status shown in the ROM table.
+          </li>
+          <li>
+            Build dates and Android versions are what the project&apos;s own
+            device list reports. Open the source link before flashing.
+          </li>
+          <li>
+            Hardened, relocking and verified-boot flags are documented facts
+            with sources. Absence means not documented by the source, not
+            unsupported.
+          </li>
+          <li>
+            unrom links official project pages and install guides; it does not
+            publish flashing steps or host files. See{" "}
+            <Link to="/install" className="underline hover:text-foreground">
+              the install overview
+            </Link>
+            .
+          </li>
+        </ul>
+      </section>
+
+      <FaqSection items={faq} id="device-faq" />
 
       <DeviceIdentity device={device} />
     </div>

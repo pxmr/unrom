@@ -131,8 +131,8 @@ export default function Home() {
               Find the ROMs your device can run
             </h1>
             <p className="max-sm:order-3 max-w-[44ch] text-[15.5px] leading-relaxed text-panel-foreground/75 sm:text-[1.06rem]">
-              Which custom ROMs work on which devices, taken from each project's
-              own build pages — with a source link you can check.
+              Custom ROMs for your device, taken from each project&apos;s own
+              build pages — with a source link you can check.
             </p>
             {/* On phones the field follows the headline: at 320px wide the lead
                 paragraph pushed it to the bottom of the first screen. From
@@ -145,14 +145,23 @@ export default function Home() {
                 is a control with a 44px target, not a sentence: fine print
                 under the field reads as help text. On phones the field follows
                 the headline and this follows the lead paragraph. */}
-            <Link
-              to="/choose-device"
-              prefetch="intent"
-              className="max-sm:order-4 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-panel-foreground/25 px-5 text-[14px] font-[650] text-panel-foreground outline-none transition-colors hover:border-panel-foreground/45 hover:bg-panel-foreground/5 focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              Most supported devices
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+            <div className="max-sm:order-4 flex flex-wrap items-center gap-2">
+              <Link
+                to="/choose-device"
+                prefetch="intent"
+                className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-panel-foreground/25 px-5 text-[14px] font-[650] text-panel-foreground outline-none transition-colors hover:border-panel-foreground/45 hover:bg-panel-foreground/5 focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                Most supported devices
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/rom-compatibility"
+                prefetch="intent"
+                className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full px-3 text-[14px] font-[650] text-panel-foreground/80 underline-offset-4 outline-none transition-colors hover:text-panel-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                Check custom ROM compatibility
+              </Link>
+            </div>
           </div>
 
           {slides.length > 0 && (

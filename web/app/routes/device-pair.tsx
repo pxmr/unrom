@@ -7,6 +7,7 @@ import { StatusPill } from "@/components/StatusPill";
 import { fetchDevice } from "@/lib/data";
 import { formatDate, formatMonth } from "@/lib/dates";
 import { brandedDeviceName } from "@/lib/devices";
+import { installLink } from "@/lib/install";
 import { isIndexablePair, pairPath } from "@/lib/pairs";
 import {
   SITE_URL,
@@ -35,15 +36,6 @@ export async function loader({ params }: Route.LoaderArgs) {
 
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   return load(params);
-}
-
-function installLink(rom: RomSupport): { url: string; label: string } | null {
-  if (rom.installUrl)
-    return { url: rom.installUrl, label: "Official install guide" };
-  if (rom.projectInstallUrl) {
-    return { url: rom.projectInstallUrl, label: "Project install guide" };
-  }
-  return null;
 }
 
 function pairFacts(rom: RomSupport, deviceName: string): string {

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DirectorySearch } from "@/components/directory";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHeader } from "@/components/PageHeader";
 import { pageMeta } from "@/lib/seo";
 import type { Route } from "./+types/install";
@@ -133,9 +134,81 @@ export default function InstallRoute() {
             <Link to="/devices" className="underline hover:text-foreground">
               the device page
             </Link>
+            . Use the{" "}
+            <Link
+              to="/rom-compatibility"
+              className="underline hover:text-foreground"
+            >
+              compatibility checker
+            </Link>{" "}
+            to cross-check ROMs and devices,{" "}
+            <Link
+              to="/choose-device"
+              className="underline hover:text-foreground"
+            >
+              compare documented device support
+            </Link>
+            , and read{" "}
+            <Link to="/methodology" className="underline hover:text-foreground">
+              the methodology
+            </Link>
             .
           </p>
         </section>
+
+        <FaqSection
+          id="install-faq"
+          items={[
+            {
+              question: "Do I need root to install a custom ROM?",
+              answer:
+                "unrom does not provide flashing steps, and requirements vary by device and project. Follow the install guide the project publishes for your exact model.",
+            },
+            {
+              question: "Can I install a custom ROM on any Android phone?",
+              answer: (
+                <>
+                  No. A project must publish a build for your device or
+                  codename, and bootloader policy and device quirks matter.
+                  Check{" "}
+                  <Link
+                    to="/rom-compatibility"
+                    className="underline hover:text-foreground"
+                  >
+                    the compatibility checker
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    to="/devices"
+                    className="underline hover:text-foreground"
+                  >
+                    the device directory
+                  </Link>
+                  .
+                </>
+              ),
+            },
+            {
+              question: "Will banking apps work after installing a custom ROM?",
+              answer:
+                "unrom does not track banking-app or Play Integrity status. It depends on the ROM, device and setup and is not guaranteed; check the project and community documentation.",
+            },
+            {
+              question: "Why does unrom not host ROM downloads?",
+              answer: (
+                <>
+                  unrom links official project sources and install guides
+                  instead of mirroring builds. The product is access to the
+                  data; see{" "}
+                  <Link to="/data" className="underline hover:text-foreground">
+                    the open data and API
+                  </Link>
+                  .
+                </>
+              ),
+            },
+          ]}
+        />
       </div>
     </div>
   );

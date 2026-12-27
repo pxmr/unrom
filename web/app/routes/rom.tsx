@@ -1,6 +1,8 @@
 import { ExternalLink } from "lucide-react";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData, useRouteLoaderData } from "react-router";
+import { AnswerCard } from "@/components/AnswerCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { FaqSection } from "@/components/FaqSection";
 import { ROM_COLOR_MARKS, ROM_LOGOS, ROM_MARKS } from "@/components/RomPhone";
 import { RomMark } from "@/components/RomMark";
 import { StatusPill } from "@/components/StatusPill";
@@ -18,6 +20,7 @@ import {
   updatedAtFromMatches,
 } from "@/lib/seo";
 import { staleBuildLabel } from "@/lib/freshness";
+import { dataCheckedLabel, datasetDate } from "@/lib/content";
 import { formatNumber } from "@/lib/utils";
 import { formatDate } from "@/lib/dates";
 import type { RomDetail } from "@/lib/types";
@@ -53,12 +56,16 @@ function buildSummary(rom: RomDetail): string | null {
 
 /** The pipeline's last successful read of the sources behind this ROM. */
 function sourceReached(rom: RomDetail): string | null {
+  const newest = latestSourceCheck(rom);
+  return newest ? `Last source fetch ${formatDate(newest)}` : null;
+}
+
+function latestSourceCheck(rom: RomDetail): string | null {
   const successes = rom.sourceHealth
-    .map((source) => source.lastSuccessAt)
+    .map((source) => source.lastSuccessAt?.slice(0, 10))
     .filter((value): value is string => Boolean(value))
     .sort();
-  const newest = successes.at(-1);
-  return newest ? `Last source fetch ${formatDate(newest.slice(0, 10))}` : null;
+  return successes.at(-1) ?? null;
 }
 
 /** The newest commit in the project's roster repository, when tracked. */
@@ -144,16 +151,50 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
   ];
 };
 
+const COMPARISONS_BY_ROM: Record<
+  string,
+  Array<{ to: string; label: string }>
+> = {
+  lineageos: [
+    { to: "/compare/lineageos-vs-crdroid", label: "LineageOS vs crDroid" },
+    {
+      to: "/compare/lineageos-vs-pixel-experience",
+      label: "LineageOS vs Pixel Experience",
+    },
+  ],
+  crdroid: [
+    { to: "/compare/lineageos-vs-crdroid", label: "LineageOS vs crDroid" },
+  ],
+  grapheneos: [
+    { to: "/compare/grapheneos-vs-calyxos", label: "GrapheneOS vs CalyxOS" },
+  ],
+  calyxos: [
+    { to: "/compare/grapheneos-vs-calyxos", label: "GrapheneOS vs CalyxOS" },
+  ],
+  pixelexperience: [
+    {
+      to: "/compare/lineageos-vs-pixel-experience",
+      label: "LineageOS vs Pixel Experience",
+    },
+  ],
+};
+
 export default function RomRoute() {
   const { rom } = useLoaderData<typeof loader>();
+  const root = useRouteLoaderData("root") as { updatedAt?: string } | undefined;
 
   const description = romDescription(rom);
   const build = buildSummary(rom);
   const reached = sourceReached(rom);
+  const sourceChecked = latestSourceCheck(rom);
   const roster = rosterUpdated(rom);
   const failed = rom.sourceHealth.filter((source) => source.lastError);
   const stale = staleBuildLabel(rom.build?.newest, rom.status);
   const mark = ROM_MARKS[rom.id] ?? ROM_LOGOS[rom.id];
+  const checked = dataCheckedLabel(root?.updatedAt);
+  const checkedDate = datasetDate(root?.updatedAt);
+  const comparisons = COMPARISONS_BY_ROM[rom.id] ?? [];
+  const newest = rom.build?.newest ?? null;
   useRomPalette(rom.id);
 
   return (
@@ -170,7 +211,7 @@ export default function RomRoute() {
         <div className="relative z-10 flex min-w-0 flex-col gap-6">
           <div className="flex min-w-0 flex-col gap-3">
             <h1 className="font-heading text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">
-              {rom.name}
+              {rom.name} supported devices
             </h1>
             {rom.tagline && (
               <p className="max-w-[62ch] text-sm leading-relaxed text-panel-foreground/75">
@@ -277,7 +318,285 @@ export default function RomRoute() {
         </div>
       </div>
 
-      <RomDevicesTable devices={rom.devices} />
+      <AnswerCard title={`${rom.name} at a glance`}>
+        <p>
+          <StatusPill status={rom.status} />{" "}
+          <strong className="font-semibold text-foreground">{rom.name}</strong>{" "}
+          {rom.deviceCount === 0
+            ? "has no device builds in the unrom dataset yet."
+            : `supports ${formatNumber(rom.deviceCount)} ${
+                rom.deviceCount === 1 ? "device" : "devices"
+              }, as recorded in the dataset.`}
+        </p>
+        {rom.tagline && <p>{rom.tagline}</p>}
+        <p>
+          <strong className="font-semibold text-foreground">
+            Newest build:
+          </strong>{" "}
+          {newest ? (
+            <>
+              <time dateTime={newest}>{formatDate(newest)}</time>.
+            </>
+          ) : (
+            "not published by the recorded sources."
+          )}
+          {sourceChecked && <> Sources checked {formatDate(sourceChecked)}.</>}
+          {rom.rosterUpdatedAt && (
+            <> Roster commit {formatDate(rom.rosterUpdatedAt)}.</>
+          )}
+        </p>
+        {checked && (
+          <p>
+            {checkedDate ? (
+              <time dateTime={checkedDate}>{checked}</time>
+            ) : (
+              checked
+            )}
+            .{" "}
+            <Link
+              to="/data"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              Open data & API
+            </Link>{" "}
+            and{" "}
+            <Link
+              to="/methodology"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              methodology
+            </Link>
+            .
+          </p>
+        )}
+        <p>
+          Official project page:{" "}
+          {rom.sourceUrl ? (
+            <a
+              href={rom.sourceUrl}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              Project homepage for {rom.name}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            "not recorded."
+          )}
+        </p>
+      </AnswerCard>
+
+      <section
+        aria-labelledby="supported-devices"
+        className="flex flex-col gap-4"
+      >
+        <h2
+          id="supported-devices"
+          className="font-heading text-xl font-bold tracking-tight"
+        >
+          Supported devices
+        </h2>
+        <RomDevicesTable devices={rom.devices} />
+      </section>
+
+      <section
+        aria-labelledby="status-freshness"
+        className="flex max-w-[72ch] flex-col gap-2 text-sm leading-relaxed text-muted-foreground"
+      >
+        <h2
+          id="status-freshness"
+          className="font-heading text-xl font-bold tracking-tight text-foreground"
+        >
+          Status and freshness
+        </h2>
+        <p>
+          {rom.status === "active"
+            ? "Active means the project still ships builds. "
+            : rom.status === "discontinued"
+              ? "Discontinued means the project has stopped shipping builds. "
+              : "Unknown means the project makes no lifecycle statement in the recorded sources. "}
+          Status is the project&apos;s own state where recorded, not an unrom
+          rating.
+        </p>
+        <p>
+          {rom.build
+            ? `The project's newest build on record is ${formatDate(rom.build.newest)}, reported for ${formatNumber(rom.build.devicesWithBuild)} of ${formatNumber(rom.deviceCount)} devices.`
+            : "No build date is published by the recorded sources for this ROM."}
+          {rom.sourceHealth.some((source) => source.lastSuccessAt)
+            ? " The pipeline's most recent source check is shown in the summary above."
+            : ""}
+          {rom.rosterUpdatedAt
+            ? ` Newest roster commit: ${formatDate(rom.rosterUpdatedAt)}.`
+            : ""}
+        </p>
+        <p className="flex flex-wrap gap-x-4 gap-y-1">
+          {rom.sourceUrl && (
+            <a
+              href={rom.sourceUrl}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              Project homepage
+            </a>
+          )}
+          {rom.build?.sourceUrl && (
+            <a
+              href={rom.build.sourceUrl}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              Build release feed
+            </a>
+          )}
+          {rom.rosterUrl && (
+            <a
+              href={rom.rosterUrl}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              Roster commits
+            </a>
+          )}
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="how-to-install"
+        className="flex max-w-[72ch] flex-col gap-2 text-sm leading-relaxed text-muted-foreground"
+      >
+        <h2
+          id="how-to-install"
+          className="font-heading text-xl font-bold tracking-tight text-foreground"
+        >
+          How to install
+        </h2>
+        <p>
+          unrom does not publish flashing steps or host ROM files. Follow the
+          install guidance the project publishes for your exact device, then
+          read{" "}
+          <Link to="/install" className="underline hover:text-foreground">
+            how install guides work
+          </Link>
+          .
+        </p>
+      </section>
+
+      <FaqSection
+        id="rom-faq"
+        items={[
+          {
+            question: `Is ${rom.name} still maintained?`,
+            answer:
+              rom.status === "active"
+                ? `Yes, the project is marked active in the recorded sources.${
+                    newest
+                      ? ` The newest build date is ${formatDate(newest)}.`
+                      : ""
+                  }`
+                : rom.status === "discontinued"
+                  ? `No, the project is marked discontinued upstream.${
+                      newest
+                        ? ` The newest recorded build date is ${formatDate(newest)}.`
+                        : ""
+                    }`
+                  : `The recorded sources do not state whether ${rom.name} is still maintained.${
+                      newest
+                        ? ` The newest recorded build date is ${formatDate(newest)}.`
+                        : ""
+                    }`,
+          },
+          {
+            question: `Which devices does ${rom.name} support?`,
+            answer: (
+              <>
+                {rom.deviceCount === 0
+                  ? "No device builds are recorded in unrom yet."
+                  : `${formatNumber(rom.deviceCount)} ${
+                      rom.deviceCount === 1 ? "device is" : "devices are"
+                    } recorded.`}{" "}
+                <a
+                  href="#supported-devices"
+                  className="underline hover:text-foreground"
+                >
+                  See the device table
+                </a>
+                .
+              </>
+            ),
+          },
+          {
+            question: `How does ${rom.name} compare?`,
+            answer:
+              comparisons.length > 0 ? (
+                <>
+                  Compare documented facts side by side:{" "}
+                  {comparisons.map((comparison, index) => (
+                    <span key={comparison.to}>
+                      {index > 0 && " · "}
+                      <Link
+                        to={comparison.to}
+                        className="underline hover:text-foreground"
+                      >
+                        {comparison.label}
+                      </Link>
+                    </span>
+                  ))}
+                  .
+                </>
+              ) : (
+                <>
+                  See{" "}
+                  <Link
+                    to="/best-custom-roms"
+                    className="underline hover:text-foreground"
+                  >
+                    custom ROMs by coverage and documented facts
+                  </Link>{" "}
+                  or the{" "}
+                  <Link
+                    to="/rom-compatibility"
+                    className="underline hover:text-foreground"
+                  >
+                    compatibility checker
+                  </Link>
+                  .
+                </>
+              ),
+          },
+          {
+            question: "Where are the download and install instructions?",
+            answer: (
+              <>
+                unrom links the project source, not builds or flashing steps.
+                {rom.sourceUrl && (
+                  <>
+                    {" "}
+                    Open{" "}
+                    <a
+                      href={rom.sourceUrl}
+                      target="_blank"
+                      rel="noopener"
+                      className="underline hover:text-foreground"
+                    >
+                      the {rom.name} project page
+                    </a>{" "}
+                    and{" "}
+                  </>
+                )}
+                read{" "}
+                <Link to="/install" className="underline hover:text-foreground">
+                  how install guides work
+                </Link>
+                .
+              </>
+            ),
+          },
+        ]}
+      />
     </div>
   );
 }

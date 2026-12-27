@@ -174,7 +174,10 @@ test("most supported opens the support ranking", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/choose-device$/);
   await expect(
-    page.getByRole("heading", { name: "Most supported devices", level: 1 }),
+    page.getByRole("heading", {
+      name: "Best devices for custom ROM support",
+      level: 1,
+    }),
   ).toBeVisible();
   await expect(page.locator("main ul > li").first()).toBeVisible();
 });
@@ -334,7 +337,9 @@ test("device group pages list their property", async ({ page }) => {
 test("a brand page lists its devices", async ({ page }) => {
   await page.goto("/devices/xiaomi");
 
-  await expect(page.getByRole("heading", { name: "Xiaomi" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Xiaomi", level: 1, exact: true }),
+  ).toBeVisible();
   await expect(page.locator("a.device-row").first()).toBeVisible();
 });
 
@@ -387,7 +392,10 @@ test("the directory waits for a query", async ({ page }) => {
   await page.goto("/devices");
 
   await expect(
-    page.getByRole("heading", { name: "Find your device", level: 1 }),
+    page.getByRole("heading", {
+      name: "Find custom ROMs for your device",
+      level: 1,
+    }),
   ).toBeVisible();
   await expect(page.locator(".index-frame")).toHaveCount(0);
 });
@@ -414,7 +422,7 @@ test("old letter URLs redirect to the directory", async ({ page }) => {
   await page.waitForURL("**/devices");
   await expect(
     page.getByRole("heading", {
-      name: "Find your device",
+      name: "Find custom ROMs for your device",
       level: 1,
       exact: true,
     }),

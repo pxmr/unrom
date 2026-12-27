@@ -97,6 +97,35 @@ export default function BrandsRoute() {
         description={`${brands.length} brands and ${formatNumber(devices)} devices, ${formatNumber(withRoms)} with custom ROM data. Ranked by ROM coverage.`}
       />
 
+      <section
+        aria-labelledby="brands-coverage"
+        className="flex max-w-[72ch] flex-col gap-2 text-sm leading-relaxed text-muted-foreground"
+      >
+        <h2
+          id="brands-coverage"
+          className="font-heading text-xl font-bold tracking-tight text-foreground"
+        >
+          Brands with custom ROM coverage
+        </h2>
+        <p>
+          {brands.length} brands and {formatNumber(devices)} devices are
+          tracked, {formatNumber(withRoms)} of them with custom ROM
+          compatibility data. Brands are listed by how many devices have ROM
+          data, not by volume of phones. Start from{" "}
+          <Link to="/devices" className="underline hover:text-foreground">
+            all devices
+          </Link>{" "}
+          or use the{" "}
+          <Link
+            to="/rom-compatibility"
+            className="underline hover:text-foreground"
+          >
+            compatibility checker
+          </Link>{" "}
+          to search by model or codename.
+        </p>
+      </section>
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <SearchInput
           id="brands-search"

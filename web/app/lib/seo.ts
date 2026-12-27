@@ -156,6 +156,27 @@ export function updatedAtFromMatches(
   return rest > 0 ? `${shown} and ${rest} more` : shown;
 }
 
+interface WebPageLdInput {
+  name: string;
+  description: string;
+  path: string;
+}
+
+/** `WebPage` for content pages whose main entity is the page itself. */
+export function webPageLd({
+  name,
+  description,
+  path,
+}: WebPageLdInput): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+  };
+}
+
 interface JsonLdItem {
   name: string;
   path: string;
