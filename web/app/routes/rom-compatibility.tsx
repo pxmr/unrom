@@ -10,6 +10,7 @@ import {
   FilterToggle,
 } from "@/components/directory";
 import { fetchOptionsPage } from "@/lib/data";
+import { lifecycleLabel } from "@/lib/content";
 import { formatDate } from "@/lib/dates";
 import { brandedDeviceName } from "@/lib/devices";
 import {
@@ -208,7 +209,7 @@ function OptionRow({ option }: { option: DeviceOption }) {
         )}
         {option.lifecycle && (
           <Chip
-            label={option.lifecycle.summary}
+            label={lifecycleLabel(option.lifecycle.status)}
             href={option.lifecycle.sourceUrl}
             ariaLabel={`Lifecycle source for ${option.romName}`}
             title={option.lifecycle.summary}

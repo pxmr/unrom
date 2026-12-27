@@ -22,6 +22,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { RomLogo } from "@/components/RomLogo";
 import { dataCheckedLabel, datasetDate } from "@/lib/content";
 import { fetchAllSupportRanking, fetchQualityPairs } from "@/lib/data";
+import { lifecycleLabel } from "@/lib/content";
 import { formatDate } from "@/lib/dates";
 import { brandedDeviceName } from "@/lib/devices";
 import { pairPath } from "@/lib/pairs";
@@ -675,7 +676,7 @@ function FilterPill({
       onClick={onClick}
       className={
         selected
-          ? "inline-flex h-8 items-center gap-1.5 rounded-full border border-transparent bg-brand px-3 text-sm font-semibold text-brand-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          ? "inline-flex h-8 items-center gap-1.5 rounded-full border border-transparent bg-brand px-3 text-sm font-semibold text-brand-foreground outline-none transition-colors hover:bg-brand/90 focus-visible:ring-3 focus-visible:ring-ring/50"
           : "inline-flex h-8 items-center gap-1.5 rounded-full border border-dashed border-border bg-transparent px-3 text-sm font-semibold text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
       }
     >
@@ -856,7 +857,7 @@ const PairOption = memo(function PairOption({
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
             {option.lifecycle && (
               <OptionFact
-                label={option.lifecycle.summary}
+                label={lifecycleLabel(option.lifecycle.status)}
                 title={option.lifecycle.summary}
               />
             )}

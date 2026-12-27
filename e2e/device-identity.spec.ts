@@ -15,7 +15,7 @@ test("device identity shows curation provenance", async ({ page }) => {
 test("device pages mark a discontinued ROM", async ({ page }) => {
   await page.goto("/devices/asus/X00TD");
 
-  const row = page.getByRole("row", { name: /ArrowOS/ });
+  const row = page.locator('main li[id="rom-arrowos"]');
   await expect(row.getByText("Discontinued", { exact: true })).toBeVisible();
 });
 
@@ -42,35 +42,28 @@ test("device pages say when every ROM is discontinued", async ({ page }) => {
   await page.goto("/devices/lenovo/jd2019");
   await expect(
     page.getByText(
-      "Supported by 3 custom ROMs, all marked discontinued upstream.",
+      "4 custom ROMs for Lenovo Z5s (OSS vendor). Every current entry is marked discontinued upstream.",
     ),
   ).toBeVisible();
 
   await page.goto("/devices/lenovo/jd2019p");
   await expect(
-    page.getByText(
-      "The only custom ROM listed is marked discontinued upstream.",
-    ),
+    page.getByText("The only listed build is marked discontinued upstream."),
   ).toBeVisible();
 });
 
-test("device rows mark a citation the pipeline derived", async ({ page }) => {
+test("device rows expose reference urls without derived markers", async ({
+  page,
+}) => {
   await page.goto("/devices/xiaomi/peridot");
 
-  const marker = (row: import("@playwright/test").Locator) =>
-    row.getByRole("link", { name: "Derived link: how this works" });
-
-  // PixelOS publishes no per-device page, so its link is built from the
-  // codename; crDroid publishes one.
-  const derived = page
-    .getByRole("row")
-    .filter({ has: page.getByRole("link", { name: "PixelOS", exact: true }) });
-  await expect(marker(derived)).toBeVisible();
-
-  const observed = page
-    .getByRole("row")
-    .filter({ has: page.getByRole("link", { name: "crDroid", exact: true }) });
-  await expect(marker(observed)).toHaveCount(0);
+  const derived = page.locator('main li[id="rom-pixelos"]');
+  await expect(
+    derived.getByRole("link", { name: /Open reference/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Derived link: how this works" }),
+  ).toHaveCount(0);
 });
 
 test("device pages say when no bootloader policy is recorded", async ({
@@ -155,11 +148,9 @@ test("device pages show the newest build's date, patch level and Android version
 }) => {
   await page.goto("/devices/xiaomi/peridot");
 
-  const row = page.getByRole("row").filter({
-    has: page.getByRole("cell", { name: "LineageOS", exact: true }),
-  });
-  await expect(row).toContainText(/\d{1,2} [A-Z][a-z]{2} \d{4}/);
-  await expect(row).toContainText(/patch [A-Z][a-z]{2} \d{4}/);
+  const row = page.locator('main li[id="rom-lineageos"]');
+  await expect(row).toContainText(/\d{1,2} [A-Z][a-z]+ \d{4}/);
+  await expect(row).toContainText(/patch [A-Z][a-z]+ \d{4}/);
   await expect(row).toContainText(/Android \d+/);
 });
 
@@ -168,30 +159,28 @@ test("device pages say when a source publishes no build metadata", async ({
 }) => {
   await page.goto("/devices/xiaomi/peridot");
 
-  const row = page.getByRole("row").filter({
-    has: page.getByRole("cell", { name: "Clover", exact: true }),
-  });
-  await expect(row.getByText("Not published", { exact: true })).toBeVisible();
+  const row = page.locator('main li[id="rom-clover"]');
+  await expect(
+    row.getByText("No build date published", { exact: true }),
+  ).toBeVisible();
 });
 
-test("the build column sorts newest first, with unknown dates last", async ({
+test("ROM options are ranked by documented facts as one flat list", async ({
   page,
 }) => {
-  await page.goto("/devices/xiaomi/peridot");
+  await page.goto("/devices/google/cheetah");
 
-  const rows = page.locator("tbody tr");
-  const sort = async (direction: "Sort ascending" | "Sort descending") => {
-    await page.getByRole("button", { name: /^Build/ }).click();
-    await page.getByRole("menuitem", { name: direction }).click();
-  };
-
-  await sort("Sort descending");
-  await expect(rows.first()).toContainText(/\d{1,2} [A-Z][a-z]{2} \d{4}/);
-  await expect(rows.last()).toContainText("Not published");
-
-  // Unknown is not "old": it stays last when the order is flipped.
-  await sort("Sort ascending");
-  await expect(rows.last()).toContainText("Not published");
+  const results = page.locator('main li[id^="rom-"]');
+  await expect(results.first()).toContainText("hardened");
+  await expect(results.first()).toContainText("relocking");
+  await expect(results.first()).toContainText("verified boot");
+  expect(await results.count()).toBeGreaterThan(3);
+  await expect(
+    page.getByRole("heading", { name: "Top documented options" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "More options" })).toHaveCount(
+    0,
+  );
 });
 
 test("device pages name the ROMs that document relocking", async ({ page }) => {
@@ -200,12 +189,11 @@ test("device pages name the ROMs that document relocking", async ({ page }) => {
   const policy = page.getByRole("region", { name: "Bootloader unlock" });
   await expect(policy.getByText(/Relocking after a custom ROM/)).toBeVisible();
   await expect(
-    policy.getByRole("link", { name: "GrapheneOS" }),
+    policy.getByRole("link", { name: "GrapheneOS", exact: true }),
   ).toHaveAttribute("href", "/roms/grapheneos");
-  await expect(policy.getByRole("link", { name: "CalyxOS" })).toHaveAttribute(
-    "href",
-    "/roms/calyxos",
-  );
+  await expect(
+    policy.getByRole("link", { name: "CalyxOS", exact: true }),
+  ).toHaveAttribute("href", "/roms/calyxos");
 });
 
 test("brand pages show the vendor bootloader policy", async ({ page }) => {

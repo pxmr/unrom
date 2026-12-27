@@ -6,23 +6,15 @@ test("a device page shows the support facts for each ROM", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Pixel 7 Pro custom ROMs", level: 1 }),
   ).toBeVisible();
-  const summary = page.locator("p").filter({ hasText: "can relock" }).first();
-  await expect(summary).toContainText("hardened");
 
-  const graphene = page
-    .locator("tbody tr")
-    .filter({ hasText: "GrapheneOS" })
-    .first();
+  const graphene = page.locator('main li[id="rom-grapheneos"]');
   await expect(graphene).toContainText("hardened");
   await expect(graphene).toContainText("relocking");
   await expect(
     graphene.getByRole("link", { name: "Hardening source for GrapheneOS" }),
   ).toHaveAttribute("href", /grapheneos\.org/);
 
-  const lineage = page
-    .locator("tbody tr")
-    .filter({ hasText: "LineageOS" })
-    .first();
+  const lineage = page.locator('main li[id="rom-lineageos"]');
   await expect(lineage).not.toContainText("hardened");
 });
 
@@ -34,7 +26,7 @@ test("vendor support is shown only where a vendor page states it", async ({
     page.getByRole("heading", { name: "Vendor support" }),
   ).toBeVisible();
   await expect(
-    page.getByText(/security support through 14 Sep(?:t)? 2031/),
+    page.getByText(/security support through 14 September 2031/),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Vendor source" }),
@@ -59,11 +51,11 @@ test("a ROM row and a device row have stable anchors", async ({ page }) => {
 test("the support filters narrow the device's ROM list", async ({ page }) => {
   await page.goto("/devices/google/cheetah");
 
-  const rows = page.locator("tbody tr");
-  const total = await rows.count();
+  const options = page.locator('main li[id^="rom-"]');
+  const total = await options.count();
 
   await page.getByRole("button", { name: "Hardened", exact: true }).click();
-  const hardened = page.locator("tbody tr");
+  const hardened = page.locator('main li[id^="rom-"]');
   const hardenedCount = await hardened.count();
   expect(hardenedCount).toBeGreaterThan(0);
   expect(hardenedCount).toBeLessThan(total);
@@ -74,7 +66,7 @@ test("the support filters narrow the device's ROM list", async ({ page }) => {
   await expect(hardened.filter({ hasText: "AXP.OS" })).toHaveCount(1);
 
   await page.getByRole("button", { name: "Relocking", exact: true }).click();
-  const relock = page.locator("tbody tr");
+  const relock = page.locator('main li[id^="rom-"]');
   const relockCount = await relock.count();
   expect(relockCount).toBeGreaterThan(0);
   for (let i = 0; i < relockCount; i++) {
@@ -82,5 +74,5 @@ test("the support filters narrow the device's ROM list", async ({ page }) => {
   }
 
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(page.locator("tbody tr")).toHaveCount(total);
+  await expect(page.locator('main li[id^="rom-"]')).toHaveCount(total);
 });

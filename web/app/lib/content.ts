@@ -95,6 +95,13 @@ export function isTabletName(name: string | null | undefined): boolean {
   return TABLET_NAME_PATTERN.test(name ?? "");
 }
 
+/** The normalized UI label for a pairing lifecycle status. */
+export function lifecycleLabel(
+  status: "supported" | "unsupported" | "unknown",
+): string {
+  return status === "unsupported" ? "legacy" : status;
+}
+
 /** A `YYYY-MM-DD` date taken from the dataset's generated timestamp. */
 export function datasetDate(
   generatedAt: string | null | undefined,

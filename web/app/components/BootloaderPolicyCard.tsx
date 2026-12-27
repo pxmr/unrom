@@ -1,5 +1,6 @@
-import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router";
+import { Badge } from "@/components/ui/badge";
+import { formatDate } from "@/lib/dates";
 import type { BootloaderPolicy, DeviceBootloaderUnlock } from "@/lib/types";
 
 const STATUS_LABELS = {
@@ -15,6 +16,8 @@ const SCOPE_LABELS = {
   some: "Some models",
   unknown: "Scope unknown",
 } as const;
+
+const FACT_LABELS = "text-muted-foreground";
 
 export function BootloaderPolicyCard({
   policy,
@@ -36,19 +39,21 @@ export function BootloaderPolicyCard({
         aria-labelledby="bootloader-policy"
         className="rounded-2xl border border-border bg-card p-5"
       >
-        <div className="flex flex-wrap items-center gap-2">
-          <h2
-            id="bootloader-policy"
-            className="font-heading text-base font-bold"
-          >
-            Bootloader unlock
-          </h2>
-          <Badge variant="outline">Unknown</Badge>
-        </div>
-        <p className="mt-2 text-sm text-muted-foreground">
-          No vendor policy on unlocking is recorded, so unrom has no answer
-          here. That is not a statement that this bootloader cannot be unlocked.
-        </p>
+        <h2 id="bootloader-policy" className="font-heading text-base font-bold">
+          Bootloader unlock
+        </h2>
+        <dl className="mt-3 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[7.5rem_1fr]">
+          <dt className={FACT_LABELS}>Status</dt>
+          <dd>
+            <Badge variant="outline">Unknown</Badge>
+          </dd>
+          <dt className={FACT_LABELS}>Summary</dt>
+          <dd className="text-muted-foreground">
+            No vendor policy on unlocking is recorded, so unrom has no answer
+            here. That is not a statement that this bootloader cannot be
+            unlocked.
+          </dd>
+        </dl>
       </section>
     );
   }
@@ -58,131 +63,158 @@ export function BootloaderPolicyCard({
       aria-labelledby="bootloader-policy"
       className="rounded-2xl border border-border bg-card p-5"
     >
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 id="bootloader-policy" className="font-heading text-base font-bold">
-          Bootloader unlock
-        </h2>
-        {deviceUnlock ? (
-          <>
-            <Badge variant="outline">
-              {STATUS_LABELS[deviceUnlock.status]}
-            </Badge>
-            <span className="text-xs text-muted-foreground">Device record</span>
-          </>
-        ) : (
-          policy && (
-            <>
-              <Badge variant="outline">{STATUS_LABELS[policy.status]}</Badge>
-              <span className="text-xs text-muted-foreground">
-                {SCOPE_LABELS[policy.scope]}
-              </span>
-            </>
-          )
-        )}
-      </div>
+      <h2 id="bootloader-policy" className="font-heading text-base font-bold">
+        Bootloader unlock
+      </h2>
 
-      {deviceUnlock && (
-        <div className="mt-2">
-          <p className="text-sm text-muted-foreground">
-            {deviceUnlock.summary}
-          </p>
-          {deviceUnlock.guideUrl && (
-            <p className="mt-2 text-sm">
-              <a
-                href={deviceUnlock.guideUrl}
-                target="_blank"
-                rel="noopener"
-                className="font-medium underline underline-offset-4 hover:text-muted-foreground"
-              >
-                Unlock guide
-              </a>
-            </p>
-          )}
-          <p className="mt-3 text-xs text-muted-foreground">
-            Device source:{" "}
-            <a
-              href={deviceUnlock.sourceUrl}
-              target="_blank"
-              rel="noopener"
-              className="font-medium text-foreground hover:underline"
-            >
-              {deviceUnlock.sourceName}
-            </a>{" "}
-            · checked{" "}
-            <time dateTime={deviceUnlock.checkedAt}>
-              {deviceUnlock.checkedAt}
-            </time>
-          </p>
-        </div>
-      )}
-
-      {policy && (
-        <div
-          className={
-            deviceUnlock ? "mt-3 border-t border-border pt-3" : undefined
-          }
-        >
-          {deviceUnlock && (
+      <div className="mt-4 flex flex-col gap-5">
+        {deviceUnlock && (
+          <section
+            aria-labelledby="device-unlock-record"
+            className="flex flex-col gap-2"
+          >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-medium">Vendor policy</span>
+              <h3 id="device-unlock-record" className="text-sm font-semibold">
+                Device record
+              </h3>
+              <Badge variant="outline">
+                {STATUS_LABELS[deviceUnlock.status]}
+              </Badge>
+            </div>
+            <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[7.5rem_1fr]">
+              <dt className={FACT_LABELS}>Summary</dt>
+              <dd className="text-muted-foreground">{deviceUnlock.summary}</dd>
+              {deviceUnlock.guideUrl && (
+                <>
+                  <dt className={FACT_LABELS}>Guide</dt>
+                  <dd>
+                    <a
+                      href={deviceUnlock.guideUrl}
+                      target="_blank"
+                      rel="noopener"
+                      className="font-medium underline underline-offset-4 hover:text-muted-foreground"
+                    >
+                      Unlock guide
+                    </a>
+                  </dd>
+                </>
+              )}
+              <dt className={FACT_LABELS}>Source</dt>
+              <dd>
+                <a
+                  href={deviceUnlock.sourceUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+                >
+                  {deviceUnlock.sourceName}
+                </a>
+              </dd>
+              <dt className={FACT_LABELS}>Checked</dt>
+              <dd className="text-muted-foreground">
+                <time dateTime={deviceUnlock.checkedAt}>
+                  {formatDate(deviceUnlock.checkedAt)}
+                </time>
+              </dd>
+            </dl>
+          </section>
+        )}
+
+        {policy && (
+          <section
+            aria-labelledby="vendor-unlock-policy"
+            className={
+              deviceUnlock
+                ? "flex flex-col gap-2 border-t border-border pt-4"
+                : "flex flex-col gap-2"
+            }
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 id="vendor-unlock-policy" className="text-sm font-semibold">
+                Vendor policy
+              </h3>
               <Badge variant="outline">{STATUS_LABELS[policy.status]}</Badge>
               <span className="text-xs text-muted-foreground">
                 {SCOPE_LABELS[policy.scope]}
               </span>
             </div>
-          )}
+            <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[7.5rem_1fr]">
+              <dt className={FACT_LABELS}>Summary</dt>
+              <dd className="text-muted-foreground">{policy.summary}</dd>
+              {policy.conditions.length > 0 && (
+                <>
+                  <dt className={FACT_LABELS}>Conditions</dt>
+                  <dd>
+                    <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+                      {policy.conditions.map((condition) => (
+                        <li key={condition}>{condition}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </>
+              )}
+              <dt className={FACT_LABELS}>Source</dt>
+              <dd>
+                <a
+                  href={policy.sourceUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+                >
+                  Official source
+                </a>
+              </dd>
+              <dt className={FACT_LABELS}>Verified</dt>
+              <dd className="text-muted-foreground">
+                <time dateTime={policy.verifiedAt}>
+                  {formatDate(policy.verifiedAt)}
+                </time>
+              </dd>
+              <dt className={FACT_LABELS}>Note</dt>
+              <dd className="text-muted-foreground">
+                Vendor-level policy; carrier, region, variant and firmware can
+                change the result.
+              </dd>
+            </dl>
+          </section>
+        )}
 
-          <p className="mt-2 text-sm text-muted-foreground">{policy.summary}</p>
-
-          {policy.conditions.length > 0 && (
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-              {policy.conditions.map((condition) => (
-                <li key={condition}>{condition}</li>
+        {relock.length > 0 && (
+          <section
+            aria-labelledby="relock-after-rom"
+            className="flex flex-col gap-2 border-t border-border pt-4"
+          >
+            <h3 id="relock-after-rom" className="text-sm font-semibold">
+              Relocking after a custom ROM
+            </h3>
+            <ul className="flex flex-col gap-1 text-sm">
+              {relock.map((rom) => (
+                <li
+                  key={rom.id}
+                  className="flex flex-wrap items-baseline gap-x-2"
+                >
+                  <Link
+                    to={`/roms/${rom.id}`}
+                    prefetch="intent"
+                    className="font-medium text-foreground hover:underline"
+                  >
+                    {rom.name}
+                  </Link>
+                  <a
+                    href={rom.sourceUrl}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${rom.name} relocking source`}
+                    className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                  >
+                    source
+                  </a>
+                </li>
               ))}
             </ul>
-          )}
-
-          <p className="mt-3 text-xs text-muted-foreground">
-            Vendor-level policy; carrier, region, variant and firmware can
-            change the result. Verified{" "}
-            <time dateTime={policy.verifiedAt}>{policy.verifiedAt}</time> ·{" "}
-            <a
-              href={policy.sourceUrl}
-              target="_blank"
-              rel="noopener"
-              className="font-medium text-foreground hover:underline"
-            >
-              Official source
-            </a>
-          </p>
-        </div>
-      )}
-
-      {relock.length > 0 && (
-        <p className="mt-3 border-t border-border pt-3 text-sm">
-          Relocking after a custom ROM:{" "}
-          {relock.map((rom, index) => (
-            <span key={rom.id}>
-              {index > 0 && ", "}
-              <Link
-                to={`/roms/${rom.id}`}
-                prefetch="intent"
-                className="font-medium hover:underline"
-              >
-                {rom.name}
-              </Link>{" "}
-              <a
-                href={rom.sourceUrl}
-                target="_blank"
-                rel="noopener"
-                className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
-              >
-                source
-              </a>
-            </span>
-          ))}
-        </p>
-      )}
+          </section>
+        )}
+      </div>
     </section>
   );
 }

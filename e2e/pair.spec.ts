@@ -7,7 +7,7 @@ test("an indexable pair page states its facts and sources", async ({
 
   await expect(
     page.getByRole("heading", {
-      name: "GrapheneOS on Google Pixel 7 Pro",
+      name: "GrapheneOS for Google Pixel 7 Pro",
       level: 1,
     }),
   ).toBeVisible();
@@ -57,8 +57,8 @@ test("a project lifecycle statement labels a legacy pairing", async ({
   page,
 }) => {
   await page.goto("/devices/xiaomi/vayu");
-  const row = page.getByRole("row").filter({ hasText: "/e/OS" }).first();
-  await expect(row.getByText("legacy — unsupported")).toBeVisible();
+  const row = page.locator('main li[id="rom-eos"]');
+  await expect(row.getByText("legacy", { exact: true })).toBeVisible();
   await expect(
     row.getByRole("link", { name: "Lifecycle source for /e/OS" }),
   ).toHaveAttribute("href", "https://doc.e.foundation/devices");
@@ -67,9 +67,7 @@ test("a project lifecycle statement labels a legacy pairing", async ({
   const support = page
     .locator("section")
     .filter({ hasText: "Project support" });
-  await expect(
-    support.getByText("Not supported", { exact: true }),
-  ).toBeVisible();
+  await expect(support.getByText("legacy", { exact: true })).toBeVisible();
   await expect(support.getByText("legacy — unsupported")).toBeVisible();
   await expect(
     support.getByRole("link", { name: "Project statement" }),
@@ -101,19 +99,18 @@ test("an unofficial build is labelled where it is listed", async ({ page }) => {
   ).toBeVisible();
 
   await page.goto("/devices/xiaomi/lancelot");
-  const row = page
-    .getByRole("row")
-    .filter({ hasText: "Project PixelAge" })
-    .first();
+  const row = page.locator('main li[id="rom-projectpixelage"]');
   await expect(row.getByText("unofficial")).toBeVisible();
 });
 
-test("the device table links a ROM to its pair page", async ({ page }) => {
+test("the device result list links a ROM to its pair page", async ({
+  page,
+}) => {
   await page.goto("/devices/google/cheetah");
 
   await expect(
     page.locator('a[href="/devices/google/cheetah/grapheneos"]').first(),
   ).toBeVisible();
-  const row = page.getByRole("row").filter({ hasText: "GrapheneOS" }).first();
+  const row = page.locator('main li[id="rom-grapheneos"]');
   await expect(row.getByText("verified boot")).toBeVisible();
 });

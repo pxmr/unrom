@@ -84,15 +84,14 @@ export default function MethodologyRoute() {
             link is the URL the source itself published for that device. A{" "}
             <strong className="font-semibold text-foreground">derived</strong>{" "}
             link is one unrom builds from the codename, such as a project&apos;s
-            device page; these are marked in the device table and checked, and a
-            match loses its link when the page no longer resolves rather than
-            keeping a dead link.
+            device page; these are checked, and a match loses its link when the
+            page no longer resolves rather than keeping a dead link.
           </p>
           <p className="text-muted-foreground">
             A match with no link still records what the source said; it simply
             has no page to check. Most matches have an observed roster entry;
-            where a project has no per-device page, the derived label is the
-            honest one.
+            where a project has no per-device page, the built link is the honest
+            fallback.
           </p>
         </section>
 

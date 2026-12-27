@@ -5,10 +5,9 @@ import {
   useRouteLoaderData,
 } from "react-router";
 import { ExternalLink } from "lucide-react";
-import { AnswerCard } from "@/components/AnswerCard";
 import { BootloaderPolicyCard } from "@/components/BootloaderPolicyCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import DeviceRomsTable from "@/components/DeviceRomsTable";
+import DeviceRomList from "@/components/DeviceRomList";
 import { FaqSection } from "@/components/FaqSection";
 import { PageHeader } from "@/components/PageHeader";
 import { Badge } from "@/components/ui/badge";
@@ -84,7 +83,7 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
     device.roms.length === 0
       ? `unrom tracks ${name} (${device.codename}) but has no listed custom ROM matches for it yet. See the compatibility checker and source policy.`
       : count === 0
-        ? `The ${name} (${device.codename}) is listed only as legacy or unsupported by the recorded ROM projects.`
+        ? `The ${name} (${device.codename}) is listed only as legacy by the recorded ROM projects.`
         : discontinued
           ? `Every custom ROM listed for the ${name} (${device.codename}) is marked discontinued upstream.`
           : `The ${name} (${device.codename}) is supported by ${count} custom ${
@@ -138,36 +137,22 @@ export default function DeviceRoute() {
     useLoaderData<typeof loader>();
   const root = useRouteLoaderData("root") as { updatedAt?: string } | undefined;
   const name = device.name ?? device.codename;
+  const brandedName = brandedDeviceName(device);
   const current = currentRoms(device.roms);
   const discontinued = allRomsDiscontinued(current);
   const count = current.length;
   const hasRoms = device.roms.length > 0;
-  const description = !hasRoms
-    ? "No listed custom ROM matches yet."
-    : count === 0
-      ? "Listed only as legacy or unsupported by the recorded ROM projects."
-      : discontinued
-        ? count === 1
-          ? "The only custom ROM listed is marked discontinued upstream."
-          : `Supported by ${count} custom ROMs, all marked discontinued upstream.`
-        : `Supported by ${count} custom ${count === 1 ? "ROM" : "ROMs"}.`;
+  const totalCount = device.roms.length;
   const answerSummary = !hasRoms
     ? `unrom has no listed custom ROM matches for ${name} (${device.codename}) yet. That is not proof no ROM exists anywhere: unrom records sourced project build data.`
     : count === 0
-      ? `No current custom ROM is listed for ${name}: every recorded entry is marked legacy or unsupported by its project.`
+      ? `No current custom ROM is listed for ${name}: every recorded entry is marked legacy by its project.`
       : discontinued
-        ? count === 1
+        ? totalCount === 1 && count === 1
           ? "The only listed build is marked discontinued upstream."
-          : `All ${count} listed custom ROMs are marked discontinued upstream.`
-        : `Supported by ${count} current custom ${count === 1 ? "ROM" : "ROMs"}.`;
+          : `${totalCount} custom ${totalCount === 1 ? "ROM" : "ROMs"} for ${brandedName}. Every current entry is marked discontinued upstream.`
+        : `${totalCount} custom ${totalCount === 1 ? "ROM" : "ROMs"} for ${brandedName}.`;
   const newest = latestBuildDate(device.roms);
-  const hardened = device.roms.filter((rom) => rom.hardened).length;
-  const relock = device.roms.filter(
-    (rom) => rom.relock?.status === "supported",
-  ).length;
-  const verifiedBoot = device.roms.filter(
-    (rom) => rom.verifiedBoot?.status === "supported",
-  ).length;
   const checked = dataCheckedLabel(root?.updatedAt);
   const checkedDate = datasetDate(root?.updatedAt);
   const unlockStatus = device.bootloaderUnlock
@@ -182,22 +167,41 @@ export default function DeviceRoute() {
         : count === 0
           ? `No current build is listed for ${name}. ${device.roms.length} recorded ${
               device.roms.length === 1 ? "entry is" : "entries are"
-            } marked legacy or unsupported by the project.`
+            } marked legacy by the project.`
           : discontinued
-            ? `unrom lists ${count} custom ${
-                count === 1 ? "ROM" : "ROMs"
-              } for ${name}, all marked discontinued upstream by their projects.`
-            : `Yes. unrom lists ${count} current custom ${
-                count === 1 ? "ROM" : "ROMs"
+            ? `unrom lists ${totalCount} custom ${
+                totalCount === 1 ? "ROM" : "ROMs"
+              } for ${name}; every current entry is marked discontinued upstream by its project.`
+            : `Yes. unrom lists ${totalCount} custom ${
+                totalCount === 1 ? "ROM" : "ROMs"
               } for ${name}, each with the source of the build claim.`,
     },
     {
       question: `How many custom ROMs support ${name}?`,
-      answer: hasRoms
-        ? `${count} current ${
-            count === 1 ? "ROM is" : "ROMs are"
-          } listed. See the ROM table for each build and source.`
-        : "0 listed matches in unrom so far. Browse the compatibility checker to search by model or codename.",
+      answer: hasRoms ? (
+        <>
+          {totalCount} custom {totalCount === 1 ? "ROM is" : "ROMs are"} listed.
+          See the ROM list for each build and source, or use the{" "}
+          <Link
+            to="/rom-compatibility"
+            className="underline hover:text-foreground"
+          >
+            compatibility checker
+          </Link>{" "}
+          to search another device.
+        </>
+      ) : (
+        <>
+          0 listed matches in unrom so far. Search by model or codename in the{" "}
+          <Link
+            to="/rom-compatibility"
+            className="underline hover:text-foreground"
+          >
+            compatibility checker
+          </Link>
+          .
+        </>
+      ),
     },
     {
       question: `What is the newest custom ROM build for ${name}?`,
@@ -263,73 +267,82 @@ export default function DeviceRoute() {
               {device.codename}
             </Badge>
           }
-          description={description}
         />
       </div>
 
-      <AnswerCard title={`Quick answer: custom ROMs for ${name}`}>
-        <p>
+      <section className="flex flex-col gap-2">
+        <p className="max-w-[72ch] text-base leading-relaxed text-muted-foreground">
           <strong className="font-semibold text-foreground">
             {answerSummary}
+            {hasRoms && (
+              <>
+                {" "}
+                Newest build{" "}
+                {newest ? (
+                  <time dateTime={newest}>{formatDate(newest)}</time>
+                ) : (
+                  "not published"
+                )}
+                .
+              </>
+            )}
+            {checked && (
+              <>
+                {" "}
+                {checkedDate ? (
+                  <>
+                    Data checked{" "}
+                    <time dateTime={checkedDate}>
+                      {formatDate(checkedDate)}
+                    </time>
+                    .
+                  </>
+                ) : (
+                  checked
+                )}
+              </>
+            )}
           </strong>
         </p>
-        <p>
-          <strong className="font-semibold text-foreground">
-            Newest build:
-          </strong>{" "}
-          {newest ? (
-            <>
-              <time dateTime={newest}>{formatDate(newest)}</time>.
-            </>
-          ) : (
-            "not published by the recorded sources."
-          )}
-        </p>
-        {hasRoms && (
-          <p>
-            Recorded support facts: {hardened} hardened · {relock} can relock ·{" "}
-            {verifiedBoot} verified boot.
-          </p>
-        )}
-        {checked && (
-          <p>
-            {checkedDate ? (
-              <time dateTime={checkedDate}>{checked}</time>
-            ) : (
-              checked
-            )}
-            .
-          </p>
-        )}
-        <ul className="flex flex-wrap gap-x-4 gap-y-1">
-          {hasRoms && (
+        {!hasRoms && (
+          <ul className="flex flex-wrap gap-2 text-sm">
             <li>
-              <a
-                href="#roms"
-                className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+              <Link
+                to="/rom-compatibility"
+                className="inline-flex min-h-[36px] items-center rounded-full border border-border bg-card px-3.5 font-semibold text-foreground outline-none transition-colors hover:border-foreground/25 hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50"
               >
-                Skip to the ROM table
-              </a>
+                Check another device
+              </Link>
             </li>
-          )}
-          <li>
-            <Link
-              to="/rom-compatibility"
-              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
-            >
-              Check another device
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/install"
-              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
-            >
-              How install guides work
-            </Link>
-          </li>
-        </ul>
-      </AnswerCard>
+            <li>
+              <Link
+                to="/methodology"
+                className="inline-flex min-h-[36px] items-center rounded-full border border-border bg-card px-3.5 font-semibold text-foreground outline-none transition-colors hover:border-foreground/25 hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                Methodology
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/install"
+                className="inline-flex min-h-[36px] items-center rounded-full border border-border bg-card px-3.5 font-semibold text-foreground outline-none transition-colors hover:border-foreground/25 hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                How install guides work
+              </Link>
+            </li>
+          </ul>
+        )}
+      </section>
+
+      {hasRoms && (
+        <DeviceRomList
+          roms={device.roms}
+          vendor={device.vendor}
+          codename={device.codename}
+          deviceName={name}
+          recentCutoff={recentCutoff}
+        />
+      )}
 
       <BootloaderPolicyCard
         policy={bootloaderPolicy}
@@ -351,24 +364,6 @@ export default function DeviceRoute() {
         <VendorSupportCard support={device.vendorSupport} />
       )}
 
-      {hasRoms && (
-        <section aria-labelledby="roms" className="flex flex-col gap-4">
-          <h2
-            id="roms"
-            className="font-heading text-2xl font-bold tracking-tight"
-          >
-            Custom ROMs for {name}
-          </h2>
-          <SupportSummary roms={device.roms} />
-          <DeviceRomsTable
-            roms={device.roms}
-            vendor={device.vendor}
-            codename={device.codename}
-            recentCutoff={recentCutoff}
-          />
-        </section>
-      )}
-
       <section aria-labelledby="choose-rom" className="flex flex-col gap-3">
         <h2
           id="choose-rom"
@@ -377,6 +372,15 @@ export default function DeviceRoute() {
           How to choose a ROM for {name}
         </h2>
         <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+          <li>
+            Results are ordered by current support, active project, documented
+            hardening, relocking, verified boot and newest build, not by a
+            performance or safety rating.{" "}
+            <Link to="/methodology" className="underline hover:text-foreground">
+              How facts are checked
+            </Link>
+            .
+          </li>
           <li>
             Active or discontinued status comes from the project itself; check
             the status shown in the ROM table.
@@ -450,56 +454,6 @@ function VendorSupportCard({
         model variant can change the result.
       </p>
     </section>
-  );
-}
-
-/** The support facts at a glance, before the full option table. */
-function SupportSummary({ roms }: { roms: DeviceDetail["roms"] }) {
-  if (roms.length === 0) return null;
-  const hardened = roms.filter((rom) => rom.hardened).length;
-  const relock = roms.filter(
-    (rom) => rom.relock?.status === "supported",
-  ).length;
-  const verifiedBoot = roms.filter(
-    (rom) => rom.verifiedBoot?.status === "supported",
-  ).length;
-  const legacy = roms.filter(
-    (rom) => rom.lifecycle?.status === "unsupported",
-  ).length;
-  return (
-    <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-muted-foreground">
-      <span>
-        <strong className="font-semibold text-foreground tabular-nums">
-          {hardened}
-        </strong>{" "}
-        hardened
-      </span>
-      <span aria-hidden="true">·</span>
-      <span>
-        <strong className="font-semibold text-foreground tabular-nums">
-          {relock}
-        </strong>{" "}
-        can relock
-      </span>
-      <span aria-hidden="true">·</span>
-      <span>
-        <strong className="font-semibold text-foreground tabular-nums">
-          {verifiedBoot}
-        </strong>{" "}
-        verified boot
-      </span>
-      {legacy > 0 && (
-        <>
-          <span aria-hidden="true">·</span>
-          <span>
-            <strong className="font-semibold text-foreground tabular-nums">
-              {legacy}
-            </strong>{" "}
-            legacy
-          </span>
-        </>
-      )}
-    </p>
   );
 }
 

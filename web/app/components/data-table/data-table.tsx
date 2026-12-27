@@ -220,7 +220,7 @@ export function DataTable<TData, TValue>({
     <div className="flex flex-col gap-4">
       {toolbar?.(table)}
 
-      <div className="rounded-2xl border border-border bg-card">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card">
         <Table
           aria-label={label}
           containerProps={{ role: "region", "aria-label": label, tabIndex: 0 }}

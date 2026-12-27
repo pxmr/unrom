@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const DATE = /\d{1,2} [A-Z][a-z]{2} \d{4}/;
+const DATE = /\d{1,2} [A-Z][a-z]+ \d{4}/;
 
 test("ROM pages state the newest build when every device reports one", async ({
   page,
@@ -49,7 +49,7 @@ test("ROM pages distinguish roster commit date from fetch date", async ({
 }) => {
   await page.goto("/roms/pixysos");
   await expect(
-    page.getByText("Roster last updated 27 Sept 2024"),
+    page.getByText("Roster last updated 27 September 2024"),
   ).toBeVisible();
   await expect(page.getByText(/Last source fetch/)).toBeVisible();
 });

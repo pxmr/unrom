@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusPill } from "@/components/StatusPill";
 import { fetchDevice } from "@/lib/data";
+import { lifecycleLabel } from "@/lib/content";
 import { formatDate, formatMonth } from "@/lib/dates";
 import { brandedDeviceName } from "@/lib/devices";
 import { installLink } from "@/lib/install";
@@ -76,7 +77,7 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
 
   return [
     ...pageMeta({
-      title: `${rom.name} on ${name} | unrom`,
+      title: `${rom.name} for ${name} | unrom`,
       description,
       // A reference-only pairing is not its own canonical page.
       path: indexable ? pair : devicePath,
@@ -87,7 +88,7 @@ export const meta: Route.MetaFunction = ({ loaderData, matches, error }) => {
       "script:ld+json": {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        name: `${rom.name} on ${name}`,
+        name: `${rom.name} for ${name}`,
         description,
         url: `${SITE_URL}${pair}`,
       },
@@ -114,7 +115,7 @@ export default function DevicePairRoute() {
       />
 
       <PageHeader
-        title={`${rom.name} on ${name}`}
+        title={`${rom.name} for ${name}`}
         badge={
           rom.status !== "active" ? (
             <StatusPill status={rom.status} />
@@ -153,12 +154,8 @@ export default function DevicePairRoute() {
         <Fact title="Project support">
           {rom.lifecycle ? (
             <div className="flex flex-col gap-2">
-              <p className="font-medium text-foreground">
-                {rom.lifecycle.status === "supported"
-                  ? "Supported"
-                  : rom.lifecycle.status === "unsupported"
-                    ? "Not supported"
-                    : "Unknown"}
+              <p className="font-medium text-foreground capitalize">
+                {lifecycleLabel(rom.lifecycle.status)}
               </p>
               <blockquote className="border-l-2 border-border pl-3">
                 {rom.lifecycle.summary}

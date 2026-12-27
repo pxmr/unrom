@@ -102,9 +102,9 @@ test("a device page has an answer block, FAQ and install guides", async ({
     page.getByRole("heading", { name: "Pixel 7 Pro custom ROMs", level: 1 }),
   ).toBeVisible();
   await expect(
-    page.getByText(/Supported by \d+ current custom ROM/).first(),
+    page.getByText(/\d+ custom ROMs? for Google Pixel 7 Pro/).first(),
   ).toBeVisible();
-  await expect(page.getByText(/Newest build:/).first()).toBeVisible();
+  await expect(page.getByText(/Newest build \d/).first()).toBeVisible();
   await expect(page.getByText(/Data checked \d/).first()).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Frequently asked questions" }),
