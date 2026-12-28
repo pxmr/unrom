@@ -135,7 +135,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <script
           defer
           src="https://stats.unrom.com/script.js"
-          integrity="sha384-f87f92f3e217c8875e170070513ce73d456e48426dd35de2255e7c2be0465b20c7ea660e5c78dff2f70df314bee00b60"
+          integrity="sha384-+H+S8+IXyIdeFwBwUTznPUVuSEJt013iJV58K+BGWyDH6mYOXHjf8vcN8xS+4Atg"
           crossOrigin="anonymous"
           data-website-id="d94ac089-b728-4feb-9833-bab08f629ad5"
           data-domains="unrom.com"
