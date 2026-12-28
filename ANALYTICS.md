@@ -8,7 +8,10 @@ is a separate project and is not deployed on unrom.
 - **Umami** — self-hosted at `stats.unrom.com`, loaded by its own client script.
   It derives an identity server-side from a salted `IP + UA` hash, sessionises
   on 30 minutes of inactivity, and powers the reports. This is the only
-  analytics running on the site.
+  analytics running on the site. The script tag pins a sha384 SRI and uses
+  `crossorigin="anonymous"`; update the hash in `web/app/root.tsx` whenever the
+  Umami `script.js` changes. The edge CSP allows `stats.unrom.com` for scripts
+  and connections and frame-ancestors `none` for `unrom.com`.
 
 If navprobe is ever deployed as a source, it is a **separate source**: its
 counts are never summed with Umami's or with the access logs, and it gets its

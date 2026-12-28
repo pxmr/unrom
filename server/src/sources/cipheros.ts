@@ -3,6 +3,43 @@ import type { NormalizedRomDevice } from "../normalized.ts";
 
 const ROM_ID = "cipheros";
 const ROM_NAME = "CipherOS";
+const REFERENCE_ORIGIN = "https://cipheros.org.in";
+const DEVICE_PATH = /^\/devices\/([^/]+)$/;
+
+function parseReferenceUrl(value: string): { codename: string } | null {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+  if (
+    url.origin !== REFERENCE_ORIGIN ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash
+  ) {
+    return null;
+  }
+  const match = DEVICE_PATH.exec(url.pathname);
+  if (!match) return null;
+  let codename: string;
+  try {
+    codename = decodeURIComponent(match[1]!);
+  } catch {
+    return null;
+  }
+  if (
+    !codename ||
+    codename === "." ||
+    codename === ".." ||
+    /[\/\\\u0000-\u001f\u007f]/.test(codename)
+  ) {
+    return null;
+  }
+  return { codename };
+}
 
 interface ListItem {
   "@type"?: unknown;
@@ -177,17 +214,10 @@ export function parseCipheros(raw: string): NormalizedRomDevice[] {
     for (const item of items) {
       if (typeof item.name !== "string" || typeof item.url !== "string")
         continue;
-
-      let codename: string;
-      try {
-        const url = new URL(item.url);
-        codename = decodeURIComponent(
-          url.pathname.split("/").filter(Boolean).at(-1) ?? "",
-        );
-      } catch {
-        continue;
-      }
-      if (!codename || seen.has(codename)) continue;
+      const reference = parseReferenceUrl(item.url);
+      if (!reference) continue;
+      const { codename } = reference;
+      if (seen.has(codename)) continue;
       seen.add(codename);
 
       const suffix = ` (${codename})`;

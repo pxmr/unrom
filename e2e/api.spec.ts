@@ -167,6 +167,31 @@ test("an unofficial build keeps its label through the API", async ({
   );
 });
 
+test("exports stream with cache validators and HEAD support", async ({
+  request,
+}) => {
+  for (const path of ["/api/export/json", "/api/export/sqlite"]) {
+    const response = await request.get(path);
+    expect(response.ok(), path).toBe(true);
+    const headers = response.headers();
+    expect(headers["cache-control"], path).toContain("public");
+    expect(headers["etag"], path).toBeTruthy();
+    expect(headers["last-modified"], path).toBeTruthy();
+
+    const head = await request.head(path);
+    expect(head.status(), path).toBe(200);
+    expect(head.headers()["etag"], path).toBe(headers["etag"]);
+    expect(head.headers()["last-modified"], path).toBe(
+      headers["last-modified"],
+    );
+
+    const conditional = await request.get(path, {
+      headers: { "If-None-Match": headers["etag"]! },
+    });
+    expect(conditional.status(), path).toBe(304);
+  }
+});
+
 test("the JSON export carries vendor support dates", async ({ request }) => {
   type Export = {
     vendorSupport: {

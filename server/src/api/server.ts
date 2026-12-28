@@ -1,5 +1,7 @@
-import { readFile, stat } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { stat } from "node:fs/promises";
 import { join } from "node:path";
+import { Readable } from "node:stream";
 
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
@@ -96,18 +98,34 @@ async function sendFile(
   filename: string,
 ): Promise<Response> {
   try {
-    const [body, info] = await Promise.all([
-      readFile(filePath),
-      stat(filePath),
-    ]);
-    return new Response(body, {
-      headers: {
-        "content-type": contentType,
-        "content-length": String(info.size),
-        "content-disposition": `attachment; filename="${filename}"`,
-        "cache-control": "no-store",
-      },
-    });
+    const info = await stat(filePath);
+    const etag = `"${info.size.toString(16)}-${Math.floor(info.mtimeMs).toString(16)}"`;
+    const cacheControl = "public, max-age=300, stale-while-revalidate=3600";
+    const validators = {
+      "cache-control": cacheControl,
+      etag,
+      "last-modified": info.mtime.toUTCString(),
+    };
+    const ifNoneMatch = c.req.header("if-none-match");
+    if (
+      ifNoneMatch &&
+      ifNoneMatch.split(",").some((value) => value.trim() === etag)
+    ) {
+      return new Response(null, { status: 304, headers: validators });
+    }
+    const headers = {
+      "content-type": contentType,
+      "content-length": String(info.size),
+      "content-disposition": `attachment; filename="${filename}"`,
+      ...validators,
+    };
+    if (c.req.method === "HEAD") {
+      return new Response(null, { status: 200, headers });
+    }
+    const body = Readable.toWeb(
+      createReadStream(filePath),
+    ) as ReadableStream<Uint8Array>;
+    return new Response(body, { status: 200, headers });
   } catch {
     return c.json({ error: "export not built" }, 404);
   }

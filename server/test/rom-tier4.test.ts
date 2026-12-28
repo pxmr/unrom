@@ -83,6 +83,39 @@ test("CipherOS reads its JSON-LD ItemList and drops the codename suffix", () => 
   );
 });
 
+test("CipherOS drops reference URLs outside its device pages", () => {
+  const urls = [
+    "https://cipheros.org.in/devices/valid",
+    "http://cipheros.org.in/devices/insecure",
+    "https://evil.example/devices/wrong-host",
+    "https://cipheros.org.in/devices/a/b",
+    "https://cipheros.org.in/devices/query?x=1",
+    "https://cipheros.org.in/devices/valid#frag",
+    "https://user@cipheros.org.in/devices/auth",
+    "https://cipheros.org.in/other/valid",
+    "https://cipheros.org.in/devices/%2e%2e",
+    "https://cipheros.org.in/devices/foo%2Fbar",
+  ];
+  const list = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: urls.map((url, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `Device ${index}`,
+      url,
+    })),
+  };
+  const records = parseCipheros(
+    `<script type="application/ld+json">${JSON.stringify(list)}</script>`,
+  );
+
+  assert.deepEqual(
+    records.map((record) => [record.codename, record.referenceUrl]),
+    [["valid", "https://cipheros.org.in/devices/valid"]],
+  );
+});
+
 test("VoltageOS takes the newest build from each device document", () => {
   const snapshot = {
     files: [

@@ -156,8 +156,8 @@ GET /api/roms/summary             → RomSummary[]
 GET /api/roms/:id                 → RomDetail | 404
 GET /api/data                     → Mapping[]
 GET /api/openapi.json             → OpenAPI 3.1 document
-GET /api/export/json              → dist/unrom.json (attachment)
-GET /api/export/sqlite            → dist/unrom.sqlite (attachment)
+GET/HEAD /api/export/json         → dist/unrom.json (streamed attachment, ETag)
+GET/HEAD /api/export/sqlite       → dist/unrom.sqlite (streamed attachment, ETag)
 ```
 
 Run it with `npm run dev --workspace server` (watch) or `npm run api` (from the

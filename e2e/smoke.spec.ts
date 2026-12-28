@@ -15,6 +15,16 @@ test("the home page opens both jobs", async ({ page }) => {
   ).toHaveAttribute("href", "/choose-device");
 });
 
+test("the analytics script is pinned with SRI and CORS", async ({ page }) => {
+  await page.goto("/");
+
+  const script = page.locator(
+    'script[src="https://stats.unrom.com/script.js"]',
+  );
+  await expect(script).toHaveAttribute("integrity", /^sha384-/);
+  await expect(script).toHaveAttribute("crossorigin", "anonymous");
+});
+
 test("a device page renders its ROM result list", async ({ page }) => {
   await page.goto("/devices/google/cheetah");
 
