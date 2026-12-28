@@ -1,0 +1,24 @@
+services:
+  api:
+    networks:
+      default:
+        aliases:
+          - unrom-api
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+  web:
+    networks:
+      default:
+        aliases:
+          - unrom-web
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+  caddy:
+    profiles: !override ["disabled"]
+  freshdock:
+    image: ghcr.io/turbootzz/freshdock@sha256:0fdd801141d9693b997cb4b8cce463f4cbf837e0f77cd73d2f5c25afe8f2b847
+    profiles: !override ["disabled"]
