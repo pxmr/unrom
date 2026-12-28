@@ -17,8 +17,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+      - id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git rev-parse HEAD^ >/dev/null 2>&1 && \
+             [ -z "$(git diff --name-only HEAD^ HEAD | grep -vx 'deploy/compose.yaml' || true)" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   images:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    needs: gate
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && needs.gate.outputs.run == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -61,3 +87,64 @@ jobs:
         if: steps.push.outcome == 'failure'
         uses: docker/build-push-action@v7
         with: *push
+
+  pin:
+    needs: [gate, images]
+    if: needs.gate.outputs.run == 'true' && needs.images.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: docker/setup-buildx-action@v4
+      - name: Update pinned image refs
+        env:
+          OWNER: ${{ github.repository_owner }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -euo pipefail
+          api_digest=$(docker buildx imagetools inspect "ghcr.io/${OWNER}/unrom-api:${SHA}" --format '{{.Manifest.Digest}}')
+          web_digest=$(docker buildx imagetools inspect "ghcr.io/${OWNER}/unrom-web:${SHA}" --format '{{.Manifest.Digest}}')
+          python3 - "$api_digest" "$web_digest" "$SHA" "$OWNER" <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          api_digest, web_digest, sha, owner = sys.argv[1:]
+          path = pathlib.Path("deploy/compose.yaml")
+          text = path.read_text()
+          for name, digest in (("unrom-api", api_digest), ("unrom-web", web_digest)):
+              pattern = r"(ghcr\.io/" + re.escape(owner) + "/" + re.escape(name) + r":)[^@}\s]+@sha256:[0-9a-f]+"
+              text, count = re.subn(pattern, lambda m, value=digest: f"{m.group(1)}{sha}@{value}", text)
+              if count != 1:
+                  raise SystemExit(f"expected one {name} pin, replaced {count}")
+          path.write_text(text)
+          PY
+          docker compose -f deploy/compose.yaml config -q
+      - name: Open digest pin PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "compose pin is already current"
+            exit 0
+          fi
+          branch="chore/pin-images-${SHA::12}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add deploy/compose.yaml
+          git commit -m "chore(deploy): pin images to ${SHA::12}"
+          git push --force origin "$branch"
+          if gh pr list --head "$branch" --state open --json number --jq '.[0].number' | grep -q .; then
+            echo "pin PR already open"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "chore(deploy): pin images to ${SHA::12}" \
+              --body "Pins unrom-api and unrom-web to the immutable commit tag and digest built from ${SHA}."
+          fi
