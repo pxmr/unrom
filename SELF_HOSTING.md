@@ -141,8 +141,8 @@ cd /srv/unrom
 docker compose -f deploy/compose.yaml --profile proxy --profile deploy up -d --build
 ```
 
-Rollback: change the tag and restart:
-`UNROM_TAG=<previous-sha> docker compose -f deploy/compose.yaml --profile proxy --profile deploy up -d`.
+Rollback: revert the image pins in `deploy/compose.yaml` (or point
+`UNROM_API_IMAGE` and `UNROM_WEB_IMAGE` at previous image refs) and restart.
 
 ## Without Docker
 

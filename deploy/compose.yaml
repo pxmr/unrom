@@ -14,7 +14,7 @@ name: unrom
 
 services:
   api:
-    image: ${UNROM_REGISTRY:-ghcr.io/pxmr}/unrom-api:${UNROM_TAG:-latest}
+    image: ${UNROM_API_IMAGE:-ghcr.io/pxmr/unrom-api:ca027c873cfbc718ada3b083e49f0bd59fc0efd4@sha256:4b6939cfe1fd62ad548466e7e8ac142e515e518efedae5bc39ef67e029400fdd}
     build:
       context: ..
       target: api
@@ -36,7 +36,7 @@ services:
     restart: unless-stopped
 
   web:
-    image: ${UNROM_REGISTRY:-ghcr.io/pxmr}/unrom-web:${UNROM_TAG:-latest}
+    image: ${UNROM_WEB_IMAGE:-ghcr.io/pxmr/unrom-web:ca027c873cfbc718ada3b083e49f0bd59fc0efd4@sha256:8bcd89a6c6d0b859db5c8848d1000936f89310141ba4987ee4fe8366d777faee}
     build:
       context: ..
       target: web
